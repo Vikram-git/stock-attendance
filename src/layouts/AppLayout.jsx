@@ -1,0 +1,35 @@
+import { useState } from 'react'
+import { Outlet, useLocation } from 'react-router-dom'
+import Sidebar from '../components/Sidebar'
+import Header from '../components/Header'
+
+const titles = {
+  '/dashboard': 'Overview',
+  '/inventory': 'Stock Management',
+  '/employees': 'Employee Management',
+  '/attendance': 'Attendance Management',
+  '/leaves': 'Leave Requests',
+  '/reports': 'Reports',
+  '/settings': 'Settings',
+  '/my-attendance': 'My Attendance',
+  '/my-leaves': 'Leave Requests',
+  '/my-reports': 'My Reports',
+}
+
+export default function AppLayout() {
+  const [sidebarOpen, setSidebarOpen] = useState(false)
+  const location = useLocation()
+  const title = titles[location.pathname] || 'Dashboard'
+
+  return (
+    <div className="bakery-bg flex min-h-screen min-h-[100dvh]">
+      <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+      <div className="flex min-w-0 flex-1 flex-col w-full">
+        <Header title={title} onMenuClick={() => setSidebarOpen(true)} />
+        <main className="flex-1 w-full max-w-[1600px] mx-auto px-3 py-4 sm:p-6 lg:p-8 pb-[max(1rem,env(safe-area-inset-bottom))]">
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  )
+}

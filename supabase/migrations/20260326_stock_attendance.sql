@@ -1,0 +1,3 @@
+-- Bakery Stock & Attendance schema
+-- Applied via Supabase MCP; kept here for version control / local replay.
+-- See README for setup instructions.

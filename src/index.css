@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #ECE8E1;
+  --color-surface: #FFFCFA;
+  --color-ink: #14110F;
+  --color-muted: #6F6860;
+  --color-line: #D9D2C8;
+  --color-gold: #C6A15B;
+  --color-gold-soft: #E8D5A3;
+  --color-berry: #A63D40;
+  --color-sage: #4F7A5A;
+  --color-sidebar: #14110F;
+  --color-sidebar-muted: #A39A8F;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  min-height: 100%;
+  min-height: 100dvh;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+  overflow-x: hidden;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+@media (max-width: 640px) {
+  .btn-primary,
+  .btn-ghost {
+    min-height: 44px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.bakery-bg {
+  background-color: #ECE8E1;
+  background-image:
+    radial-gradient(ellipse 70% 45% at 0% -10%, rgba(198, 161, 91, 0.18), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 100% 0%, rgba(166, 61, 64, 0.08), transparent 50%),
+    linear-gradient(180deg, rgba(255, 252, 250, 0.35), transparent 28%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+.surface-card {
+  background: #FFFCFA;
+  border: 1px solid rgba(217, 210, 200, 0.9);
+  border-radius: 1.25rem;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 18px 40px -28px rgba(20, 17, 15, 0.35);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.9rem;
+  background: #14110F;
+  color: #FFFCFA;
+  padding: 0.7rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.btn-primary:hover {
+  background: #2A2420;
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.9rem;
+  border: 1px solid #D9D2C8;
+  background: #FFFCFA;
+  color: #14110F;
+  padding: 0.7rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.btn-ghost:hover {
+  border-color: #C6A15B;
+  background: #FFF8EB;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #C4BBB0;
+  border-radius: 999px;
+}
+
+.cal-day {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.cal-day:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(20, 17, 15, 0.1);
+}
