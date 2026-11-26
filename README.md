@@ -30,6 +30,27 @@ npm run dev
 - Web: http://localhost:5173  
 - API: http://localhost:5001  
 
+## Deploy on Vercel
+
+```bash
+npx vercel --prod
+```
+
+Set these environment variables in the Vercel project (Production):
+
+- `VITE_SUPABASE_URL`
+- `VITE_SUPABASE_ANON_KEY`
+- `VITE_BAKERY_NAME`
+- `VITE_API_URL` (leave empty)
+- `SUPABASE_URL`
+- `SUPABASE_ANON_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY`
+- `MANAGER_NOTIFICATION_EMAIL`
+- `CORS_ORIGIN` (your Vercel URL, or `*`)
+- Optional: `SMTP_*` for attendance emails
+
+The React app builds to `dist`; Express runs as a serverless function under `/api`.
+
 ## First-time setup
 
 1. Open the app. If no manager exists and the service role key is set, the login page shows **Create Manager**.
