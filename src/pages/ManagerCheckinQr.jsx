@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { QRCodeSVG } from 'qrcode.react'
 import { RefreshCw, ShieldCheck, Loader2 } from 'lucide-react'
 import { fetchCurrentQr, rotateQr } from '../services/checkinService'
@@ -10,8 +10,11 @@ export default function ManagerCheckinQr() {
   const [secondsLeft, setSecondsLeft] = useState(0)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
+  const rotatingRef = useRef(false)
 
   const load = useCallback(async (force = false) => {
+    if (rotatingRef.current) return
+    rotatingRef.current = true
     try {
       setError('')
       const data = force ? await rotateQr() : await fetchCurrentQr()
@@ -25,6 +28,7 @@ export default function ManagerCheckinQr() {
     } catch (err) {
       setError(err.message)
     } finally {
+      rotatingRef.current = false
       setLoading(false)
     }
   }, [])
@@ -41,18 +45,13 @@ export default function ManagerCheckinQr() {
         Math.floor((new Date(token.expires_at).getTime() - Date.now()) / 1000)
       )
       setSecondsLeft(left)
-      if (left <= 1) load(true)
+      if (left <= 0) load(true)
     }, 1000)
     return () => clearInterval(tick)
   }, [token, load])
 
-  const qrPayload = token
-    ? JSON.stringify({
-        type: 'bakery_checkin',
-        code: token.code,
-        bakery: BAKERY_NAME,
-      })
-    : ''
+  // Encode plain code so phone scanners and our app both work reliably
+  const qrPayload = token?.code || ''
 
   return (
     <div className="space-y-6 max-w-3xl mx-auto">

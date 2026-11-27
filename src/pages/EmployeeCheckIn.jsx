@@ -8,6 +8,20 @@ import {
   verifyCheckin,
 } from '../services/checkinService'
 
+function extractCode(decoded) {
+  const raw = String(decoded || '').trim()
+  if (!raw) return ''
+  try {
+    const parsed = JSON.parse(raw)
+    if (parsed?.code) return String(parsed.code).trim().toUpperCase()
+  } catch {
+    // plain code string (preferred)
+  }
+  // Some cameras prepend URL noise — keep last token-like chunk
+  const match = raw.toUpperCase().match(/[A-Z0-9]{4,8}/)
+  return (match ? match[0] : raw).toUpperCase()
+}
+
 export default function EmployeeCheckIn() {
   const [mode, setMode] = useState('scan') // scan | manual
   const [code, setCode] = useState('')
@@ -16,8 +30,9 @@ export default function EmployeeCheckIn() {
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [scanning, setScanning] = useState(false)
-  const scannerRef = useRef(null)
   const html5Ref = useRef(null)
+  const submittingRef = useRef(false)
+  const readerId = 'qr-reader'
 
   async function loadStatus() {
     try {
@@ -38,13 +53,23 @@ export default function EmployeeCheckIn() {
     }
   }, [])
 
+  // Auto-start camera when entering scan mode (and not already checked in)
+  useEffect(() => {
+    if (mode === 'scan' && status && !status.checkedIn) {
+      const t = setTimeout(() => startScanner(), 250)
+      return () => clearTimeout(t)
+    }
+    return undefined
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mode, status?.checkedIn])
+
   async function stopScanner() {
     try {
       if (html5Ref.current) {
-        const running = html5Ref.current.isScanning
-        if (running) await html5Ref.current.stop()
-        await html5Ref.current.clear()
+        const scanner = html5Ref.current
         html5Ref.current = null
+        if (scanner.isScanning) await scanner.stop()
+        await scanner.clear()
       }
     } catch {
       // ignore cleanup errors
@@ -56,41 +81,52 @@ export default function EmployeeCheckIn() {
     setError('')
     setMessage('')
     await stopScanner()
+
+    const el = document.getElementById(readerId)
+    if (!el) {
+      setError('Camera view not ready. Try again or enter the code manually.')
+      return
+    }
+
     setScanning(true)
     try {
-      const scanner = new Html5Qrcode('qr-reader')
+      const scanner = new Html5Qrcode(readerId)
       html5Ref.current = scanner
       await scanner.start(
         { facingMode: 'environment' },
-        { fps: 8, qrbox: { width: 240, height: 240 } },
+        { fps: 10, qrbox: { width: 240, height: 240 }, aspectRatio: 1 },
         async (decoded) => {
-          let extracted = decoded
-          try {
-            const parsed = JSON.parse(decoded)
-            if (parsed?.code) extracted = parsed.code
-          } catch {
-            // plain code string
-          }
-          setCode(String(extracted).toUpperCase())
+          if (submittingRef.current) return
+          const extracted = extractCode(decoded)
+          if (!extracted) return
+          setCode(extracted)
           await stopScanner()
-          await submitCheckIn(String(extracted).toUpperCase())
+          await submitCheckIn(extracted)
         },
         () => {}
       )
     } catch (err) {
       setScanning(false)
-      setError(err.message || 'Unable to open camera. Use manual code entry.')
+      const msg = String(err?.message || err || '')
+      if (/NotAllowedError|Permission|denied/i.test(msg)) {
+        setError('Camera permission denied. Allow camera access, or enter the live code manually.')
+      } else if (/NotFoundError|Requested device not found/i.test(msg)) {
+        setError('No camera found on this device. Enter the live bakery code instead.')
+      } else {
+        setError(msg || 'Unable to open camera. Use manual code entry.')
+      }
       setMode('manual')
     }
   }
 
   async function submitCheckIn(overrideCode) {
-    const finalCode = String(overrideCode || code || '').trim().toUpperCase()
+    const finalCode = extractCode(overrideCode || code)
     if (!finalCode) {
       setError('Enter or scan the bakery QR code.')
       return
     }
-    if (submitting) return
+    if (submittingRef.current) return
+    submittingRef.current = true
     setSubmitting(true)
     setError('')
     setMessage('')
@@ -99,9 +135,8 @@ export default function EmployeeCheckIn() {
       if (status?.require_geofence) {
         location = await getCurrentPosition()
       } else {
-        // Best-effort location even if not required (helps audits)
         try {
-          location = await getCurrentPosition({ timeout: 8000 })
+          location = await getCurrentPosition({ timeout: 5000 })
         } catch {
           location = {}
         }
@@ -122,7 +157,12 @@ export default function EmployeeCheckIn() {
       await loadStatus()
     } catch (err) {
       setError(err.message)
+      // Allow retry with camera after a failed scan
+      if (mode === 'scan') {
+        setTimeout(() => startScanner(), 600)
+      }
     } finally {
+      submittingRef.current = false
       setSubmitting(false)
     }
   }
@@ -159,7 +199,7 @@ export default function EmployeeCheckIn() {
           <div className="flex gap-2">
             <button
               type="button"
-              onClick={() => { setMode('scan'); startScanner() }}
+              onClick={() => { setMode('scan') }}
               className={`flex-1 btn-ghost text-xs ${mode === 'scan' ? '!bg-[#14110F] !text-white !border-[#14110F]' : ''}`}
             >
               <Camera size={14} /> Scan QR
@@ -175,7 +215,7 @@ export default function EmployeeCheckIn() {
 
           {mode === 'scan' && (
             <div>
-              <div id="qr-reader" ref={scannerRef} className="overflow-hidden rounded-2xl bg-black/5 min-h-[240px]" />
+              <div id={readerId} className="overflow-hidden rounded-2xl bg-black/5 min-h-[240px]" />
               {!scanning && (
                 <button type="button" onClick={startScanner} className="btn-primary w-full mt-3">
                   <Camera size={16} /> Start camera
@@ -202,6 +242,7 @@ export default function EmployeeCheckIn() {
                   onChange={(e) => setCode(e.target.value.toUpperCase())}
                   placeholder="ABC123"
                   maxLength={8}
+                  autoComplete="off"
                   required
                 />
               </label>

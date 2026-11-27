@@ -14,6 +14,10 @@ const DEMO_ACCOUNTS = {
     email: 'employee@sweetcrumb.com',
     password: 'Employee@123',
   },
+  employee2: {
+    email: 'employee2@sweetcrumb.com',
+    password: 'Employee2@123',
+  },
 }
 
 export default function Login() {
@@ -181,12 +185,15 @@ export default function Login() {
                   <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#6F6860] mb-2 text-center">
                     Demo fill
                   </p>
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-3 gap-2">
                     <button type="button" onClick={() => fillDemo('manager')} className="btn-ghost text-xs">
                       <Shield size={14} /> Manager
                     </button>
                     <button type="button" onClick={() => fillDemo('employee')} className="btn-ghost text-xs">
-                      <UserRound size={14} /> Employee
+                      <UserRound size={14} /> Emp 1
+                    </button>
+                    <button type="button" onClick={() => fillDemo('employee2')} className="btn-ghost text-xs">
+                      <UserRound size={14} /> Emp 2
                     </button>
                   </div>
                 </div>

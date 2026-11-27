@@ -107,10 +107,11 @@ router.post('/verify', requireAuth, async (req, res) => {
       })
 
       if (result.isNew) {
-        await req.db
-          .from('checkin_tokens')
-          .update({ used_count: (tokenResult.token.used_count || 0) + 1 })
-          .eq('id', tokenResult.token.id)
+        try {
+          await req.db.rpc('bump_checkin_token_use', { p_id: tokenResult.token.id })
+        } catch (bumpErr) {
+          console.error('Token use bump failed:', bumpErr)
+        }
 
         try {
           await sendAttendanceNotification({
