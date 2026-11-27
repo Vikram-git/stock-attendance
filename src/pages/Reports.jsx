@@ -32,6 +32,7 @@ export default function Reports() {
         Email: emp.email,
         'Attendance Status': statusColor(status).label,
         'Check-in Time': formatTime(att?.check_in_time),
+        'Check-out Time': formatTime(att?.check_out_time),
       }
     })
     exportCombinedAttendanceCSV(rows)

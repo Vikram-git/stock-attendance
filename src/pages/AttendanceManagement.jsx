@@ -78,6 +78,7 @@ export default function AttendanceManagement() {
           sno: idx + 1,
           todayStatus: status,
           check_in_time: att?.check_in_time || null,
+          check_out_time: att?.check_out_time || null,
         }
       })
       .filter((r) => {
@@ -139,6 +140,7 @@ export default function AttendanceManagement() {
       Email: r.email,
       'Attendance Status': statusColor(r.todayStatus).label,
       'Check-in Time': formatTime(r.check_in_time),
+      'Check-out Time': formatTime(r.check_out_time),
     }))
     exportCombinedAttendanceCSV(csvRows)
   }
@@ -161,6 +163,11 @@ export default function AttendanceManagement() {
       key: 'check_in_time',
       label: 'Check-in Time',
       render: (row) => formatTime(row.check_in_time),
+    },
+    {
+      key: 'check_out_time',
+      label: 'Check-out Time',
+      render: (row) => formatTime(row.check_out_time),
     },
     {
       key: 'actions',

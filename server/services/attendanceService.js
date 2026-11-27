@@ -21,7 +21,8 @@ export async function recordCheckIn(db, profile, meta = {}) {
     return {
       attendance: existing,
       isNew: false,
-      message: 'Attendance already recorded for today. Original check-in time preserved.',
+      action: 'checkin',
+      message: 'Already checked in today. Original check-in time preserved.',
     }
   }
 
@@ -55,7 +56,8 @@ export async function recordCheckIn(db, profile, meta = {}) {
       return {
         attendance: again,
         isNew: false,
-        message: 'Attendance already recorded for today.',
+        action: 'checkin',
+        message: 'Already checked in today.',
       }
     }
     throw error
@@ -64,7 +66,57 @@ export async function recordCheckIn(db, profile, meta = {}) {
   return {
     attendance: data,
     isNew: true,
-    message: 'Attendance recorded successfully.',
+    action: 'checkin',
+    message: 'Check-in recorded successfully.',
+  }
+}
+
+export async function recordCheckOut(db, profile, meta = {}) {
+  const attendanceDate = todayISO()
+
+  const { data: existing } = await db
+    .from('attendance')
+    .select('*')
+    .eq('employee_id', profile.id)
+    .eq('attendance_date', attendanceDate)
+    .maybeSingle()
+
+  if (!existing) {
+    return {
+      ok: false,
+      error: 'Check in first before checking out.',
+    }
+  }
+  if (existing.check_out_time) {
+    return {
+      attendance: existing,
+      isNew: false,
+      action: 'checkout',
+      message: 'Already checked out today. Original check-out time preserved.',
+    }
+  }
+
+  // Prefer SECURITY DEFINER RPC so employees can update checkout without broad UPDATE RLS
+  const client = meta.userClient || db
+  const { data, error } = await client.rpc('employee_record_checkout', {
+    p_token_id: meta.token_id ?? null,
+    p_method: meta.checkout_method || 'qr',
+    p_latitude: meta.latitude ?? null,
+    p_longitude: meta.longitude ?? null,
+    p_accuracy: meta.accuracy ?? null,
+    p_client_ip: meta.client_ip ?? null,
+    p_attendance_date: attendanceDate,
+  })
+
+  if (error) {
+    throw new Error(error.message || 'Checkout failed')
+  }
+
+  return {
+    attendance: data,
+    isNew: true,
+    action: 'checkout',
+    message: 'Check-out recorded successfully.',
   }
 }
 

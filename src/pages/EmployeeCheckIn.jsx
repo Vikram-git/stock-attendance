@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Html5Qrcode } from 'html5-qrcode'
 import { format } from 'date-fns'
-import { Camera, Keyboard, Loader2, MapPin, ShieldCheck, CheckCircle2 } from 'lucide-react'
+import { Camera, Keyboard, Loader2, MapPin, ShieldCheck, CheckCircle2, LogIn, LogOut } from 'lucide-react'
 import {
   fetchCheckinStatus,
   getCurrentPosition,
@@ -15,9 +15,8 @@ function extractCode(decoded) {
     const parsed = JSON.parse(raw)
     if (parsed?.code) return String(parsed.code).trim().toUpperCase()
   } catch {
-    // plain code string (preferred)
+    // plain code
   }
-  // Some cameras prepend URL noise — keep last token-like chunk
   const match = raw.toUpperCase().match(/[A-Z0-9]{4,8}/)
   return (match ? match[0] : raw).toUpperCase()
 }
@@ -33,6 +32,11 @@ export default function EmployeeCheckIn() {
   const html5Ref = useRef(null)
   const submittingRef = useRef(false)
   const readerId = 'qr-reader'
+
+  const checkedIn = Boolean(status?.checkedIn)
+  const checkedOut = Boolean(status?.checkedOut)
+  const needsAction = !checkedIn || (checkedIn && !checkedOut)
+  const nextAction = !checkedIn ? 'checkin' : 'checkout'
 
   async function loadStatus() {
     try {
@@ -53,15 +57,14 @@ export default function EmployeeCheckIn() {
     }
   }, [])
 
-  // Auto-start camera when entering scan mode (and not already checked in)
   useEffect(() => {
-    if (mode === 'scan' && status && !status.checkedIn) {
+    if (mode === 'scan' && status && needsAction) {
       const t = setTimeout(() => startScanner(), 250)
       return () => clearTimeout(t)
     }
     return undefined
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mode, status?.checkedIn])
+  }, [mode, status?.checkedIn, status?.checkedOut])
 
   async function stopScanner() {
     try {
@@ -72,21 +75,16 @@ export default function EmployeeCheckIn() {
         await scanner.clear()
       }
     } catch {
-      // ignore cleanup errors
+      // ignore
     }
     setScanning(false)
   }
 
   async function startScanner() {
     setError('')
-    setMessage('')
     await stopScanner()
-
     const el = document.getElementById(readerId)
-    if (!el) {
-      setError('Camera view not ready. Try again or enter the code manually.')
-      return
-    }
+    if (!el) return
 
     setScanning(true)
     try {
@@ -101,7 +99,7 @@ export default function EmployeeCheckIn() {
           if (!extracted) return
           setCode(extracted)
           await stopScanner()
-          await submitCheckIn(extracted)
+          await submitCheck(extracted)
         },
         () => {}
       )
@@ -119,7 +117,7 @@ export default function EmployeeCheckIn() {
     }
   }
 
-  async function submitCheckIn(overrideCode) {
+  async function submitCheck(overrideCode) {
     const finalCode = extractCode(overrideCode || code)
     if (!finalCode) {
       setError('Enter or scan the bakery QR code.')
@@ -149,7 +147,13 @@ export default function EmployeeCheckIn() {
         accuracy: location.accuracy,
       })
 
-      if (result.isNew) {
+      if (result.action === 'checkout') {
+        if (result.isNew) {
+          setMessage(`Checked out at ${format(new Date(result.attendance.check_out_time), 'hh:mm:ss a')}`)
+        } else {
+          setMessage(result.message)
+        }
+      } else if (result.isNew) {
         setMessage(`Checked in at ${format(new Date(result.attendance.check_in_time), 'hh:mm:ss a')}`)
       } else {
         setMessage(result.message)
@@ -157,17 +161,12 @@ export default function EmployeeCheckIn() {
       await loadStatus()
     } catch (err) {
       setError(err.message)
-      // Allow retry with camera after a failed scan
-      if (mode === 'scan') {
-        setTimeout(() => startScanner(), 600)
-      }
+      if (mode === 'scan') setTimeout(() => startScanner(), 600)
     } finally {
       submittingRef.current = false
       setSubmitting(false)
     }
   }
-
-  const alreadyIn = status?.checkedIn
 
   return (
     <div className="space-y-6 max-w-xl mx-auto">
@@ -175,31 +174,64 @@ export default function EmployeeCheckIn() {
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C6A15B]">
           Bakery presence required
         </p>
-        <h2 className="font-display text-2xl font-bold mt-2">Secure Check-In</h2>
+        <h2 className="font-display text-2xl font-bold mt-2">Secure Check-In / Out</h2>
         <p className="text-sm text-[#C9C2B8] mt-2">
-          Attendance is marked only after scanning the live bakery QR
-          {status?.require_geofence ? ' while you are near the bakery.' : '.'}
+          Scan the bakery <strong>Check-In</strong> QR when you arrive and the <strong>Check-Out</strong> QR when you leave.
+          {status?.require_geofence ? ' You must be near the bakery.' : ''}
         </p>
       </div>
 
-      {alreadyIn ? (
-        <div className="surface-card p-5 flex items-start gap-3">
-          <CheckCircle2 className="text-[#4F7A5A] shrink-0" />
-          <div>
-            <p className="font-semibold text-[#14110F]">Already checked in today</p>
-            <p className="text-sm text-[#6F6860] mt-1">
-              {status?.attendance?.check_in_time
-                ? `First check-in: ${format(new Date(status.attendance.check_in_time), 'hh:mm:ss a')}`
-                : 'Your presence for today is locked.'}
+      {(checkedIn || checkedOut) && (
+        <div className="surface-card p-5 space-y-3">
+          {checkedIn && (
+            <div className="flex items-start gap-3">
+              <CheckCircle2 className="text-[#4F7A5A] shrink-0" />
+              <div>
+                <p className="font-semibold text-[#14110F] flex items-center gap-1.5">
+                  <LogIn size={14} /> Checked in
+                </p>
+                <p className="text-sm text-[#6F6860] mt-1">
+                  {status?.attendance?.check_in_time
+                    ? format(new Date(status.attendance.check_in_time), 'hh:mm:ss a')
+                    : 'Present'}
+                </p>
+              </div>
+            </div>
+          )}
+          {checkedOut ? (
+            <div className="flex items-start gap-3">
+              <CheckCircle2 className="text-[#C6A15B] shrink-0" />
+              <div>
+                <p className="font-semibold text-[#14110F] flex items-center gap-1.5">
+                  <LogOut size={14} /> Checked out
+                </p>
+                <p className="text-sm text-[#6F6860] mt-1">
+                  {format(new Date(status.attendance.check_out_time), 'hh:mm:ss a')}
+                </p>
+              </div>
+            </div>
+          ) : checkedIn ? (
+            <p className="text-sm text-[#6F6860]">
+              Next: scan the amber <strong>Check-Out</strong> QR before you leave.
             </p>
-          </div>
+          ) : null}
         </div>
-      ) : (
+      )}
+
+      {needsAction && (
         <div className="surface-card p-5 space-y-4">
+          <div className={`rounded-xl px-3 py-2 text-sm font-medium ${
+            nextAction === 'checkin' ? 'bg-emerald-50 text-emerald-800' : 'bg-amber-50 text-amber-900'
+          }`}>
+            {nextAction === 'checkin'
+              ? 'Scan the green Check-In QR (or enter its live code).'
+              : 'Scan the amber Check-Out QR (or enter its live code).'}
+          </div>
+
           <div className="flex gap-2">
             <button
               type="button"
-              onClick={() => { setMode('scan') }}
+              onClick={() => setMode('scan')}
               className={`flex-1 btn-ghost text-xs ${mode === 'scan' ? '!bg-[#14110F] !text-white !border-[#14110F]' : ''}`}
             >
               <Camera size={14} /> Scan QR
@@ -228,13 +260,13 @@ export default function EmployeeCheckIn() {
             <form
               onSubmit={(e) => {
                 e.preventDefault()
-                submitCheckIn()
+                submitCheck()
               }}
               className="space-y-3"
             >
               <label className="block space-y-1.5">
                 <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#6F6860]">
-                  Bakery code
+                  {nextAction === 'checkin' ? 'Check-In code' : 'Check-Out code'}
                 </span>
                 <input
                   className="w-full rounded-xl border border-[#D9D2C8] px-3 py-3 text-center text-2xl font-bold tracking-[0.25em] uppercase"
@@ -247,7 +279,13 @@ export default function EmployeeCheckIn() {
                 />
               </label>
               <button type="submit" disabled={submitting} className="btn-primary w-full disabled:opacity-60">
-                {submitting ? <Loader2 className="animate-spin" size={18} /> : 'Verify & Check In'}
+                {submitting ? (
+                  <Loader2 className="animate-spin" size={18} />
+                ) : nextAction === 'checkin' ? (
+                  'Verify & Check In'
+                ) : (
+                  'Verify & Check Out'
+                )}
               </button>
             </form>
           )}
@@ -271,8 +309,8 @@ export default function EmployeeCheckIn() {
         <p className="font-semibold text-[#14110F] flex items-center gap-1.5">
           <ShieldCheck size={14} className="text-[#4F7A5A]" /> Anti-cheat rules
         </p>
-        <p>• Logging in from home does not mark you present.</p>
-        <p>• Only the live bakery QR (or its short code) works.</p>
+        <p>• Login alone does not mark you present.</p>
+        <p>• Use Check-In QR on arrival and Check-Out QR when leaving.</p>
         <p>• Expired/old screenshots are rejected automatically.</p>
       </div>
     </div>

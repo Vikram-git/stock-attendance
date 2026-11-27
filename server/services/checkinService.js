@@ -31,12 +31,13 @@ export async function deactivateExpiredTokens(db) {
     .lt('expires_at', new Date().toISOString())
 }
 
-export async function getActiveToken(db) {
+export async function getActiveToken(db, purpose = 'checkin') {
   await deactivateExpiredTokens(db)
   const { data } = await db
     .from('checkin_tokens')
     .select('*')
     .eq('is_active', true)
+    .eq('purpose', purpose)
     .gt('expires_at', new Date().toISOString())
     .order('created_at', { ascending: false })
     .limit(1)
@@ -44,11 +45,15 @@ export async function getActiveToken(db) {
   return data
 }
 
-export async function rotateCheckinToken(db, managerId, rotateSeconds = 45) {
+export async function rotateCheckinToken(db, managerId, rotateSeconds = 45, purpose = 'checkin') {
   await deactivateExpiredTokens(db)
 
-  // Deactivate any currently active tokens so only one QR is valid
-  await db.from('checkin_tokens').update({ is_active: false }).eq('is_active', true)
+  // Deactivate only tokens for this purpose so check-in and check-out can both stay live
+  await db
+    .from('checkin_tokens')
+    .update({ is_active: false })
+    .eq('is_active', true)
+    .eq('purpose', purpose)
 
   let code = randomCode(6)
   for (let attempt = 0; attempt < 5; attempt += 1) {
@@ -60,6 +65,7 @@ export async function rotateCheckinToken(db, managerId, rotateSeconds = 45) {
         created_by: managerId,
         expires_at: expiresAt,
         is_active: true,
+        purpose,
       })
       .select()
       .single()
@@ -71,13 +77,46 @@ export async function rotateCheckinToken(db, managerId, rotateSeconds = 45) {
     }
     throw error
   }
-  throw new Error('Failed to generate unique check-in code')
+  throw new Error(`Failed to generate unique ${purpose} code`)
 }
 
-export async function validateToken(db, code) {
+export async function ensureGateTokens(db, managerId, rotateSeconds = 45) {
+  const purposes = ['checkin', 'checkout']
+  const tokens = {}
+  for (const purpose of purposes) {
+    let token = await getActiveToken(db, purpose)
+    const needsRotate =
+      !token || new Date(token.expires_at).getTime() - Date.now() < 8000
+    if (needsRotate) {
+      token = await rotateCheckinToken(db, managerId, rotateSeconds, purpose)
+    }
+    tokens[purpose] = token
+  }
+  return tokens
+}
+
+export async function rotateGateTokens(db, managerId, rotateSeconds = 45) {
+  return {
+    checkin: await rotateCheckinToken(db, managerId, rotateSeconds, 'checkin'),
+    checkout: await rotateCheckinToken(db, managerId, rotateSeconds, 'checkout'),
+  }
+}
+
+export function serializeToken(token) {
+  if (!token) return null
+  return {
+    id: token.id,
+    code: token.code,
+    purpose: token.purpose || 'checkin',
+    expires_at: token.expires_at,
+    created_at: token.created_at,
+  }
+}
+
+export async function validateToken(db, code, expectedPurpose = null) {
   await deactivateExpiredTokens(db)
   const normalized = String(code || '').trim().toUpperCase()
-  if (!normalized) return { ok: false, error: 'Check-in code is required' }
+  if (!normalized) return { ok: false, error: 'Bakery QR code is required' }
 
   const { data: token } = await db
     .from('checkin_tokens')
@@ -86,7 +125,9 @@ export async function validateToken(db, code) {
     .eq('is_active', true)
     .maybeSingle()
 
-  if (!token) return { ok: false, error: 'Invalid or expired bakery QR code. Ask manager to show a fresh code.' }
+  if (!token) {
+    return { ok: false, error: 'Invalid or expired bakery QR code. Ask manager to show a fresh code.' }
+  }
   if (new Date(token.expires_at).getTime() < Date.now()) {
     await db.from('checkin_tokens').update({ is_active: false }).eq('id', token.id)
     return { ok: false, error: 'This QR code has expired. Scan the latest bakery QR.' }
@@ -94,7 +135,17 @@ export async function validateToken(db, code) {
   if (token.max_uses != null && token.used_count >= token.max_uses) {
     return { ok: false, error: 'This QR code has reached its use limit.' }
   }
-  return { ok: true, token }
+  const purpose = token.purpose || 'checkin'
+  if (expectedPurpose && purpose !== expectedPurpose) {
+    return {
+      ok: false,
+      error:
+        expectedPurpose === 'checkout'
+          ? 'That is a check-in QR. Scan the Check-Out QR to leave.'
+          : 'That is a check-out QR. Scan the Check-In QR to mark present.',
+    }
+  }
+  return { ok: true, token: { ...token, purpose } }
 }
 
 export function validateGeofence(settings, latitude, longitude) {

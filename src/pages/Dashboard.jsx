@@ -188,7 +188,10 @@ export default function Dashboard() {
                 <span className="inline-flex rounded-full bg-[#4F7A5A]/15 text-[#4F7A5A] text-xs font-bold px-2.5 py-1">
                   PRESENT
                 </span>
-                <p className="text-xs text-[#6F6860] mt-1">{formatTime(r.check_in_time)}</p>
+                <p className="text-xs text-[#6F6860] mt-1">
+                  In {formatTime(r.check_in_time)}
+                  {r.check_out_time ? ` · Out ${formatTime(r.check_out_time)}` : ''}
+                </p>
               </div>
             </div>
           ))}
