@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Plus, Pencil, KeyRound, UserX } from 'lucide-react'
+import { Plus, Pencil, KeyRound, UserX, Eye, EyeOff } from 'lucide-react'
 import DataTable from '../components/DataTable'
 import Modal from '../components/Modal'
 import EmployeeForm from '../components/EmployeeForm'
@@ -16,6 +16,7 @@ export default function EmployeeManagement() {
   const [modal, setModal] = useState(null)
   const [resetTarget, setResetTarget] = useState(null)
   const [newPassword, setNewPassword] = useState('')
+  const [showResetPassword, setShowResetPassword] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
 
@@ -128,20 +129,47 @@ export default function EmployeeManagement() {
         />
       </Modal>
 
-      <Modal open={!!resetTarget} onClose={() => setResetTarget(null)} title="Reset Password">
+      <Modal
+        open={!!resetTarget}
+        onClose={() => {
+          setResetTarget(null)
+          setShowResetPassword(false)
+          setNewPassword('')
+        }}
+        title="Reset Password"
+      >
         <p className="text-sm text-[#8B7355] mb-3">
           Set a new password for <strong>{resetTarget?.full_name}</strong>
         </p>
-        <input
-          type="password"
-          className="w-full rounded-xl border border-[#E8D5C4] px-3 py-2.5 text-sm mb-4"
-          placeholder="New password (min 6)"
-          value={newPassword}
-          onChange={(e) => setNewPassword(e.target.value)}
-          minLength={6}
-        />
+        <div className="relative mb-4">
+          <input
+            type={showResetPassword ? 'text' : 'password'}
+            className="w-full rounded-xl border border-[#E8D5C4] px-3 py-2.5 pr-10 text-sm"
+            placeholder="New password (min 6)"
+            value={newPassword}
+            onChange={(e) => setNewPassword(e.target.value)}
+            minLength={6}
+            autoComplete="new-password"
+          />
+          <button
+            type="button"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6F4E37]"
+            onClick={() => setShowResetPassword((v) => !v)}
+            aria-label={showResetPassword ? 'Hide password' : 'Show password'}
+          >
+            {showResetPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+          </button>
+        </div>
         <div className="flex gap-2">
-          <button type="button" onClick={() => setResetTarget(null)} className="flex-1 rounded-xl border border-[#E8D5C4] py-2.5 text-sm">
+          <button
+            type="button"
+            onClick={() => {
+              setResetTarget(null)
+              setShowResetPassword(false)
+              setNewPassword('')
+            }}
+            className="flex-1 rounded-xl border border-[#E8D5C4] py-2.5 text-sm"
+          >
             Cancel
           </button>
           <button

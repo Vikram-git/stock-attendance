@@ -4,6 +4,12 @@ import { supabaseAdmin, hasServiceRole } from '../config/supabase.js'
 
 const router = Router()
 
+function rpcErrorMessage(err) {
+  const msg = err?.message || String(err)
+  // PostgREST wraps raise exception as "..."
+  return msg.replace(/^.*ERROR:\s*/i, '').split('\n')[0]
+}
+
 router.get('/', requireAuth, requireManager, async (req, res) => {
   try {
     const { data, error } = await req.db
@@ -20,12 +26,6 @@ router.get('/', requireAuth, requireManager, async (req, res) => {
 
 router.post('/', requireAuth, requireManager, async (req, res) => {
   try {
-    if (!hasServiceRole() || !supabaseAdmin) {
-      return res.status(503).json({
-        error: 'SUPABASE_SERVICE_ROLE_KEY is required on the server to create employee accounts. Add it to your .env file.',
-      })
-    }
-
     const { full_name, email, password, employee_id, account_status = 'active' } = req.body
     if (!full_name || !email || !password) {
       return res.status(400).json({ error: 'full_name, email, and password are required' })
@@ -35,38 +35,54 @@ router.post('/', requireAuth, requireManager, async (req, res) => {
       return res.status(400).json({ error: 'Password must be at least 6 characters' })
     }
 
-    const { data: authData, error: authError } = await supabaseAdmin.auth.admin.createUser({
-      email,
-      password,
-      email_confirm: true,
-      user_metadata: {
-        full_name,
-        role: 'employee',
-        employee_id: employee_id || null,
-        account_status,
-      },
-    })
+    // Prefer Admin API when service role is configured; otherwise use manager RPC.
+    if (hasServiceRole() && supabaseAdmin) {
+      const { data: authData, error: authError } = await supabaseAdmin.auth.admin.createUser({
+        email,
+        password,
+        email_confirm: true,
+        user_metadata: {
+          full_name,
+          role: 'employee',
+          employee_id: employee_id || null,
+          account_status,
+        },
+      })
 
-    if (authError) {
-      return res.status(400).json({ error: authError.message })
+      if (authError) {
+        return res.status(400).json({ error: authError.message })
+      }
+
+      const { data: profile, error: profileError } = await supabaseAdmin
+        .from('profiles')
+        .upsert({
+          id: authData.user.id,
+          full_name,
+          email,
+          role: 'employee',
+          employee_id: employee_id || null,
+          account_status,
+        })
+        .select()
+        .single()
+
+      if (profileError) {
+        return res.status(500).json({ error: profileError.message })
+      }
+
+      return res.status(201).json({ employee: profile })
     }
 
-    // Ensure profile fields are correct (trigger may have created stub)
-    const { data: profile, error: profileError } = await supabaseAdmin
-      .from('profiles')
-      .upsert({
-        id: authData.user.id,
-        full_name,
-        email,
-        role: 'employee',
-        employee_id: employee_id || null,
-        account_status,
-      })
-      .select()
-      .single()
+    const { data: profile, error } = await req.supabase.rpc('manager_create_employee', {
+      p_full_name: full_name,
+      p_email: email,
+      p_password: password,
+      p_employee_id: employee_id || null,
+      p_account_status: account_status,
+    })
 
-    if (profileError) {
-      return res.status(500).json({ error: profileError.message })
+    if (error) {
+      return res.status(400).json({ error: rpcErrorMessage(error) })
     }
 
     res.status(201).json({ employee: profile })
@@ -102,21 +118,27 @@ router.patch('/:id', requireAuth, requireManager, async (req, res) => {
 
 router.post('/:id/reset-password', requireAuth, requireManager, async (req, res) => {
   try {
-    if (!hasServiceRole() || !supabaseAdmin) {
-      return res.status(503).json({
-        error: 'SUPABASE_SERVICE_ROLE_KEY is required to reset passwords.',
-      })
-    }
-
     const { password } = req.body
     if (!password || password.length < 6) {
       return res.status(400).json({ error: 'Password must be at least 6 characters' })
     }
 
-    const { error } = await supabaseAdmin.auth.admin.updateUserById(req.params.id, {
-      password,
+    if (hasServiceRole() && supabaseAdmin) {
+      const { error } = await supabaseAdmin.auth.admin.updateUserById(req.params.id, {
+        password,
+      })
+      if (error) throw error
+      return res.json({ success: true, message: 'Password reset successfully' })
+    }
+
+    const { error } = await req.supabase.rpc('manager_reset_employee_password', {
+      p_user_id: req.params.id,
+      p_password: password,
     })
-    if (error) throw error
+    if (error) {
+      return res.status(400).json({ error: rpcErrorMessage(error) })
+    }
+
     res.json({ success: true, message: 'Password reset successfully' })
   } catch (err) {
     res.status(500).json({ error: err.message })

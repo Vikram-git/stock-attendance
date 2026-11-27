@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Loader2 } from 'lucide-react'
+import { Eye, EyeOff, Loader2 } from 'lucide-react'
 
 export default function EmployeeForm({ initial, onSubmit, onCancel }) {
   const isEdit = Boolean(initial)
@@ -10,6 +10,7 @@ export default function EmployeeForm({ initial, onSubmit, onCancel }) {
     password: '',
     account_status: initial?.account_status || 'active',
   })
+  const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
@@ -65,14 +66,25 @@ export default function EmployeeForm({ initial, onSubmit, onCancel }) {
       {!isEdit && (
         <label className="block space-y-1.5">
           <span className="text-xs font-semibold text-[#6F4E37] uppercase tracking-wide">Password</span>
-          <input
-            type="password"
-            className="w-full rounded-xl border border-[#E8D5C4] px-3 py-2.5 text-sm outline-none focus:border-[#F4A261] focus:ring-2 focus:ring-[#F4A261]/20"
-            value={form.password}
-            onChange={(e) => update('password', e.target.value)}
-            minLength={6}
-            required
-          />
+          <div className="relative">
+            <input
+              type={showPassword ? 'text' : 'password'}
+              className="w-full rounded-xl border border-[#E8D5C4] px-3 py-2.5 pr-10 text-sm outline-none focus:border-[#F4A261] focus:ring-2 focus:ring-[#F4A261]/20"
+              value={form.password}
+              onChange={(e) => update('password', e.target.value)}
+              minLength={6}
+              required
+              autoComplete="new-password"
+            />
+            <button
+              type="button"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6F4E37]"
+              onClick={() => setShowPassword((v) => !v)}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+            >
+              {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+            </button>
+          </div>
         </label>
       )}
       {isEdit && (
