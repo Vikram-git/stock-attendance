@@ -22,6 +22,12 @@ router.patch('/', requireAuth, requireManager, async (req, res) => {
       'working_days',
       'weekly_offs',
       'manager_notification_email',
+      'bakery_latitude',
+      'bakery_longitude',
+      'geofence_radius_meters',
+      'require_geofence',
+      'require_qr_checkin',
+      'qr_rotate_seconds',
     ]
     const updates = {}
     for (const key of allowed) {

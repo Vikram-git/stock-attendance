@@ -1,39 +1,20 @@
 import { Router } from 'express'
 import { requireAuth, requireManager } from '../middleware/auth.js'
-import { recordCheckIn } from '../services/attendanceService.js'
-import { sendAttendanceNotification } from '../services/emailService.js'
-import { supabaseAdmin } from '../config/supabase.js'
 
 const router = Router()
 
-/** Employee (or manager) check-in — records attendance once per day */
+/**
+ * Legacy open check-in disabled for employees.
+ * Employees must use /api/checkin/verify with bakery QR (+ optional geofence).
+ */
 router.post('/check-in', requireAuth, async (req, res) => {
-  try {
-    const db = req.db
-    const result = await recordCheckIn(db, req.profile)
-
-    let emailResult = null
-    if (result.isNew && req.profile.role === 'employee') {
-      try {
-        emailResult = await sendAttendanceNotification({
-          employee: req.profile,
-          checkInTime: result.attendance.check_in_time,
-          attendanceDate: result.attendance.attendance_date,
-        })
-      } catch (emailErr) {
-        console.error('Attendance email failed:', emailErr)
-        emailResult = { sent: false, error: emailErr.message }
-      }
-    }
-
-    res.json({
-      ...result,
-      email: emailResult,
+  if (req.profile.role === 'employee') {
+    return res.status(403).json({
+      error: 'Login alone cannot mark attendance. Use bakery QR Check-In while at the bakery.',
+      code: 'QR_CHECKIN_REQUIRED',
     })
-  } catch (err) {
-    console.error('Check-in error:', err)
-    res.status(500).json({ error: err.message || 'Failed to record attendance' })
   }
+  return res.status(403).json({ error: 'Use attendance correction tools for manager overrides.' })
 })
 
 /** Manager: correct attendance with audit trail */
@@ -77,6 +58,7 @@ router.post('/correct', requireAuth, requireManager, async (req, res) => {
           status: new_status,
           check_in_time: check_in_time || null,
           notes: reason,
+          checkin_method: 'manager',
         })
         .select()
         .single()
@@ -128,6 +110,7 @@ router.post('/manual', requireAuth, requireManager, async (req, res) => {
         status,
         check_in_time: check_in_time || new Date().toISOString(),
         notes: reason,
+        checkin_method: 'manager',
       })
       .select()
       .single()

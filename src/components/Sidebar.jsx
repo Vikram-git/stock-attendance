@@ -9,6 +9,8 @@ import {
   Settings,
   LogOut,
   X,
+  QrCode,
+  ScanLine,
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { BAKERY_NAME } from '../services/supabase'
@@ -19,12 +21,14 @@ const managerLinks = [
   { to: '/inventory', label: 'Stock Management', icon: Package },
   { to: '/employees', label: 'Employee Management', icon: Users },
   { to: '/attendance', label: 'Attendance', icon: CalendarCheck },
+  { to: '/checkin-qr', label: 'Bakery QR Gate', icon: QrCode },
   { to: '/leaves', label: 'Leave Requests', icon: Umbrella },
   { to: '/reports', label: 'Reports', icon: FileBarChart },
   { to: '/settings', label: 'Settings', icon: Settings },
 ]
 
 const employeeLinks = [
+  { to: '/check-in', label: 'Secure Check-In', icon: ScanLine },
   { to: '/my-attendance', label: 'My Attendance', icon: CalendarCheck },
   { to: '/my-leaves', label: 'Leave Requests', icon: Umbrella },
   { to: '/my-reports', label: 'My Reports', icon: FileBarChart },

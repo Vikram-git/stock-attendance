@@ -20,9 +20,33 @@ export default function Settings() {
         manager_notification_email: settings.manager_notification_email || 'vikrock516@gmail.com',
         working_days: settings.working_days || [1, 2, 3, 4, 5, 6],
         weekly_offs: settings.weekly_offs || [0],
+        bakery_latitude: settings.bakery_latitude ?? '',
+        bakery_longitude: settings.bakery_longitude ?? '',
+        geofence_radius_meters: settings.geofence_radius_meters ?? 100,
+        require_geofence: Boolean(settings.require_geofence),
+        require_qr_checkin: settings.require_qr_checkin !== false,
+        qr_rotate_seconds: settings.qr_rotate_seconds ?? 45,
       })
     }
   }, [settings])
+
+  function useMyLocation() {
+    if (!navigator.geolocation) {
+      setError('Geolocation not supported on this device')
+      return
+    }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setForm((f) => ({
+          ...f,
+          bakery_latitude: Number(pos.coords.latitude.toFixed(6)),
+          bakery_longitude: Number(pos.coords.longitude.toFixed(6)),
+        }))
+        setMessage('Bakery coordinates captured from this device')
+      },
+      (err) => setError(err.message || 'Unable to read location')
+    )
+  }
 
   function toggleDay(day, listKey) {
     setForm((f) => {
@@ -37,7 +61,13 @@ export default function Settings() {
     e.preventDefault()
     setError('')
     try {
-      await updateSettings(form)
+      await updateSettings({
+        ...form,
+        bakery_latitude: form.bakery_latitude === '' ? null : Number(form.bakery_latitude),
+        bakery_longitude: form.bakery_longitude === '' ? null : Number(form.bakery_longitude),
+        geofence_radius_meters: Number(form.geofence_radius_meters),
+        qr_rotate_seconds: Number(form.qr_rotate_seconds),
+      })
       setMessage('Settings saved')
       await reload()
     } catch (err) {
@@ -111,6 +141,76 @@ export default function Settings() {
                 {label}
               </button>
             ))}
+          </div>
+        </div>
+
+        <div className="border-t border-[#E8D5C4] pt-4 space-y-3">
+          <h4 className="font-display text-base font-semibold text-[#2C1E14]">Anti-cheat check-in</h4>
+          <label className="flex items-center gap-2 text-sm text-[#2C1E14]">
+            <input
+              type="checkbox"
+              checked={form.require_qr_checkin}
+              onChange={(e) => setForm({ ...form, require_qr_checkin: e.target.checked })}
+            />
+            Require bakery QR for employee check-in
+          </label>
+          <label className="flex items-center gap-2 text-sm text-[#2C1E14]">
+            <input
+              type="checkbox"
+              checked={form.require_geofence}
+              onChange={(e) => setForm({ ...form, require_geofence: e.target.checked })}
+            />
+            Require GPS near bakery (geofence)
+          </label>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label className="block space-y-1">
+              <span className="text-xs font-semibold text-[#6F4E37] uppercase">Bakery Latitude</span>
+              <input
+                type="number"
+                step="any"
+                className="w-full rounded-xl border border-[#E8D5C4] px-3 py-2.5 text-sm"
+                value={form.bakery_latitude}
+                onChange={(e) => setForm({ ...form, bakery_latitude: e.target.value })}
+                placeholder="e.g. 28.6139"
+              />
+            </label>
+            <label className="block space-y-1">
+              <span className="text-xs font-semibold text-[#6F4E37] uppercase">Bakery Longitude</span>
+              <input
+                type="number"
+                step="any"
+                className="w-full rounded-xl border border-[#E8D5C4] px-3 py-2.5 text-sm"
+                value={form.bakery_longitude}
+                onChange={(e) => setForm({ ...form, bakery_longitude: e.target.value })}
+                placeholder="e.g. 77.2090"
+              />
+            </label>
+          </div>
+          <button type="button" onClick={useMyLocation} className="btn-ghost text-xs">
+            Use this device location as bakery
+          </button>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label className="block space-y-1">
+              <span className="text-xs font-semibold text-[#6F4E37] uppercase">Geofence radius (meters)</span>
+              <input
+                type="number"
+                min="20"
+                className="w-full rounded-xl border border-[#E8D5C4] px-3 py-2.5 text-sm"
+                value={form.geofence_radius_meters}
+                onChange={(e) => setForm({ ...form, geofence_radius_meters: e.target.value })}
+              />
+            </label>
+            <label className="block space-y-1">
+              <span className="text-xs font-semibold text-[#6F4E37] uppercase">QR rotate every (seconds)</span>
+              <input
+                type="number"
+                min="20"
+                max="300"
+                className="w-full rounded-xl border border-[#E8D5C4] px-3 py-2.5 text-sm"
+                value={form.qr_rotate_seconds}
+                onChange={(e) => setForm({ ...form, qr_rotate_seconds: e.target.value })}
+              />
+            </label>
           </div>
         </div>
 

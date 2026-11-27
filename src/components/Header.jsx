@@ -5,7 +5,7 @@ import { useAuth } from '../context/AuthContext'
 import { BAKERY_NAME } from '../services/supabase'
 
 export default function Header({ onMenuClick, title }) {
-  const { profile, logout, checkInInfo } = useAuth()
+  const { profile, logout } = useAuth()
   const [open, setOpen] = useState(false)
 
   return (
@@ -43,12 +43,9 @@ export default function Header({ onMenuClick, title }) {
           <button
             type="button"
             className="relative rounded-xl border border-[#D9D2C8] bg-[#FFFCFA] p-2 text-[#14110F]"
-            title={checkInInfo?.message || 'Notifications'}
+            title="Notifications"
           >
             <Bell size={18} />
-            {checkInInfo?.isNew && (
-              <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[#A63D40]" />
-            )}
           </button>
           <div className="relative">
             <button

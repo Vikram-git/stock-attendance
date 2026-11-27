@@ -1,9 +1,5 @@
 import { api } from './api'
 
-export async function checkIn() {
-  return api('/api/attendance/check-in', { method: 'POST', body: {} })
-}
-
 export async function fetchTodayOverview() {
   return api('/api/attendance/overview/today')
 }

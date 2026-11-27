@@ -12,6 +12,7 @@ import employeeRoutes from './routes/employees.js'
 import leaveRoutes from './routes/leaves.js'
 import inventoryRoutes from './routes/inventory.js'
 import settingsRoutes from './routes/settings.js'
+import checkinRoutes from './routes/checkin.js'
 import { hasServiceRole } from './config/supabase.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -55,6 +56,7 @@ app.get('/api/health', (_req, res) => {
 
 app.use('/api/auth', authRoutes)
 app.use('/api/attendance', attendanceRoutes)
+app.use('/api/checkin', checkinRoutes)
 app.use('/api/employees', employeeRoutes)
 app.use('/api/leaves', leaveRoutes)
 app.use('/api/inventory', inventoryRoutes)

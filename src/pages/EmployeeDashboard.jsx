@@ -7,10 +7,11 @@ import { useSettings } from '../hooks/useSettings'
 import { fetchEmployeeAttendance } from '../services/attendanceService'
 import { fetchLeaves } from '../services/leaveService'
 import { buildMonthDays, computeAttendanceStats } from '../utils/attendanceCalc'
-import { CalendarCheck, UserCheck, UserX, Umbrella, Percent, Flame } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { CalendarCheck, UserCheck, UserX, Umbrella, Percent, Flame, ScanLine } from 'lucide-react'
 
 export default function EmployeeDashboard() {
-  const { profile, checkInInfo } = useAuth()
+  const { profile } = useAuth()
   const { settings, holidays } = useSettings()
   const [month, setMonth] = useState(new Date().getMonth() + 1)
   const [year, setYear] = useState(new Date().getFullYear())
@@ -74,21 +75,12 @@ export default function EmployeeDashboard() {
 
   return (
     <div className="space-y-6">
-      {checkInInfo && (
-        <div
-          className={`rounded-2xl px-4 py-3 text-sm ${
-            checkInInfo.error
-              ? 'bg-red-50 text-red-700'
-              : checkInInfo.isNew
-                ? 'bg-emerald-50 text-emerald-800'
-                : 'bg-amber-50 text-amber-800'
-          }`}
-        >
-          {checkInInfo.isNew
-            ? `✓ Checked in today at ${format(new Date(checkInInfo.attendance.check_in_time), 'hh:mm:ss a')}. Manager has been notified.`
-            : checkInInfo.message}
-        </div>
-      )}
+      <div className="rounded-2xl border border-[#C6A15B]/40 bg-[#FFF8EB] px-4 py-3 text-sm text-[#6F4E37] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <p>Attendance is only marked via bakery QR check-in — login alone does not count.</p>
+        <Link to="/check-in" className="inline-flex items-center gap-1.5 rounded-xl bg-[#14110F] text-white px-3 py-2 text-xs font-semibold">
+          <ScanLine size={14} /> Go to Check-In
+        </Link>
+      </div>
 
       <div className="rounded-2xl sm:rounded-3xl bg-[#14110F] p-5 sm:p-6 text-[#FFFCFA]">
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C6A15B]">Hello, {profile?.full_name?.split(' ')[0]}</p>

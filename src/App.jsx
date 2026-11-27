@@ -12,6 +12,8 @@ import Reports from './pages/Reports'
 import Settings from './pages/Settings'
 import EmployeeDashboard from './pages/EmployeeDashboard'
 import EmployeeReports from './pages/EmployeeReports'
+import ManagerCheckinQr from './pages/ManagerCheckinQr'
+import EmployeeCheckIn from './pages/EmployeeCheckIn'
 import { Loader2 } from 'lucide-react'
 import { hasSupabaseConfig } from './services/supabase'
 
@@ -25,7 +27,7 @@ function HomeRedirect() {
     )
   }
   if (!session || !profile) return <Navigate to="/login" replace />
-  return <Navigate to={profile.role === 'manager' ? '/dashboard' : '/my-attendance'} replace />
+  return <Navigate to={profile.role === 'manager' ? '/dashboard' : '/check-in'} replace />
 }
 
 function MissingConfig() {
@@ -60,6 +62,7 @@ export default function App() {
               <Route path="/inventory" element={<Inventory />} />
               <Route path="/employees" element={<EmployeeManagement />} />
               <Route path="/attendance" element={<AttendanceManagement />} />
+              <Route path="/checkin-qr" element={<ManagerCheckinQr />} />
               <Route path="/leaves" element={<LeaveManagement />} />
               <Route path="/reports" element={<Reports />} />
               <Route path="/settings" element={<Settings />} />
@@ -68,6 +71,7 @@ export default function App() {
 
           <Route element={<ProtectedRoute role="employee" />}>
             <Route element={<AppLayout />}>
+              <Route path="/check-in" element={<EmployeeCheckIn />} />
               <Route path="/my-attendance" element={<EmployeeDashboard />} />
               <Route path="/my-leaves" element={<LeaveManagement />} />
               <Route path="/my-reports" element={<EmployeeReports />} />

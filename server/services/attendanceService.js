@@ -6,7 +6,7 @@ function todayISO() {
   return `${y}-${m}-${day}`
 }
 
-export async function recordCheckIn(db, profile) {
+export async function recordCheckIn(db, profile, meta = {}) {
   const attendanceDate = todayISO()
   const now = new Date().toISOString()
 
@@ -25,14 +25,22 @@ export async function recordCheckIn(db, profile) {
     }
   }
 
+  const payload = {
+    employee_id: profile.id,
+    attendance_date: attendanceDate,
+    status: 'present',
+    check_in_time: now,
+    checkin_method: meta.checkin_method || 'qr',
+    checkin_latitude: meta.latitude ?? null,
+    checkin_longitude: meta.longitude ?? null,
+    checkin_accuracy_m: meta.accuracy ?? null,
+    checkin_token_id: meta.token_id ?? null,
+    client_ip: meta.client_ip ?? null,
+  }
+
   const { data, error } = await db
     .from('attendance')
-    .insert({
-      employee_id: profile.id,
-      attendance_date: attendanceDate,
-      status: 'present',
-      check_in_time: now,
-    })
+    .insert(payload)
     .select()
     .single()
 
