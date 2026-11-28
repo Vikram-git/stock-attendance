@@ -176,3 +176,88 @@ export function exportCombinedAttendanceCSV(rows) {
     'text/csv;charset=utf-8;'
   )
 }
+
+export function exportExpenseExcel(entries, meta = {}) {
+  const rows = (entries || []).map((e, i) => ({
+    'S.No': i + 1,
+    Date: e.expense_date,
+    'Product Name': e.product_name,
+    Nos: e.nos,
+    Qty: e.qty,
+    Amount: e.amount,
+    Notes: e.notes || '',
+  }))
+  const csv = Papa.unparse(rows)
+  const label = meta.label || format(new Date(), 'yyyy-MM-dd')
+  downloadBlob(
+    csv,
+    `expense-report-${label}.csv`,
+    'text/csv;charset=utf-8;'
+  )
+}
+
+export async function exportExpensePDF(entries, meta = {}, bakeryName = BAKERY_NAME) {
+  const doc = new jsPDF()
+  const pageWidth = doc.internal.pageSize.getWidth()
+  const list = entries || []
+  const totalAmount = list.reduce((s, e) => s + Number(e.amount || 0), 0)
+
+  doc.setFillColor(20, 17, 15)
+  doc.rect(0, 0, pageWidth, 28, 'F')
+  doc.setTextColor(198, 161, 91)
+  doc.setFontSize(18)
+  doc.text(bakeryName, 14, 18)
+  doc.setTextColor(255, 252, 250)
+  doc.setFontSize(10)
+  doc.text('Expense Financial Report', pageWidth - 14, 18, { align: 'right' })
+
+  // jsPDF default fonts are WinAnsi — avoid Unicode (₹, →, —) which render as garbage
+  const safePeriod = String(meta.periodLabel || '-')
+    .replace(/[→↔➔➞]/g, 'to')
+    .replace(/[–—−]/g, '-')
+    .replace(/₹/g, 'Rs.')
+  const safeTotal = `Rs. ${totalAmount.toFixed(2)}`
+
+  doc.setTextColor(20, 17, 15)
+  doc.setFontSize(10)
+  doc.text(`Generated: ${format(new Date(), 'dd MMM yyyy, hh:mm a')}`, 14, 38)
+  doc.text(
+    `Period: ${safePeriod}  |  Entries: ${list.length}  |  Total: ${safeTotal}`,
+    14,
+    44
+  )
+
+  autoTable(doc, {
+    startY: 50,
+    head: [['S.No', 'Date', 'Product Name', 'Nos', 'Qty', 'Amount (Rs.)', 'Notes']],
+    body: list.map((e, i) => [
+      i + 1,
+      e.expense_date,
+      e.product_name,
+      e.nos,
+      e.qty,
+      Number(e.amount || 0).toFixed(2),
+      e.notes || '-',
+    ]),
+    styles: { fontSize: 8, cellPadding: 2.5 },
+    headStyles: { fillColor: [20, 17, 15], textColor: 255 },
+    alternateRowStyles: { fillColor: [243, 239, 232] },
+    columnStyles: {
+      6: { cellWidth: 40 },
+    },
+    didDrawPage: (data) => {
+      const pageCount = doc.internal.getNumberOfPages()
+      doc.setFontSize(8)
+      doc.setTextColor(139, 115, 85)
+      doc.text(
+        `Page ${data.pageNumber} of ${pageCount}`,
+        pageWidth / 2,
+        doc.internal.pageSize.getHeight() - 8,
+        { align: 'center' }
+      )
+    },
+  })
+
+  const label = meta.label || format(new Date(), 'yyyy-MM-dd')
+  doc.save(`expense-report-${label}.pdf`)
+}

@@ -9,8 +9,11 @@ export async function requireAuth(req, res, next) {
     }
 
     const client = createUserClient(token)
-    const { data: { user }, error } = await client.auth.getUser()
+    // Pass JWT explicitly — persistSession is off on the server, so getUser()
+    // without a token cannot read Authorization from storage and returns 401.
+    const { data: { user }, error } = await client.auth.getUser(token)
     if (error || !user) {
+      console.error('Auth getUser failed:', error?.message || 'no user')
       return res.status(401).json({ error: 'Invalid or expired session' })
     }
 

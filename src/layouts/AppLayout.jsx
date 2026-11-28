@@ -10,6 +10,7 @@ const titles = {
   '/attendance': 'Attendance Management',
   '/checkin-qr': 'Bakery QR Gate',
   '/leaves': 'Leave Requests',
+  '/expenses': 'Expense Tracker',
   '/reports': 'Reports',
   '/settings': 'Settings',
   '/check-in': 'Secure Check-In',

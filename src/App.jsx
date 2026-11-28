@@ -14,6 +14,7 @@ import EmployeeDashboard from './pages/EmployeeDashboard'
 import EmployeeReports from './pages/EmployeeReports'
 import ManagerCheckinQr from './pages/ManagerCheckinQr'
 import EmployeeCheckIn from './pages/EmployeeCheckIn'
+import ExpenseTracker from './pages/ExpenseTracker'
 import { Loader2 } from 'lucide-react'
 import { hasSupabaseConfig } from './services/supabase'
 
@@ -64,6 +65,7 @@ export default function App() {
               <Route path="/attendance" element={<AttendanceManagement />} />
               <Route path="/checkin-qr" element={<ManagerCheckinQr />} />
               <Route path="/leaves" element={<LeaveManagement />} />
+              <Route path="/expenses" element={<ExpenseTracker />} />
               <Route path="/reports" element={<Reports />} />
               <Route path="/settings" element={<Settings />} />
             </Route>

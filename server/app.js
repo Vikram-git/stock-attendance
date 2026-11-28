@@ -13,6 +13,7 @@ import leaveRoutes from './routes/leaves.js'
 import inventoryRoutes from './routes/inventory.js'
 import settingsRoutes from './routes/settings.js'
 import checkinRoutes from './routes/checkin.js'
+import expenseRoutes from './routes/expenses.js'
 import { hasServiceRole } from './config/supabase.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -61,6 +62,7 @@ app.use('/api/employees', employeeRoutes)
 app.use('/api/leaves', leaveRoutes)
 app.use('/api/inventory', inventoryRoutes)
 app.use('/api/settings', settingsRoutes)
+app.use('/api/expenses', expenseRoutes)
 
 app.use((err, _req, res, _next) => {
   console.error('Unhandled error:', err)
