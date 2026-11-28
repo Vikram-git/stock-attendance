@@ -53,7 +53,7 @@ export async function sendAttendanceNotification({ employee, checkInTime, attend
   const html = `
     <div style="font-family: Arial, sans-serif; max-width: 520px; margin: 0 auto; border: 1px solid #e8d5c4; border-radius: 12px; overflow: hidden;">
       <div style="background: #6F4E37; color: #fff; padding: 20px 24px;">
-        <h2 style="margin: 0; font-size: 18px;">Sweet Crumb Bakery</h2>
+        <h2 style="margin: 0; font-size: 18px;">La Patisserie Madras</h2>
         <p style="margin: 6px 0 0; opacity: 0.9; font-size: 14px;">Attendance Login Notification</p>
       </div>
       <div style="padding: 24px; background: #FBF7F2; color: #3D2B1F;">

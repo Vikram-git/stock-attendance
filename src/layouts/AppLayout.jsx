@@ -25,9 +25,9 @@ export default function AppLayout() {
   const title = titles[location.pathname] || 'Dashboard'
 
   return (
-    <div className="bakery-bg flex min-h-screen min-h-[100dvh]">
+    <div className="app-shell relative flex min-h-screen min-h-[100dvh] bg-white">
       <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-      <div className="flex min-w-0 flex-1 flex-col w-full">
+      <div className="relative z-10 flex min-h-[100dvh] w-full min-w-0 flex-1 flex-col">
         <Header title={title} onMenuClick={() => setSidebarOpen(true)} />
         <main className="flex-1 w-full max-w-[1600px] mx-auto px-3 py-4 sm:p-6 lg:p-8 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <Outlet />

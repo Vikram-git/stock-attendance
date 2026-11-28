@@ -8,7 +8,7 @@ export function ProtectedRoute({ role }) {
   if (loading) {
     return (
       <div className="bakery-bg flex min-h-screen items-center justify-center">
-        <Loader2 className="animate-spin text-[#6F4E37]" size={32} />
+        <Loader2 className="animate-spin text-[#111111]" size={32} />
       </div>
     )
   }

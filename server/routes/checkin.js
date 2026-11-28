@@ -38,7 +38,7 @@ router.get('/qr/current', requireAuth, requireManager, async (req, res) => {
       token: serializeToken(tokens.checkin),
       rotate_seconds: rotateSeconds,
       require_geofence: Boolean(settings?.require_geofence),
-      bakery_name: settings?.bakery_name || 'Sweet Crumb Bakery',
+      bakery_name: settings?.bakery_name || 'La Patisserie Madras',
     })
   } catch (err) {
     console.error(err)

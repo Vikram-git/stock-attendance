@@ -73,12 +73,12 @@ export default function ManagerCheckinQr() {
 
   return (
     <div className="space-y-6 max-w-3xl mx-auto">
-      <div className="rounded-2xl sm:rounded-[1.75rem] bg-[#14110F] text-[#FFFCFA] p-5 sm:p-8">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C6A15B]">
+      <div className="rounded-2xl sm:rounded-[1.75rem] bg-[#171717] text-[#ffffff] p-5 sm:p-8">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#f497ba]">
           Anti-cheat gate
         </p>
         <h2 className="font-display text-2xl sm:text-4xl font-bold mt-2">Bakery QR Gate</h2>
-        <p className="mt-2 text-sm text-[#C9C2B8] max-w-xl">
+        <p className="mt-2 text-sm text-[#a3a3a3] max-w-xl">
           Choose Check-In or Check-Out, then display that live QR on the bakery tablet/TV.
         </p>
       </div>
@@ -95,7 +95,7 @@ export default function ManagerCheckinQr() {
             className={`inline-flex items-center justify-center gap-2 rounded-xl px-3 py-3 text-sm font-semibold border transition ${
               isCheckIn
                 ? 'bg-emerald-700 text-white border-emerald-700'
-                : 'bg-white text-[#14110F] border-[#D9D2C8]'
+                : 'bg-white text-[#111111] border-[#f0d5dc]'
             }`}
           >
             <LogIn size={16} /> Check-In
@@ -106,7 +106,7 @@ export default function ManagerCheckinQr() {
             className={`inline-flex items-center justify-center gap-2 rounded-xl px-3 py-3 text-sm font-semibold border transition ${
               !isCheckIn
                 ? 'bg-amber-700 text-white border-amber-700'
-                : 'bg-white text-[#14110F] border-[#D9D2C8]'
+                : 'bg-white text-[#111111] border-[#f0d5dc]'
             }`}
           >
             <LogOut size={16} /> Check-Out
@@ -115,7 +115,7 @@ export default function ManagerCheckinQr() {
 
         {loading && !activeToken ? (
           <div className="flex justify-center py-16">
-            <Loader2 className="animate-spin text-[#14110F]" size={28} />
+            <Loader2 className="animate-spin text-[#111111]" size={28} />
           </div>
         ) : (
           <div className="flex flex-col items-center text-center">
@@ -127,28 +127,28 @@ export default function ManagerCheckinQr() {
               {isCheckIn ? <LogIn size={14} /> : <LogOut size={14} />}
               {isCheckIn ? 'Check-In QR' : 'Check-Out QR'}
             </div>
-            <p className="mt-2 text-sm text-[#6F6860]">
+            <p className="mt-2 text-sm text-[#525252]">
               {isCheckIn
                 ? 'Employees scan this to mark present and save check-in time.'
                 : 'Employees scan this to save check-out time (after check-in).'}
             </p>
 
-            <div className="mt-5 rounded-3xl bg-white p-4 sm:p-6 border border-[#D9D2C8] shadow-sm">
+            <div className="mt-5 rounded-3xl bg-white p-4 sm:p-6 border border-[#f0d5dc] shadow-sm">
               {activeToken ? (
                 <QRCodeSVG value={activeToken.code} size={qrSize} level="M" includeMargin />
               ) : (
-                <div className="h-[220px] w-[220px] flex items-center justify-center text-[#6F6860]">—</div>
+                <div className="h-[220px] w-[220px] flex items-center justify-center text-[#525252]">—</div>
               )}
             </div>
 
-            <p className="mt-5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#6F6860]">
+            <p className="mt-5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#525252]">
               Live code
             </p>
-            <p className="mt-2 font-display text-4xl sm:text-5xl font-bold tracking-[0.2em] text-[#14110F]">
+            <p className="mt-2 font-display text-4xl sm:text-5xl font-bold tracking-[0.2em] text-[#111111]">
               {activeToken?.code || '------'}
             </p>
-            <p className="mt-3 text-sm text-[#6F6860]">
-              Refreshes in <strong className="text-[#14110F]">{secondsLeft}s</strong>
+            <p className="mt-3 text-sm text-[#525252]">
+              Refreshes in <strong className="text-[#111111]">{secondsLeft}s</strong>
               <span className="mx-2">·</span>
               Cycle every {rotateSeconds}s
             </p>
@@ -159,9 +159,9 @@ export default function ManagerCheckinQr() {
         )}
       </div>
 
-      <div className="surface-card p-5 text-sm text-[#6F6860] space-y-2">
-        <p className="flex items-start gap-2 text-[#14110F] font-semibold">
-          <ShieldCheck size={18} className="text-[#4F7A5A] mt-0.5" /> How to use
+      <div className="surface-card p-5 text-sm text-[#525252] space-y-2">
+        <p className="flex items-start gap-2 text-[#111111] font-semibold">
+          <ShieldCheck size={18} className="text-[#111111] mt-0.5" /> How to use
         </p>
         <ul className="list-disc pl-5 space-y-1">
           <li>Select <strong>Check-In</strong> in the morning / arrival period.</li>

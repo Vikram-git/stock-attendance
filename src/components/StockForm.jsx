@@ -102,13 +102,13 @@ export default function StockForm({ initial, defaultThreshold = 10, onSubmit, on
         />
       </Field>
       <Field label="Stock Image">
-        <label className="flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[#D9D2C8] bg-[#F5F1EA] px-4 py-6 cursor-pointer hover:border-[#C6A15B] transition-colors">
+        <label className="flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[#f0d5dc] bg-[#ffffff] px-4 py-6 cursor-pointer hover:border-[#262626] transition-colors">
           {preview ? (
             <img src={preview} alt="Preview" className="h-24 w-24 object-cover rounded-xl" />
           ) : (
-            <Upload className="text-[#6F6860]" size={22} />
+            <Upload className="text-[#525252]" size={22} />
           )}
-          <span className="text-xs text-[#6F6860]">Click to upload image</span>
+          <span className="text-xs text-[#525252]">Click to upload image</span>
           <input type="file" accept="image/*" className="hidden" onChange={onFileChange} />
         </label>
       </Field>
@@ -124,14 +124,14 @@ export default function StockForm({ initial, defaultThreshold = 10, onSubmit, on
         .input {
           width: 100%;
           border-radius: 0.9rem;
-          border: 1px solid #D9D2C8;
-          background: #FFFCFA;
+          border: 1px solid #e5e5e5;
+          background: #ffffff;
           padding: 0.625rem 0.875rem;
           font-size: 0.875rem;
           outline: none;
-          color: #14110F;
+          color: #111111;
         }
-        .input:focus { border-color: #C6A15B; box-shadow: 0 0 0 3px rgba(198,161,91,0.2); }
+        .input:focus { border-color: #262626; box-shadow: 0 0 0 3px rgba(198,161,91,0.2); }
       `}</style>
     </form>
   )
@@ -140,7 +140,7 @@ export default function StockForm({ initial, defaultThreshold = 10, onSubmit, on
 function Field({ label, children }) {
   return (
     <label className="block space-y-1.5">
-      <span className="text-[11px] font-bold text-[#6F6860] uppercase tracking-[0.12em]">{label}</span>
+      <span className="text-[11px] font-bold text-[#525252] uppercase tracking-[0.12em]">{label}</span>
       {children}
     </label>
   )

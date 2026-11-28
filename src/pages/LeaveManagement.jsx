@@ -169,14 +169,14 @@ export default function LeaveManagement() {
       render: (row) => {
         if (isManager) {
           if (row.status !== 'pending') {
-            return <span className="text-xs text-[#6F6860]">—</span>
+            return <span className="text-xs text-[#525252]">—</span>
           }
           return (
             <div className="flex gap-2">
               <button
                 type="button"
                 onClick={() => handleReview(row.id, 'approved')}
-                className="rounded-lg bg-[#4F7A5A] text-white p-1.5"
+                className="rounded-lg bg-[#111111] text-white p-1.5"
                 title="Approve"
               >
                 <Check size={14} />
@@ -184,7 +184,7 @@ export default function LeaveManagement() {
               <button
                 type="button"
                 onClick={() => handleReview(row.id, 'rejected')}
-                className="rounded-lg bg-[#A63D40] text-white p-1.5"
+                className="rounded-lg bg-[#111111] text-white p-1.5"
                 title="Reject"
               >
                 <X size={14} />
@@ -194,7 +194,7 @@ export default function LeaveManagement() {
         }
 
         if (row.status !== 'pending') {
-          return <span className="text-xs text-[#6F6860]">—</span>
+          return <span className="text-xs text-[#525252]">—</span>
         }
 
         return (
@@ -202,7 +202,7 @@ export default function LeaveManagement() {
             <button
               type="button"
               onClick={() => openEdit(row)}
-              className="rounded-lg border border-[#D9D2C8] p-1.5 text-[#14110F] hover:bg-[#F3EFE8]"
+              className="rounded-lg border border-[#f0d5dc] p-1.5 text-[#111111] hover:bg-[#fff8fa]"
               title="Edit"
             >
               <Pencil size={14} />
@@ -210,7 +210,7 @@ export default function LeaveManagement() {
             <button
               type="button"
               onClick={() => handleCancel(row)}
-              className="rounded-lg border border-[#A63D40]/30 p-1.5 text-[#A63D40] hover:bg-[#A63D40]/8"
+              className="rounded-lg border border-[#111111]/30 p-1.5 text-[#111111] hover:bg-[#111111]/8"
               title="Cancel request"
             >
               <Trash2 size={14} />
@@ -240,7 +240,7 @@ export default function LeaveManagement() {
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <select
-          className="rounded-xl border border-[#D9D2C8] px-3 py-2 text-sm bg-[#FFFCFA]"
+          className="rounded-xl border border-[#f0d5dc] px-3 py-2 text-sm bg-[#ffffff]"
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
         >
@@ -280,27 +280,27 @@ export default function LeaveManagement() {
             <div className="rounded-xl bg-red-50 text-red-700 text-sm px-3 py-2">{error}</div>
           )}
           <label className="block space-y-1">
-            <span className="text-[11px] font-bold text-[#6F6860] uppercase tracking-[0.12em]">Employee Name</span>
+            <span className="text-[11px] font-bold text-[#525252] uppercase tracking-[0.12em]">Employee Name</span>
             <input
-              className="w-full rounded-xl border border-[#D9D2C8] px-3 py-2 text-sm bg-[#F5F1EA]"
+              className="w-full rounded-xl border border-[#f0d5dc] px-3 py-2 text-sm bg-[#ffffff]"
               value={profile?.full_name || ''}
               disabled
             />
           </label>
           <label className="block space-y-1">
-            <span className="text-[11px] font-bold text-[#6F6860] uppercase tracking-[0.12em]">Leave Date</span>
+            <span className="text-[11px] font-bold text-[#525252] uppercase tracking-[0.12em]">Leave Date</span>
             <input
               type="date"
-              className="w-full rounded-xl border border-[#D9D2C8] px-3 py-2 text-sm"
+              className="w-full rounded-xl border border-[#f0d5dc] px-3 py-2 text-sm"
               value={form.leave_date}
               onChange={(e) => setForm({ ...form, leave_date: e.target.value })}
               required
             />
           </label>
           <label className="block space-y-1">
-            <span className="text-[11px] font-bold text-[#6F6860] uppercase tracking-[0.12em]">Leave Type</span>
+            <span className="text-[11px] font-bold text-[#525252] uppercase tracking-[0.12em]">Leave Type</span>
             <select
-              className="w-full rounded-xl border border-[#D9D2C8] px-3 py-2 text-sm"
+              className="w-full rounded-xl border border-[#f0d5dc] px-3 py-2 text-sm"
               value={form.leave_type}
               onChange={(e) => setForm({ ...form, leave_type: e.target.value })}
             >
@@ -310,9 +310,9 @@ export default function LeaveManagement() {
             </select>
           </label>
           <label className="block space-y-1">
-            <span className="text-[11px] font-bold text-[#6F6860] uppercase tracking-[0.12em]">Reason</span>
+            <span className="text-[11px] font-bold text-[#525252] uppercase tracking-[0.12em]">Reason</span>
             <textarea
-              className="w-full rounded-xl border border-[#D9D2C8] px-3 py-2 text-sm"
+              className="w-full rounded-xl border border-[#f0d5dc] px-3 py-2 text-sm"
               rows={3}
               value={form.reason}
               onChange={(e) => setForm({ ...form, reason: e.target.value })}
@@ -320,9 +320,9 @@ export default function LeaveManagement() {
             />
           </label>
           <label className="block space-y-1">
-            <span className="text-[11px] font-bold text-[#6F6860] uppercase tracking-[0.12em]">Additional Notes</span>
+            <span className="text-[11px] font-bold text-[#525252] uppercase tracking-[0.12em]">Additional Notes</span>
             <textarea
-              className="w-full rounded-xl border border-[#D9D2C8] px-3 py-2 text-sm"
+              className="w-full rounded-xl border border-[#f0d5dc] px-3 py-2 text-sm"
               rows={2}
               value={form.additional_notes}
               onChange={(e) => setForm({ ...form, additional_notes: e.target.value })}

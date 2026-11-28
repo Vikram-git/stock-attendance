@@ -4,6 +4,13 @@ import Papa from 'papaparse'
 import { format } from 'date-fns'
 import { BAKERY_NAME } from './supabase'
 import { formatTime, statusColor } from '../utils/attendanceCalc'
+import {
+  drawBrandHeader,
+  drawPageFooter,
+  ensurePdfBrand,
+  pdfBodyFont,
+  pdfTableStyles,
+} from './pdfBrand'
 
 function downloadBlob(content, filename, type) {
   const blob = new Blob([content], { type })
@@ -28,26 +35,18 @@ export function exportStockCSV(items) {
 
 export async function exportStockPDF(items, bakeryName = BAKERY_NAME) {
   const doc = new jsPDF()
+  await ensurePdfBrand(doc)
   const pageWidth = doc.internal.pageSize.getWidth()
+  let y = await drawBrandHeader(doc, { title: 'Stock Inventory Report', bakeryName })
 
-  doc.setFillColor(20, 17, 15)
-  doc.rect(0, 0, pageWidth, 28, 'F')
-  doc.setTextColor(198, 161, 91)
-  doc.setFontSize(18)
-  doc.text(bakeryName, 14, 18)
-  doc.setTextColor(255, 252, 250)
-  doc.setFontSize(10)
-  doc.text('Stock Inventory Report', pageWidth - 14, 18, { align: 'right' })
-
-  doc.setTextColor(20, 17, 15)
-  doc.setFontSize(10)
-  doc.text(`Generated: ${format(new Date(), 'dd MMM yyyy, hh:mm a')}`, 14, 38)
-
+  pdfBodyFont(doc, { size: 10 })
+  doc.text(`Generated: ${format(new Date(), 'dd MMM yyyy, hh:mm a')}`, 14, y)
+  y += 6
   const totalQty = items.reduce((s, i) => s + Number(i.quantity || 0), 0)
-  doc.text(`Total Items: ${items.length}  |  Total Quantity: ${totalQty}`, 14, 44)
+  doc.text(`Total Items: ${items.length}  |  Total Quantity: ${totalQty}`, 14, y)
 
   autoTable(doc, {
-    startY: 50,
+    startY: y + 8,
     head: [['S.No', 'Date', 'Stock Name', 'Quantity']],
     body: items.map((item, i) => [
       item.serial_no ?? i + 1,
@@ -55,22 +54,10 @@ export async function exportStockPDF(items, bakeryName = BAKERY_NAME) {
       item.stock_name,
       item.quantity,
     ]),
-    styles: { fontSize: 9, cellPadding: 3 },
-    headStyles: { fillColor: [20, 17, 15], textColor: 255 },
-    alternateRowStyles: { fillColor: [243, 239, 232] },
-    didDrawPage: (data) => {
-      const pageCount = doc.internal.getNumberOfPages()
-      doc.setFontSize(8)
-      doc.setTextColor(139, 115, 85)
-      doc.text(
-        `Page ${data.pageNumber} of ${pageCount}`,
-        pageWidth / 2,
-        doc.internal.pageSize.getHeight() - 8,
-        { align: 'center' }
-      )
-    },
+    ...pdfTableStyles({ styles: { fontSize: 9, cellPadding: 3 } }),
   })
 
+  drawPageFooter(doc)
   doc.save(`stock-report-${format(new Date(), 'yyyy-MM-dd')}.pdf`)
 }
 
@@ -103,20 +90,10 @@ export async function exportAttendancePDF({
   bakeryName = BAKERY_NAME,
 }) {
   const doc = new jsPDF()
-  const pageWidth = doc.internal.pageSize.getWidth()
+  await ensurePdfBrand(doc)
+  let y = await drawBrandHeader(doc, { title: 'Employee Attendance Report', bakeryName })
 
-  doc.setFillColor(20, 17, 15)
-  doc.rect(0, 0, pageWidth, 28, 'F')
-  doc.setTextColor(198, 161, 91)
-  doc.setFontSize(16)
-  doc.text(bakeryName, 14, 14)
-  doc.setTextColor(255, 252, 250)
-  doc.setFontSize(10)
-  doc.text('Employee Attendance Report', 14, 22)
-
-  doc.setTextColor(20, 17, 15)
-  doc.setFontSize(10)
-  let y = 38
+  pdfBodyFont(doc, { size: 10 })
   const lines = [
     `Employee: ${employee.full_name}`,
     `Employee ID: ${employee.employee_id || 'N/A'}`,
@@ -130,12 +107,10 @@ export async function exportAttendancePDF({
   })
 
   y += 4
-  doc.setFontSize(11)
-  doc.setFont(undefined, 'bold')
+  pdfBodyFont(doc, { size: 11, bold: true })
   doc.text('Summary', 14, y)
-  doc.setFont(undefined, 'normal')
   y += 7
-  doc.setFontSize(9)
+  pdfBodyFont(doc, { size: 9 })
   doc.text(
     `Working Days: ${stats.totalWorkingDays}  |  Present: ${stats.daysPresent}  |  Absent: ${stats.daysAbsent}  |  Leave: ${stats.approvedLeaves}  |  Attendance: ${stats.attendancePercentage}%`,
     14,
@@ -148,22 +123,10 @@ export async function exportAttendancePDF({
     body: days
       .filter((d) => d.status !== 'future')
       .map((d) => [d.key, statusColor(d.status).label, formatTime(d.checkInTime)]),
-    styles: { fontSize: 8, cellPadding: 2 },
-    headStyles: { fillColor: [20, 17, 15], textColor: 255 },
-    alternateRowStyles: { fillColor: [243, 239, 232] },
-    didDrawPage: (data) => {
-      const pageCount = doc.internal.getNumberOfPages()
-      doc.setFontSize(8)
-      doc.setTextColor(111, 104, 96)
-      doc.text(
-        `Page ${data.pageNumber} of ${pageCount}`,
-        pageWidth / 2,
-        doc.internal.pageSize.getHeight() - 8,
-        { align: 'center' }
-      )
-    },
+    ...pdfTableStyles({ styles: { fontSize: 8, cellPadding: 2 } }),
   })
 
+  drawPageFooter(doc)
   const safeName = (employee.full_name || 'employee').replace(/\s+/g, '-')
   doc.save(`attendance-${safeName}-${monthLabel}.pdf`)
 }
@@ -198,37 +161,28 @@ export function exportExpenseExcel(entries, meta = {}) {
 
 export async function exportExpensePDF(entries, meta = {}, bakeryName = BAKERY_NAME) {
   const doc = new jsPDF()
-  const pageWidth = doc.internal.pageSize.getWidth()
+  await ensurePdfBrand(doc)
   const list = entries || []
   const totalAmount = list.reduce((s, e) => s + Number(e.amount || 0), 0)
+  let y = await drawBrandHeader(doc, { title: 'Expense Financial Report', bakeryName })
 
-  doc.setFillColor(20, 17, 15)
-  doc.rect(0, 0, pageWidth, 28, 'F')
-  doc.setTextColor(198, 161, 91)
-  doc.setFontSize(18)
-  doc.text(bakeryName, 14, 18)
-  doc.setTextColor(255, 252, 250)
-  doc.setFontSize(10)
-  doc.text('Expense Financial Report', pageWidth - 14, 18, { align: 'right' })
-
-  // jsPDF default fonts are WinAnsi — avoid Unicode (₹, →, —) which render as garbage
   const safePeriod = String(meta.periodLabel || '-')
     .replace(/[→↔➔➞]/g, 'to')
     .replace(/[–—−]/g, '-')
     .replace(/₹/g, 'Rs.')
   const safeTotal = `Rs. ${totalAmount.toFixed(2)}`
 
-  doc.setTextColor(20, 17, 15)
-  doc.setFontSize(10)
-  doc.text(`Generated: ${format(new Date(), 'dd MMM yyyy, hh:mm a')}`, 14, 38)
+  pdfBodyFont(doc, { size: 10 })
+  doc.text(`Generated: ${format(new Date(), 'dd MMM yyyy, hh:mm a')}`, 14, y)
+  y += 6
   doc.text(
     `Period: ${safePeriod}  |  Entries: ${list.length}  |  Total: ${safeTotal}`,
     14,
-    44
+    y
   )
 
   autoTable(doc, {
-    startY: 50,
+    startY: y + 8,
     head: [['S.No', 'Date', 'Product Name', 'Nos', 'Qty', 'Amount (Rs.)', 'Notes']],
     body: list.map((e, i) => [
       i + 1,
@@ -239,25 +193,13 @@ export async function exportExpensePDF(entries, meta = {}, bakeryName = BAKERY_N
       Number(e.amount || 0).toFixed(2),
       e.notes || '-',
     ]),
-    styles: { fontSize: 8, cellPadding: 2.5 },
-    headStyles: { fillColor: [20, 17, 15], textColor: 255 },
-    alternateRowStyles: { fillColor: [243, 239, 232] },
-    columnStyles: {
-      6: { cellWidth: 40 },
-    },
-    didDrawPage: (data) => {
-      const pageCount = doc.internal.getNumberOfPages()
-      doc.setFontSize(8)
-      doc.setTextColor(139, 115, 85)
-      doc.text(
-        `Page ${data.pageNumber} of ${pageCount}`,
-        pageWidth / 2,
-        doc.internal.pageSize.getHeight() - 8,
-        { align: 'center' }
-      )
-    },
+    ...pdfTableStyles({
+      styles: { fontSize: 8, cellPadding: 2.5 },
+      columnStyles: { 6: { cellWidth: 40 } },
+    }),
   })
 
+  drawPageFooter(doc)
   const label = meta.label || format(new Date(), 'yyyy-MM-dd')
   doc.save(`expense-report-${label}.pdf`)
 }

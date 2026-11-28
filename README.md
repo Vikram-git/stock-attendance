@@ -1,4 +1,4 @@
-# Sweet Crumb Bakery — Stock & Attendance Management
+# La Patisserie Madras — Stock & Attendance Management
 
 Production-ready 2-in-1 bakery management system:
 

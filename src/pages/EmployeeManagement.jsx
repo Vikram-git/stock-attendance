@@ -86,10 +86,10 @@ export default function EmployeeManagement() {
       label: 'Actions',
       render: (row) => (
         <div className="flex gap-2">
-          <button type="button" onClick={() => setModal(row)} className="rounded-lg border border-[#E8D5C4] p-1.5" title="Edit">
+          <button type="button" onClick={() => setModal(row)} className="rounded-lg border border-[#f4c9d4] p-1.5" title="Edit">
             <Pencil size={14} />
           </button>
-          <button type="button" onClick={() => setResetTarget(row)} className="rounded-lg border border-[#E8D5C4] p-1.5" title="Reset password">
+          <button type="button" onClick={() => setResetTarget(row)} className="rounded-lg border border-[#f4c9d4] p-1.5" title="Reset password">
             <KeyRound size={14} />
           </button>
           <button type="button" onClick={() => handleDeactivate(row)} className="rounded-lg border border-red-200 p-1.5 text-red-600" title="Deactivate">
@@ -104,13 +104,13 @@ export default function EmployeeManagement() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="font-display text-xl font-semibold text-[#2C1E14]">Employees</h2>
-          <p className="text-sm text-[#8B7355]">Create and manage employee accounts. Self-registration is disabled.</p>
+          <h2 className="font-display text-xl font-semibold text-[#111111]">Employees</h2>
+          <p className="text-sm text-[#737373]">Create and manage employee accounts. Self-registration is disabled.</p>
         </div>
         <button
           type="button"
           onClick={() => setModal('add')}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#6F4E37] px-4 py-2.5 text-sm font-semibold text-white"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[#111111] px-4 py-2.5 text-sm font-semibold text-white"
         >
           <Plus size={16} /> Add Employee
         </button>
@@ -138,13 +138,13 @@ export default function EmployeeManagement() {
         }}
         title="Reset Password"
       >
-        <p className="text-sm text-[#8B7355] mb-3">
+        <p className="text-sm text-[#737373] mb-3">
           Set a new password for <strong>{resetTarget?.full_name}</strong>
         </p>
         <div className="relative mb-4">
           <input
             type={showResetPassword ? 'text' : 'password'}
-            className="w-full rounded-xl border border-[#E8D5C4] px-3 py-2.5 pr-10 text-sm"
+            className="w-full rounded-xl border border-[#f4c9d4] px-3 py-2.5 pr-10 text-sm"
             placeholder="New password (min 6)"
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
@@ -153,7 +153,7 @@ export default function EmployeeManagement() {
           />
           <button
             type="button"
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6F4E37]"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-[#111111]"
             onClick={() => setShowResetPassword((v) => !v)}
             aria-label={showResetPassword ? 'Hide password' : 'Show password'}
           >
@@ -168,7 +168,7 @@ export default function EmployeeManagement() {
               setShowResetPassword(false)
               setNewPassword('')
             }}
-            className="flex-1 rounded-xl border border-[#E8D5C4] py-2.5 text-sm"
+            className="flex-1 rounded-xl border border-[#f4c9d4] py-2.5 text-sm"
           >
             Cancel
           </button>
@@ -176,7 +176,7 @@ export default function EmployeeManagement() {
             type="button"
             disabled={newPassword.length < 6}
             onClick={handleReset}
-            className="flex-1 rounded-xl bg-[#6F4E37] text-white py-2.5 text-sm font-semibold disabled:opacity-50"
+            className="flex-1 rounded-xl bg-[#111111] text-white py-2.5 text-sm font-semibold disabled:opacity-50"
           >
             Reset
           </button>

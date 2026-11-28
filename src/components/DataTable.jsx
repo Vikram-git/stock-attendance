@@ -1,7 +1,7 @@
 export default function DataTable({ columns, rows, empty = 'No records found.', keyField = 'id' }) {
   if (!rows?.length) {
     return (
-      <div className="surface-card border-dashed px-4 sm:px-6 py-12 sm:py-14 text-center text-[#6F6860] text-sm">
+      <div className="surface-card border-dashed px-4 sm:px-6 py-12 sm:py-14 text-center text-[#525252] text-sm">
         {empty}
       </div>
     )
@@ -19,10 +19,10 @@ export default function DataTable({ columns, rows, empty = 'No records found.', 
           <article key={row[keyField] ?? idx} className="surface-card p-4">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6F6860]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#525252]">
                   #{idx + 1}
                 </p>
-                <div className="mt-1 font-semibold text-[#14110F] break-words">
+                <div className="mt-1 font-semibold text-[#111111] break-words">
                   {primaryCol.render ? primaryCol.render(row, idx) : row[primaryCol.key]}
                 </div>
               </div>
@@ -34,9 +34,9 @@ export default function DataTable({ columns, rows, empty = 'No records found.', 
             </div>
             <dl className="mt-3 space-y-2">
               {detailCols.map((col) => (
-                <div key={col.key} className="flex justify-between gap-3 text-sm border-t border-[#E8E2D8] pt-2">
-                  <dt className="text-[#6F6860] shrink-0">{col.label}</dt>
-                  <dd className="text-right text-[#14110F] break-words min-w-0">
+                <div key={col.key} className="flex justify-between gap-3 text-sm border-t border-[#f4c9d4] pt-2">
+                  <dt className="text-[#525252] shrink-0">{col.label}</dt>
+                  <dd className="text-right text-[#111111] break-words min-w-0">
                     {col.render ? col.render(row, idx) : row[col.key]}
                   </dd>
                 </div>
@@ -51,11 +51,11 @@ export default function DataTable({ columns, rows, empty = 'No records found.', 
         <div className="overflow-x-auto -webkit-overflow-scrolling-touch">
           <table className="min-w-full text-sm">
             <thead>
-              <tr className="bg-[#F3EFE8] text-left">
+              <tr className="bg-[#fff8fa] text-left">
                 {columns.map((col) => (
                   <th
                     key={col.key}
-                    className="px-4 py-3.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#6F6860] whitespace-nowrap"
+                    className="px-4 py-3.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#525252] whitespace-nowrap"
                   >
                     {col.label}
                   </th>
@@ -66,10 +66,10 @@ export default function DataTable({ columns, rows, empty = 'No records found.', 
               {rows.map((row, idx) => (
                 <tr
                   key={row[keyField] ?? idx}
-                  className="border-t border-[#E8E2D8] transition-colors hover:bg-[#F8F4EE]"
+                  className="border-t border-[#f4c9d4] transition-colors hover:bg-[#F8F4EE]"
                 >
                   {columns.map((col) => (
-                    <td key={col.key} className="px-4 py-3.5 align-middle whitespace-nowrap text-[#14110F]">
+                    <td key={col.key} className="px-4 py-3.5 align-middle whitespace-nowrap text-[#111111]">
                       {col.render ? col.render(row, idx) : row[col.key]}
                     </td>
                   ))}

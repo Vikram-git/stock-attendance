@@ -174,10 +174,10 @@ export default function AttendanceManagement() {
       label: 'Actions',
       render: (row) => (
         <div className="flex gap-2">
-          <button type="button" title="View calendar" onClick={() => { setViewEmployee(row); setMonth(new Date().getMonth()+1); setYear(new Date().getFullYear()) }} className="rounded-lg border border-[#E8D5C4] p-1.5">
+          <button type="button" title="View calendar" onClick={() => { setViewEmployee(row); setMonth(new Date().getMonth()+1); setYear(new Date().getFullYear()) }} className="rounded-lg border border-[#f4c9d4] p-1.5">
             <Eye size={14} />
           </button>
-          <button type="button" title="Correct" onClick={() => { setCorrectModal(row); setForm({ ...form, employee_id: row.id, attendance_date: format(new Date(), 'yyyy-MM-dd'), reason: '' }) }} className="rounded-lg border border-[#E8D5C4] p-1.5">
+          <button type="button" title="Correct" onClick={() => { setCorrectModal(row); setForm({ ...form, employee_id: row.id, attendance_date: format(new Date(), 'yyyy-MM-dd'), reason: '' }) }} className="rounded-lg border border-[#f4c9d4] p-1.5">
             <Pencil size={14} />
           </button>
         </div>
@@ -197,9 +197,9 @@ export default function AttendanceManagement() {
 
       <div className="flex flex-wrap gap-2 items-center justify-between">
         <div className="flex flex-wrap gap-2">
-          <input className="rounded-xl border border-[#E8D5C4] px-3 py-2 text-sm" placeholder="Filter name" value={filters.name} onChange={(e) => setFilters({ ...filters, name: e.target.value })} />
-          <input className="rounded-xl border border-[#E8D5C4] px-3 py-2 text-sm" placeholder="Employee ID" value={filters.employeeId} onChange={(e) => setFilters({ ...filters, employeeId: e.target.value })} />
-          <select className="rounded-xl border border-[#E8D5C4] px-3 py-2 text-sm" value={filters.status} onChange={(e) => setFilters({ ...filters, status: e.target.value })}>
+          <input className="rounded-xl border border-[#f4c9d4] px-3 py-2 text-sm" placeholder="Filter name" value={filters.name} onChange={(e) => setFilters({ ...filters, name: e.target.value })} />
+          <input className="rounded-xl border border-[#f4c9d4] px-3 py-2 text-sm" placeholder="Employee ID" value={filters.employeeId} onChange={(e) => setFilters({ ...filters, employeeId: e.target.value })} />
+          <select className="rounded-xl border border-[#f4c9d4] px-3 py-2 text-sm" value={filters.status} onChange={(e) => setFilters({ ...filters, status: e.target.value })}>
             <option value="">All statuses</option>
             <option value="present">Present</option>
             <option value="absent">Absent</option>
@@ -207,10 +207,10 @@ export default function AttendanceManagement() {
           </select>
         </div>
         <div className="flex gap-2">
-          <button type="button" onClick={downloadCombined} className="inline-flex items-center gap-1.5 rounded-xl border border-[#E8D5C4] bg-white px-3 py-2 text-sm font-medium">
+          <button type="button" onClick={downloadCombined} className="inline-flex items-center gap-1.5 rounded-xl border border-[#f4c9d4] bg-white px-3 py-2 text-sm font-medium">
             <FileDown size={16} /> Combined CSV
           </button>
-          <button type="button" onClick={() => { setManualModal(true); setForm({ employee_id: '', attendance_date: format(new Date(), 'yyyy-MM-dd'), new_status: 'present', check_in_time: '', reason: '' }) }} className="inline-flex items-center gap-1.5 rounded-xl bg-[#6F4E37] text-white px-3 py-2 text-sm font-semibold">
+          <button type="button" onClick={() => { setManualModal(true); setForm({ employee_id: '', attendance_date: format(new Date(), 'yyyy-MM-dd'), new_status: 'present', check_in_time: '', reason: '' }) }} className="inline-flex items-center gap-1.5 rounded-xl bg-[#111111] text-white px-3 py-2 text-sm font-semibold">
             <Plus size={16} /> Manual Entry
           </button>
         </div>
@@ -232,7 +232,7 @@ export default function AttendanceManagement() {
             <div className="flex gap-2">
               <button
                 type="button"
-                className="rounded-xl border border-[#E8D5C4] px-3 py-2 text-sm"
+                className="rounded-xl border border-[#f4c9d4] px-3 py-2 text-sm"
                 onClick={() =>
                   exportAttendanceCSV({
                     employee: viewEmployee,
@@ -245,7 +245,7 @@ export default function AttendanceManagement() {
               </button>
               <button
                 type="button"
-                className="rounded-xl bg-[#6F4E37] text-white px-3 py-2 text-sm"
+                className="rounded-xl bg-[#111111] text-white px-3 py-2 text-sm"
                 onClick={() =>
                   exportAttendancePDF({
                     employee: viewEmployee,
@@ -276,37 +276,37 @@ export default function AttendanceManagement() {
 
       <Modal open={!!correctModal} onClose={() => setCorrectModal(null)} title="Correct Attendance">
         <form onSubmit={handleCorrect} className="space-y-3">
-          <p className="text-sm text-[#8B7355]">Correcting for {correctModal?.full_name}</p>
-          <input type="date" className="w-full rounded-xl border border-[#E8D5C4] px-3 py-2 text-sm" value={form.attendance_date} onChange={(e) => setForm({ ...form, attendance_date: e.target.value })} required />
-          <select className="w-full rounded-xl border border-[#E8D5C4] px-3 py-2 text-sm" value={form.new_status} onChange={(e) => setForm({ ...form, new_status: e.target.value })}>
+          <p className="text-sm text-[#737373]">Correcting for {correctModal?.full_name}</p>
+          <input type="date" className="w-full rounded-xl border border-[#f4c9d4] px-3 py-2 text-sm" value={form.attendance_date} onChange={(e) => setForm({ ...form, attendance_date: e.target.value })} required />
+          <select className="w-full rounded-xl border border-[#f4c9d4] px-3 py-2 text-sm" value={form.new_status} onChange={(e) => setForm({ ...form, new_status: e.target.value })}>
             <option value="present">Present</option>
             <option value="absent">Absent</option>
             <option value="leave">Leave</option>
             <option value="holiday">Holiday</option>
             <option value="weekly_off">Weekly Off</option>
           </select>
-          <input type="datetime-local" className="w-full rounded-xl border border-[#E8D5C4] px-3 py-2 text-sm" value={form.check_in_time} onChange={(e) => setForm({ ...form, check_in_time: e.target.value ? new Date(e.target.value).toISOString() : '' })} />
-          <textarea className="w-full rounded-xl border border-[#E8D5C4] px-3 py-2 text-sm" placeholder="Reason (required for audit)" value={form.reason} onChange={(e) => setForm({ ...form, reason: e.target.value })} required rows={3} />
-          <button type="submit" className="w-full rounded-xl bg-[#6F4E37] text-white py-2.5 text-sm font-semibold">Save Correction</button>
+          <input type="datetime-local" className="w-full rounded-xl border border-[#f4c9d4] px-3 py-2 text-sm" value={form.check_in_time} onChange={(e) => setForm({ ...form, check_in_time: e.target.value ? new Date(e.target.value).toISOString() : '' })} />
+          <textarea className="w-full rounded-xl border border-[#f4c9d4] px-3 py-2 text-sm" placeholder="Reason (required for audit)" value={form.reason} onChange={(e) => setForm({ ...form, reason: e.target.value })} required rows={3} />
+          <button type="submit" className="w-full rounded-xl bg-[#111111] text-white py-2.5 text-sm font-semibold">Save Correction</button>
         </form>
       </Modal>
 
       <Modal open={manualModal} onClose={() => setManualModal(false)} title="Manual Attendance Entry">
         <form onSubmit={handleManual} className="space-y-3">
-          <select className="w-full rounded-xl border border-[#E8D5C4] px-3 py-2 text-sm" value={form.employee_id} onChange={(e) => setForm({ ...form, employee_id: e.target.value })} required>
+          <select className="w-full rounded-xl border border-[#f4c9d4] px-3 py-2 text-sm" value={form.employee_id} onChange={(e) => setForm({ ...form, employee_id: e.target.value })} required>
             <option value="">Select employee</option>
             {(overview?.employees || []).map((e) => (
               <option key={e.id} value={e.id}>{e.full_name} ({e.employee_id})</option>
             ))}
           </select>
-          <input type="date" className="w-full rounded-xl border border-[#E8D5C4] px-3 py-2 text-sm" value={form.attendance_date} onChange={(e) => setForm({ ...form, attendance_date: e.target.value })} required />
-          <select className="w-full rounded-xl border border-[#E8D5C4] px-3 py-2 text-sm" value={form.new_status} onChange={(e) => setForm({ ...form, new_status: e.target.value })}>
+          <input type="date" className="w-full rounded-xl border border-[#f4c9d4] px-3 py-2 text-sm" value={form.attendance_date} onChange={(e) => setForm({ ...form, attendance_date: e.target.value })} required />
+          <select className="w-full rounded-xl border border-[#f4c9d4] px-3 py-2 text-sm" value={form.new_status} onChange={(e) => setForm({ ...form, new_status: e.target.value })}>
             <option value="present">Present</option>
             <option value="absent">Absent</option>
             <option value="leave">Leave</option>
           </select>
-          <textarea className="w-full rounded-xl border border-[#E8D5C4] px-3 py-2 text-sm" placeholder="Reason" value={form.reason} onChange={(e) => setForm({ ...form, reason: e.target.value })} required rows={3} />
-          <button type="submit" className="w-full rounded-xl bg-[#6F4E37] text-white py-2.5 text-sm font-semibold">Add Record</button>
+          <textarea className="w-full rounded-xl border border-[#f4c9d4] px-3 py-2 text-sm" placeholder="Reason" value={form.reason} onChange={(e) => setForm({ ...form, reason: e.target.value })} required rows={3} />
+          <button type="submit" className="w-full rounded-xl bg-[#111111] text-white py-2.5 text-sm font-semibold">Add Record</button>
         </form>
       </Modal>
     </div>
@@ -316,8 +316,8 @@ export default function AttendanceManagement() {
 function MiniStat({ label, value }) {
   return (
     <div className="rounded-xl bg-[#FBF7F2] px-3 py-2">
-      <p className="text-[11px] text-[#8B7355]">{label}</p>
-      <p className="font-display font-semibold text-[#2C1E14]">{value}</p>
+      <p className="text-[11px] text-[#737373]">{label}</p>
+      <p className="font-display font-semibold text-[#111111]">{value}</p>
     </div>
   )
 }

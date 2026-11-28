@@ -14,6 +14,6 @@ export const supabase = createClient(
   supabaseAnonKey || 'placeholder'
 )
 
-export const BAKERY_NAME = import.meta.env.VITE_BAKERY_NAME || 'Sweet Crumb Bakery'
+export const BAKERY_NAME = import.meta.env.VITE_BAKERY_NAME || 'La Patisserie Madras'
 export const API_URL = import.meta.env.VITE_API_URL || ''
 export const hasSupabaseConfig = Boolean(supabaseUrl && supabaseAnonKey)

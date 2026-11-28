@@ -236,7 +236,7 @@ export default function ExpenseTracker() {
       label: 'Actions',
       render: (row) => (
         <div className="flex gap-2">
-          <button type="button" className="rounded-lg border border-[#E8D5C4] p-1.5" onClick={() => openEditEntry(row)} title="Edit">
+          <button type="button" className="rounded-lg border border-[#f4c9d4] p-1.5" onClick={() => openEditEntry(row)} title="Edit">
             <Pencil size={14} />
           </button>
           <button
@@ -277,7 +277,7 @@ export default function ExpenseTracker() {
         <div className="flex gap-2">
           <button
             type="button"
-            className="rounded-lg border border-[#E8D5C4] p-1.5"
+            className="rounded-lg border border-[#f4c9d4] p-1.5"
             onClick={() => {
               setProductForm({
                 name: row.name,
@@ -308,21 +308,21 @@ export default function ExpenseTracker() {
 
   return (
     <div className="space-y-6">
-      <div className="relative overflow-hidden rounded-2xl sm:rounded-[1.75rem] bg-[#14110F] text-[#FFFCFA] p-5 sm:p-8">
-        <div className="absolute -right-10 -top-10 h-44 w-44 rounded-full bg-[#C6A15B]/25 blur-3xl" />
+      <div className="relative overflow-hidden rounded-2xl sm:rounded-[1.75rem] bg-[#171717] text-[#ffffff] p-5 sm:p-8">
+        <div className="absolute -right-10 -top-10 h-44 w-44 rounded-full bg-[#262626]/25 blur-3xl" />
         <div className="relative flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C6A15B]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#f497ba]">
               Manager finance
             </p>
             <h2 className="font-display text-2xl sm:text-4xl font-bold mt-2">Expense Tracker</h2>
-            <p className="mt-2 text-sm text-[#C9C2B8] max-w-xl">
+            <p className="mt-2 text-sm text-[#a3a3a3] max-w-xl">
               Log daily bakery spends, manage products, and export day / week / month financial reports.
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
             {tab === 'tracker' ? (
-              <button type="button" onClick={openAddEntry} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#C6A15B] px-4 py-3 text-sm font-bold text-[#14110F]">
+              <button type="button" onClick={openAddEntry} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#262626] px-4 py-3 text-sm font-bold text-white">
                 <Plus size={16} /> Add expense
               </button>
             ) : (
@@ -332,7 +332,7 @@ export default function ExpenseTracker() {
                   setProductForm(emptyProduct)
                   setProductModal('add')
                 }}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#C6A15B] px-4 py-3 text-sm font-bold text-[#14110F]"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#262626] px-4 py-3 text-sm font-bold text-white"
               >
                 <Plus size={16} /> Add product
               </button>
@@ -345,14 +345,14 @@ export default function ExpenseTracker() {
         <button
           type="button"
           onClick={() => setTab('tracker')}
-          className={`rounded-xl px-4 py-2.5 text-sm font-semibold border ${tab === 'tracker' ? 'bg-[#14110F] text-white border-[#14110F]' : 'bg-white border-[#D9D2C8] text-[#14110F]'}`}
+          className={`rounded-xl px-4 py-2.5 text-sm font-semibold border ${tab === 'tracker' ? 'bg-[#171717] text-white border-[#111111]' : 'bg-white border-[#f0d5dc] text-[#111111]'}`}
         >
           <Wallet size={14} className="inline mr-1.5" /> Daily tracker
         </button>
         <button
           type="button"
           onClick={() => setTab('products')}
-          className={`rounded-xl px-4 py-2.5 text-sm font-semibold border ${tab === 'products' ? 'bg-[#14110F] text-white border-[#14110F]' : 'bg-white border-[#D9D2C8] text-[#14110F]'}`}
+          className={`rounded-xl px-4 py-2.5 text-sm font-semibold border ${tab === 'products' ? 'bg-[#171717] text-white border-[#111111]' : 'bg-white border-[#f0d5dc] text-[#111111]'}`}
         >
           <Package size={14} className="inline mr-1.5" /> Products
         </button>
@@ -379,7 +379,7 @@ export default function ExpenseTracker() {
                     type="button"
                     onClick={() => setFilter(f)}
                     className={`rounded-xl px-3 py-2 text-xs font-bold uppercase tracking-wide border ${
-                      filter === f ? 'bg-[#14110F] text-white border-[#14110F]' : 'bg-white border-[#D9D2C8] text-[#6F6860]'
+                      filter === f ? 'bg-[#171717] text-white border-[#111111]' : 'bg-white border-[#f0d5dc] text-[#525252]'
                     }`}
                   >
                     {f}
@@ -387,12 +387,12 @@ export default function ExpenseTracker() {
                 ))}
                 <input
                   type="date"
-                  className="rounded-xl border border-[#D9D2C8] bg-[#FFFCFA] px-3 py-2 text-sm"
+                  className="rounded-xl border border-[#f0d5dc] bg-[#ffffff] px-3 py-2 text-sm"
                   value={anchorDate}
                   onChange={(e) => setAnchorDate(e.target.value)}
                 />
                 <input
-                  className="rounded-xl border border-[#D9D2C8] bg-[#FFFCFA] px-3 py-2 text-sm min-w-[160px]"
+                  className="rounded-xl border border-[#f0d5dc] bg-[#ffffff] px-3 py-2 text-sm min-w-[160px]"
                   placeholder="Search product…"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
@@ -403,7 +403,7 @@ export default function ExpenseTracker() {
                   type="button"
                   disabled={!entries.length}
                   onClick={() => exportExpenseExcel(entries, { label: exportLabel })}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#E8D5C4] bg-white px-3 py-2 text-sm font-medium disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#f4c9d4] bg-white px-3 py-2 text-sm font-medium disabled:opacity-50"
                 >
                   <FileSpreadsheet size={15} /> Excel
                 </button>
@@ -416,21 +416,21 @@ export default function ExpenseTracker() {
                       periodLabel: range ? `${range.start} to ${range.end}` : periodLabel,
                     }, BAKERY_NAME)
                   }
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#E8D5C4] bg-white px-3 py-2 text-sm font-medium disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#f4c9d4] bg-white px-3 py-2 text-sm font-medium disabled:opacity-50"
                 >
                   <FileText size={15} /> PDF
                 </button>
               </div>
             </div>
-            <p className="text-xs text-[#6F6860]">
-              Showing <strong className="text-[#14110F]">{periodLabel}</strong>
+            <p className="text-xs text-[#525252]">
+              Showing <strong className="text-[#111111]">{periodLabel}</strong>
               {range ? ` (${range.start} to ${range.end})` : ''}
             </p>
           </div>
 
           {loading ? (
             <div className="flex justify-center py-16">
-              <Loader2 className="animate-spin text-[#14110F]" />
+              <Loader2 className="animate-spin text-[#111111]" />
             </div>
           ) : (
             <DataTable columns={entryColumns} rows={entries} empty="No expenses in this period. Add your first entry." />
@@ -440,7 +440,7 @@ export default function ExpenseTracker() {
 
       {tab === 'products' && (
         <div className="space-y-4">
-          <p className="text-sm text-[#6F6860]">
+          <p className="text-sm text-[#525252]">
             Manage bakery expense products. These appear in the expense form for quick selection.
           </p>
           <DataTable columns={productColumns} rows={products} empty="No products yet." />
@@ -450,19 +450,19 @@ export default function ExpenseTracker() {
       <Modal open={!!entryModal} onClose={() => setEntryModal(null)} title={entryModal && entryModal !== 'add' ? 'Edit expense' : 'Add expense'}>
         <form onSubmit={saveEntry} className="space-y-3">
           <label className="block space-y-1.5">
-            <span className="text-xs font-semibold text-[#6F4E37] uppercase tracking-wide">Date</span>
+            <span className="text-xs font-semibold text-[#111111] uppercase tracking-wide">Date</span>
             <input
               type="date"
               required
-              className="w-full rounded-xl border border-[#E8D5C4] px-3 py-2.5 text-sm"
+              className="w-full rounded-xl border border-[#f4c9d4] px-3 py-2.5 text-sm"
               value={entryForm.expense_date}
               onChange={(e) => setEntryForm({ ...entryForm, expense_date: e.target.value })}
             />
           </label>
           <label className="block space-y-1.5">
-            <span className="text-xs font-semibold text-[#6F4E37] uppercase tracking-wide">Product</span>
+            <span className="text-xs font-semibold text-[#111111] uppercase tracking-wide">Product</span>
             <select
-              className="w-full rounded-xl border border-[#E8D5C4] px-3 py-2.5 text-sm"
+              className="w-full rounded-xl border border-[#f4c9d4] px-3 py-2.5 text-sm"
               value={entryForm.product_id}
               onChange={(e) => onPickProduct(e.target.value)}
             >
@@ -475,66 +475,66 @@ export default function ExpenseTracker() {
             </select>
           </label>
           <label className="block space-y-1.5">
-            <span className="text-xs font-semibold text-[#6F4E37] uppercase tracking-wide">Product name</span>
+            <span className="text-xs font-semibold text-[#111111] uppercase tracking-wide">Product name</span>
             <input
               required
-              className="w-full rounded-xl border border-[#E8D5C4] px-3 py-2.5 text-sm"
+              className="w-full rounded-xl border border-[#f4c9d4] px-3 py-2.5 text-sm"
               value={entryForm.product_name}
               onChange={(e) => setEntryForm({ ...entryForm, product_name: e.target.value })}
             />
           </label>
           <div className="grid grid-cols-3 gap-2">
             <label className="block space-y-1.5">
-              <span className="text-xs font-semibold text-[#6F4E37] uppercase tracking-wide">Nos</span>
+              <span className="text-xs font-semibold text-[#111111] uppercase tracking-wide">Nos</span>
               <input
                 type="number"
                 min="0"
                 step="0.01"
                 required
-                className="w-full rounded-xl border border-[#E8D5C4] px-3 py-2.5 text-sm"
+                className="w-full rounded-xl border border-[#f4c9d4] px-3 py-2.5 text-sm"
                 value={entryForm.nos}
                 onChange={(e) => setEntryForm({ ...entryForm, nos: e.target.value })}
               />
             </label>
             <label className="block space-y-1.5">
-              <span className="text-xs font-semibold text-[#6F4E37] uppercase tracking-wide">Qty</span>
+              <span className="text-xs font-semibold text-[#111111] uppercase tracking-wide">Qty</span>
               <input
                 type="number"
                 min="0"
                 step="0.01"
                 required
-                className="w-full rounded-xl border border-[#E8D5C4] px-3 py-2.5 text-sm"
+                className="w-full rounded-xl border border-[#f4c9d4] px-3 py-2.5 text-sm"
                 value={entryForm.qty}
                 onChange={(e) => setEntryForm({ ...entryForm, qty: e.target.value })}
               />
             </label>
             <label className="block space-y-1.5">
-              <span className="text-xs font-semibold text-[#6F4E37] uppercase tracking-wide">Amount</span>
+              <span className="text-xs font-semibold text-[#111111] uppercase tracking-wide">Amount</span>
               <input
                 type="number"
                 min="0"
                 step="0.01"
                 required
-                className="w-full rounded-xl border border-[#E8D5C4] px-3 py-2.5 text-sm"
+                className="w-full rounded-xl border border-[#f4c9d4] px-3 py-2.5 text-sm"
                 value={entryForm.amount}
                 onChange={(e) => setEntryForm({ ...entryForm, amount: e.target.value })}
               />
             </label>
           </div>
           <label className="block space-y-1.5">
-            <span className="text-xs font-semibold text-[#6F4E37] uppercase tracking-wide">Notes</span>
+            <span className="text-xs font-semibold text-[#111111] uppercase tracking-wide">Notes</span>
             <textarea
               rows={2}
-              className="w-full rounded-xl border border-[#E8D5C4] px-3 py-2.5 text-sm"
+              className="w-full rounded-xl border border-[#f4c9d4] px-3 py-2.5 text-sm"
               value={entryForm.notes}
               onChange={(e) => setEntryForm({ ...entryForm, notes: e.target.value })}
             />
           </label>
           <div className="flex gap-2 pt-2">
-            <button type="button" onClick={() => setEntryModal(null)} className="flex-1 rounded-xl border border-[#E8D5C4] py-2.5 text-sm">
+            <button type="button" onClick={() => setEntryModal(null)} className="flex-1 rounded-xl border border-[#f4c9d4] py-2.5 text-sm">
               Cancel
             </button>
-            <button type="submit" disabled={saving} className="flex-1 rounded-xl bg-[#6F4E37] text-white py-2.5 text-sm font-semibold disabled:opacity-60">
+            <button type="submit" disabled={saving} className="flex-1 rounded-xl bg-[#171717] text-white py-2.5 text-sm font-semibold disabled:opacity-60">
               {saving ? <Loader2 className="animate-spin mx-auto" size={16} /> : 'Save'}
             </button>
           </div>
@@ -544,35 +544,35 @@ export default function ExpenseTracker() {
       <Modal open={!!productModal} onClose={() => setProductModal(null)} title={productModal && productModal !== 'add' ? 'Edit product' : 'Add product'}>
         <form onSubmit={saveProduct} className="space-y-3">
           <label className="block space-y-1.5">
-            <span className="text-xs font-semibold text-[#6F4E37] uppercase tracking-wide">Product name</span>
+            <span className="text-xs font-semibold text-[#111111] uppercase tracking-wide">Product name</span>
             <input
               required
-              className="w-full rounded-xl border border-[#E8D5C4] px-3 py-2.5 text-sm"
+              className="w-full rounded-xl border border-[#f4c9d4] px-3 py-2.5 text-sm"
               value={productForm.name}
               onChange={(e) => setProductForm({ ...productForm, name: e.target.value })}
             />
           </label>
           <label className="block space-y-1.5">
-            <span className="text-xs font-semibold text-[#6F4E37] uppercase tracking-wide">Unit</span>
+            <span className="text-xs font-semibold text-[#111111] uppercase tracking-wide">Unit</span>
             <input
               required
-              className="w-full rounded-xl border border-[#E8D5C4] px-3 py-2.5 text-sm"
+              className="w-full rounded-xl border border-[#f4c9d4] px-3 py-2.5 text-sm"
               value={productForm.unit}
               onChange={(e) => setProductForm({ ...productForm, unit: e.target.value })}
               placeholder="kg / L / pcs"
             />
           </label>
           <label className="block space-y-1.5">
-            <span className="text-xs font-semibold text-[#6F4E37] uppercase tracking-wide">Notes</span>
+            <span className="text-xs font-semibold text-[#111111] uppercase tracking-wide">Notes</span>
             <textarea
               rows={2}
-              className="w-full rounded-xl border border-[#E8D5C4] px-3 py-2.5 text-sm"
+              className="w-full rounded-xl border border-[#f4c9d4] px-3 py-2.5 text-sm"
               value={productForm.notes}
               onChange={(e) => setProductForm({ ...productForm, notes: e.target.value })}
             />
           </label>
           {productModal !== 'add' && (
-            <label className="flex items-center gap-2 text-sm text-[#14110F]">
+            <label className="flex items-center gap-2 text-sm text-[#111111]">
               <input
                 type="checkbox"
                 checked={productForm.is_active}
@@ -582,10 +582,10 @@ export default function ExpenseTracker() {
             </label>
           )}
           <div className="flex gap-2 pt-2">
-            <button type="button" onClick={() => setProductModal(null)} className="flex-1 rounded-xl border border-[#E8D5C4] py-2.5 text-sm">
+            <button type="button" onClick={() => setProductModal(null)} className="flex-1 rounded-xl border border-[#f4c9d4] py-2.5 text-sm">
               Cancel
             </button>
-            <button type="submit" disabled={saving} className="flex-1 rounded-xl bg-[#6F4E37] text-white py-2.5 text-sm font-semibold disabled:opacity-60">
+            <button type="submit" disabled={saving} className="flex-1 rounded-xl bg-[#171717] text-white py-2.5 text-sm font-semibold disabled:opacity-60">
               {saving ? <Loader2 className="animate-spin mx-auto" size={16} /> : 'Save'}
             </button>
           </div>
@@ -593,12 +593,12 @@ export default function ExpenseTracker() {
       </Modal>
 
       <Modal open={!!deleteTarget} onClose={() => setDeleteTarget(null)} title="Confirm delete">
-        <p className="text-sm text-[#6F6860] mb-4">
+        <p className="text-sm text-[#525252] mb-4">
           Delete {deleteTarget?.type === 'product' ? 'product' : 'expense'}{' '}
           <strong>{deleteTarget?.row?.name || deleteTarget?.row?.product_name}</strong>?
         </p>
         <div className="flex gap-2">
-          <button type="button" onClick={() => setDeleteTarget(null)} className="flex-1 rounded-xl border border-[#E8D5C4] py-2.5 text-sm">
+          <button type="button" onClick={() => setDeleteTarget(null)} className="flex-1 rounded-xl border border-[#f4c9d4] py-2.5 text-sm">
             Cancel
           </button>
           <button

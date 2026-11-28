@@ -4,6 +4,8 @@ import { motion } from 'framer-motion'
 import { Loader2, Eye, EyeOff, UserRound, Shield } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { BAKERY_NAME, API_URL } from '../services/supabase'
+import BrandLogo from '../components/BrandLogo'
+import DripScene from '../components/DripScene'
 
 const DEMO_ACCOUNTS = {
   manager: {
@@ -93,130 +95,108 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen min-h-[100dvh] grid lg:grid-cols-2 bg-[#14110F]">
-      <div className="relative hidden lg:flex flex-col justify-between overflow-hidden p-12 text-[#FFFCFA]">
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage:
-              'linear-gradient(160deg, rgba(20,17,15,0.35), rgba(20,17,15,0.85)), url(https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1600&q=80)',
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-          }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#14110F] via-transparent to-[#14110F]/40" />
-        <div className="relative z-10">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#C6A15B]">
-            Bakery operations
+    <div className="login-hero">
+      <DripScene />
+
+      <motion.div
+        initial={{ opacity: 0, y: 18, rotateX: 6 }}
+        animate={{ opacity: 1, y: 0, rotateX: 0 }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.35 }}
+        className="relative z-10 w-full max-w-md px-4 py-10"
+      >
+        <div className="mb-6 flex flex-col items-center text-center">
+          <BrandLogo
+            variant="round"
+            imgClassName="h-16 w-16 object-contain brand-float mb-3"
+          />
+          <BrandLogo
+            variant="wordmark"
+            tone="black"
+            animate={false}
+            imgClassName="h-12 sm:h-14 w-auto max-w-[280px] object-contain"
+          />
+          <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#f497ba]">
+            Stock & Attendance
           </p>
         </div>
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="relative z-10 max-w-lg"
-        >
-          <h1 className="font-display text-6xl font-bold leading-[0.95] mb-5">
-            {BAKERY_NAME}
-          </h1>
-          <p className="text-lg text-[#D9D2C8] leading-relaxed max-w-md">
-            Inventory, attendance, and atelier workflows — designed for teams who bake every day.
+
+        <div className="login-glass rounded-[1.5rem] p-5 sm:p-8">
+          <h2 className="font-display text-2xl sm:text-3xl text-[#111111]">Sign in</h2>
+          <p className="text-sm text-[#7b666b] mt-2 mb-6">
+            Use your {BAKERY_NAME} account. Staff accounts are created by managers only.
           </p>
-        </motion.div>
-        <p className="relative z-10 text-xs text-[#A39A8F]">Stock · Staff · Service</p>
-      </div>
 
-      <div className="bakery-bg flex items-center justify-center p-4 sm:p-10 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))]">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="w-full max-w-md"
-        >
-          <div className="lg:hidden mb-6">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C6A15B]">
-              Welcome
-            </p>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#14110F] mt-2">{BAKERY_NAME}</h1>
-          </div>
+          {error && (
+            <div className="mb-4 rounded-xl bg-[#111111]/8 text-[#111111] text-sm px-3 py-2">{error}</div>
+          )}
+          {bootMsg && (
+            <div className="mb-4 rounded-xl bg-[#f497ba]/15 text-[#111111] text-sm px-3 py-2">{bootMsg}</div>
+          )}
 
-          <div className="surface-card p-5 sm:p-8">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#14110F]">Sign in</h2>
-            <p className="text-sm text-[#6F6860] mt-2 mb-6">
-              Use your bakery account. Staff accounts are created by managers only.
-            </p>
-
-            {error && (
-              <div className="mb-4 rounded-xl bg-[#A63D40]/10 text-[#A63D40] text-sm px-3 py-2">{error}</div>
-            )}
-            {bootMsg && (
-              <div className="mb-4 rounded-xl bg-[#4F7A5A]/10 text-[#4F7A5A] text-sm px-3 py-2">{bootMsg}</div>
-            )}
-
-            {needsBootstrap ? (
-              <form onSubmit={handleBootstrap} className="space-y-4">
-                <p className="text-sm text-[#A63D40] font-medium">Create the first manager account.</p>
-                <input className="field" placeholder="Full name" value={bootstrap.full_name} onChange={(e) => setBootstrap({ ...bootstrap, full_name: e.target.value })} required />
-                <input className="field" type="email" placeholder="Email" value={bootstrap.email} onChange={(e) => setBootstrap({ ...bootstrap, email: e.target.value })} required />
-                <input className="field" type="password" placeholder="Password (min 6)" value={bootstrap.password} onChange={(e) => setBootstrap({ ...bootstrap, password: e.target.value })} minLength={6} required />
-                <button type="submit" disabled={loading} className="btn-primary w-full">
-                  {loading ? <Loader2 className="animate-spin" /> : 'Create Manager'}
-                </button>
-              </form>
-            ) : (
-              <form onSubmit={handleLogin} className="space-y-4">
-                <label className="block space-y-1.5">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#6F6860]">Email</span>
-                  <input className="field" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@bakery.com" required />
-                </label>
-                <label className="block space-y-1.5">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#6F6860]">Password</span>
-                  <div className="relative">
-                    <input className="field pr-10" type={showPw ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" required />
-                    <button type="button" className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6F6860]" onClick={() => setShowPw((v) => !v)}>
-                      {showPw ? <EyeOff size={16} /> : <Eye size={16} />}
-                    </button>
-                  </div>
-                </label>
-                <button type="submit" disabled={loading} className="btn-primary w-full">
-                  {loading ? <Loader2 className="animate-spin" size={18} /> : 'Continue'}
-                </button>
-
-                <div className="pt-2">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#6F6860] mb-2 text-center">
-                    Demo fill
-                  </p>
-                  <div className="grid grid-cols-3 gap-2">
-                    <button type="button" onClick={() => fillDemo('manager')} className="btn-ghost text-xs">
-                      <Shield size={14} /> Manager
-                    </button>
-                    <button type="button" onClick={() => fillDemo('employee')} className="btn-ghost text-xs">
-                      <UserRound size={14} /> Emp 1
-                    </button>
-                    <button type="button" onClick={() => fillDemo('employee2')} className="btn-ghost text-xs">
-                      <UserRound size={14} /> Emp 2
-                    </button>
-                  </div>
+          {needsBootstrap ? (
+            <form onSubmit={handleBootstrap} className="space-y-4">
+              <p className="text-sm text-[#f497ba] font-medium">Create the first manager account.</p>
+              <input className="field" placeholder="Full name" value={bootstrap.full_name} onChange={(e) => setBootstrap({ ...bootstrap, full_name: e.target.value })} required />
+              <input className="field" type="email" placeholder="Email" value={bootstrap.email} onChange={(e) => setBootstrap({ ...bootstrap, email: e.target.value })} required />
+              <input className="field" type="password" placeholder="Password (min 6)" value={bootstrap.password} onChange={(e) => setBootstrap({ ...bootstrap, password: e.target.value })} minLength={6} required />
+              <button type="submit" disabled={loading} className="btn-primary w-full">
+                {loading ? <Loader2 className="animate-spin" /> : 'Create Manager'}
+              </button>
+            </form>
+          ) : (
+            <form onSubmit={handleLogin} className="space-y-4">
+              <label className="block space-y-1.5">
+                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#7b666b]">Email</span>
+                <input className="field" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@bakery.com" required />
+              </label>
+              <label className="block space-y-1.5">
+                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#7b666b]">Password</span>
+                <div className="relative">
+                  <input className="field pr-10" type={showPw ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" required />
+                  <button type="button" className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7b666b]" onClick={() => setShowPw((v) => !v)}>
+                    {showPw ? <EyeOff size={16} /> : <Eye size={16} />}
+                  </button>
                 </div>
-              </form>
-            )}
-          </div>
-        </motion.div>
-      </div>
+              </label>
+              <button type="submit" disabled={loading} className="btn-primary w-full">
+                {loading ? <Loader2 className="animate-spin" size={18} /> : 'Continue'}
+              </button>
+
+              <div className="pt-2">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#7b666b] mb-2 text-center">
+                  Demo fill
+                </p>
+                <div className="grid grid-cols-3 gap-2">
+                  <button type="button" onClick={() => fillDemo('manager')} className="btn-ghost text-xs">
+                    <Shield size={14} /> Manager
+                  </button>
+                  <button type="button" onClick={() => fillDemo('employee')} className="btn-ghost text-xs">
+                    <UserRound size={14} /> Emp 1
+                  </button>
+                  <button type="button" onClick={() => fillDemo('employee2')} className="btn-ghost text-xs">
+                    <UserRound size={14} /> Emp 2
+                  </button>
+                </div>
+              </div>
+            </form>
+          )}
+        </div>
+      </motion.div>
 
       <style>{`
         .field {
           width: 100%;
           border-radius: 0.9rem;
-          border: 1px solid #D9D2C8;
+          border: 1px solid #f0d5dc;
           padding: 0.75rem 0.95rem;
           font-size: 0.9rem;
           outline: none;
-          background: #FFFCFA;
-          color: #14110F;
+          background: rgba(255,252,247,0.95);
+          color: #111111;
         }
         .field:focus {
-          border-color: #C6A15B;
-          box-shadow: 0 0 0 3px rgba(198,161,91,0.2);
+          border-color: #f497ba;
+          box-shadow: 0 0 0 3px rgba(244,151,186,0.25);
         }
       `}</style>
     </div>

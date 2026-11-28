@@ -79,19 +79,19 @@ export default function AttendanceCalendar({
   return (
     <div className="surface-card p-3 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3 sm:mb-4">
-        <h3 className="font-display text-base sm:text-lg font-bold text-[#14110F]">{monthLabel}</h3>
+        <h3 className="font-display text-base sm:text-lg font-bold text-[#111111]">{monthLabel}</h3>
         <div className="flex items-center gap-1.5 sm:gap-2">
-          <button type="button" onClick={goPrev} className="rounded-xl border border-[#D9D2C8] p-2.5 min-h-11 min-w-11 inline-flex items-center justify-center hover:bg-[#F3EFE8]" aria-label="Previous month">
+          <button type="button" onClick={goPrev} className="rounded-xl border border-[#f0d5dc] p-2.5 min-h-11 min-w-11 inline-flex items-center justify-center hover:bg-[#fff8fa]" aria-label="Previous month">
             <ChevronLeft size={16} />
           </button>
           <button
             type="button"
             onClick={goToday}
-            className="rounded-xl border border-[#D9D2C8] px-3 py-2.5 text-xs font-semibold text-[#14110F] hover:bg-[#F3EFE8] min-h-11"
+            className="rounded-xl border border-[#f0d5dc] px-3 py-2.5 text-xs font-semibold text-[#111111] hover:bg-[#fff8fa] min-h-11"
           >
             Today
           </button>
-          <button type="button" onClick={goNext} className="rounded-xl border border-[#D9D2C8] p-2.5 min-h-11 min-w-11 inline-flex items-center justify-center hover:bg-[#F3EFE8]" aria-label="Next month">
+          <button type="button" onClick={goNext} className="rounded-xl border border-[#f0d5dc] p-2.5 min-h-11 min-w-11 inline-flex items-center justify-center hover:bg-[#fff8fa]" aria-label="Next month">
             <ChevronRight size={16} />
           </button>
         </div>
@@ -99,7 +99,7 @@ export default function AttendanceCalendar({
 
       <div className="grid grid-cols-7 gap-1 sm:gap-2 mb-1.5">
         {WEEKDAYS.map((d, i) => (
-          <div key={`${d}-${i}`} className="text-center text-[10px] sm:text-xs font-bold text-[#6F6860] py-1">
+          <div key={`${d}-${i}`} className="text-center text-[10px] sm:text-xs font-bold text-[#525252] py-1">
             <span className="sm:hidden">{d}</span>
             <span className="hidden sm:inline">{WEEKDAYS_FULL[i]}</span>
           </div>
@@ -126,7 +126,7 @@ export default function AttendanceCalendar({
                 type="button"
                 onClick={() => setSelected(day)}
                 className={`cal-day min-h-10 sm:min-h-0 aspect-square rounded-lg sm:rounded-2xl ${colors.soft} ${colors.text} flex flex-col items-center justify-center gap-0.5 border border-transparent active:scale-95 ${
-                  day.isToday ? 'ring-2 ring-[#C6A15B] ring-offset-1' : ''
+                  day.isToday ? 'ring-2 ring-[#262626] ring-offset-1' : ''
                 }`}
               >
                 <span className="text-[11px] sm:text-sm font-semibold">{format(day.date, 'd')}</span>
@@ -141,7 +141,7 @@ export default function AttendanceCalendar({
         {legend.map((l) => {
           const c = statusColor(l.status)
           return (
-            <div key={l.status} className="flex items-center gap-1.5 text-[11px] sm:text-xs text-[#14110F]">
+            <div key={l.status} className="flex items-center gap-1.5 text-[11px] sm:text-xs text-[#111111]">
               <span className={`h-2.5 w-2.5 rounded-full ${c.bg}`} />
               {l.label}
             </div>
@@ -174,9 +174,9 @@ export default function AttendanceCalendar({
 
 function Row({ label, value }) {
   return (
-    <div className="flex justify-between gap-4 border-b border-[#E8E2D8] pb-2">
-      <span className="text-[#6F6860] shrink-0">{label}</span>
-      <span className="font-medium text-[#14110F] text-right capitalize break-words">{value}</span>
+    <div className="flex justify-between gap-4 border-b border-[#f4c9d4] pb-2">
+      <span className="text-[#525252] shrink-0">{label}</span>
+      <span className="font-medium text-[#111111] text-right capitalize break-words">{value}</span>
     </div>
   )
 }

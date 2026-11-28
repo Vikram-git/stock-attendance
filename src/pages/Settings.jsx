@@ -82,30 +82,30 @@ export default function Settings() {
     await reload()
   }
 
-  if (!form) return <p className="text-[#8B7355]">Loading settings…</p>
+  if (!form) return <p className="text-[#737373]">Loading settings…</p>
 
   return (
     <div className="space-y-6 max-w-3xl">
       {message && <div className="rounded-xl bg-emerald-50 text-emerald-700 text-sm px-3 py-2">{message}</div>}
       {error && <div className="rounded-xl bg-red-50 text-red-700 text-sm px-3 py-2">{error}</div>}
 
-      <form onSubmit={handleSave} className="rounded-2xl border border-[#E8D5C4]/80 bg-white p-6 space-y-4">
-        <h3 className="font-display text-lg font-semibold text-[#2C1E14]">Bakery & Inventory</h3>
+      <form onSubmit={handleSave} className="rounded-2xl border border-[#f4c9d4]/80 bg-white p-6 space-y-4">
+        <h3 className="font-display text-lg font-semibold text-[#111111]">Bakery & Inventory</h3>
         <label className="block space-y-1">
-          <span className="text-xs font-semibold text-[#6F4E37] uppercase">Bakery Name</span>
-          <input className="w-full rounded-xl border border-[#E8D5C4] px-3 py-2.5 text-sm" value={form.bakery_name} onChange={(e) => setForm({ ...form, bakery_name: e.target.value })} />
+          <span className="text-xs font-semibold text-[#111111] uppercase">Bakery Name</span>
+          <input className="w-full rounded-xl border border-[#f4c9d4] px-3 py-2.5 text-sm" value={form.bakery_name} onChange={(e) => setForm({ ...form, bakery_name: e.target.value })} />
         </label>
         <label className="block space-y-1">
-          <span className="text-xs font-semibold text-[#6F4E37] uppercase">Default Low-Stock Threshold</span>
-          <input type="number" min="0" className="w-full rounded-xl border border-[#E8D5C4] px-3 py-2.5 text-sm" value={form.default_low_stock_threshold} onChange={(e) => setForm({ ...form, default_low_stock_threshold: Number(e.target.value) })} />
+          <span className="text-xs font-semibold text-[#111111] uppercase">Default Low-Stock Threshold</span>
+          <input type="number" min="0" className="w-full rounded-xl border border-[#f4c9d4] px-3 py-2.5 text-sm" value={form.default_low_stock_threshold} onChange={(e) => setForm({ ...form, default_low_stock_threshold: Number(e.target.value) })} />
         </label>
         <label className="block space-y-1">
-          <span className="text-xs font-semibold text-[#6F4E37] uppercase">Manager Notification Email</span>
-          <input type="email" className="w-full rounded-xl border border-[#E8D5C4] px-3 py-2.5 text-sm" value={form.manager_notification_email} onChange={(e) => setForm({ ...form, manager_notification_email: e.target.value })} />
+          <span className="text-xs font-semibold text-[#111111] uppercase">Manager Notification Email</span>
+          <input type="email" className="w-full rounded-xl border border-[#f4c9d4] px-3 py-2.5 text-sm" value={form.manager_notification_email} onChange={(e) => setForm({ ...form, manager_notification_email: e.target.value })} />
         </label>
 
         <div>
-          <p className="text-xs font-semibold text-[#6F4E37] uppercase mb-2">Working Days</p>
+          <p className="text-xs font-semibold text-[#111111] uppercase mb-2">Working Days</p>
           <div className="flex flex-wrap gap-2">
             {DAY_LABELS.map((label, day) => (
               <button
@@ -114,8 +114,8 @@ export default function Settings() {
                 onClick={() => toggleDay(day, 'working_days')}
                 className={`rounded-xl px-3 py-2 text-sm font-medium border ${
                   form.working_days.includes(day)
-                    ? 'bg-[#6F4E37] text-white border-[#6F4E37]'
-                    : 'bg-white text-[#6F4E37] border-[#E8D5C4]'
+                    ? 'bg-[#111111] text-white border-[#111111]'
+                    : 'bg-white text-[#111111] border-[#f4c9d4]'
                 }`}
               >
                 {label}
@@ -125,7 +125,7 @@ export default function Settings() {
         </div>
 
         <div>
-          <p className="text-xs font-semibold text-[#6F4E37] uppercase mb-2">Weekly Offs</p>
+          <p className="text-xs font-semibold text-[#111111] uppercase mb-2">Weekly Offs</p>
           <div className="flex flex-wrap gap-2">
             {DAY_LABELS.map((label, day) => (
               <button
@@ -135,7 +135,7 @@ export default function Settings() {
                 className={`rounded-xl px-3 py-2 text-sm font-medium border ${
                   form.weekly_offs.includes(day)
                     ? 'bg-blue-600 text-white border-blue-600'
-                    : 'bg-white text-[#6F4E37] border-[#E8D5C4]'
+                    : 'bg-white text-[#111111] border-[#f4c9d4]'
                 }`}
               >
                 {label}
@@ -144,9 +144,9 @@ export default function Settings() {
           </div>
         </div>
 
-        <div className="border-t border-[#E8D5C4] pt-4 space-y-3">
-          <h4 className="font-display text-base font-semibold text-[#2C1E14]">Anti-cheat check-in</h4>
-          <label className="flex items-center gap-2 text-sm text-[#2C1E14]">
+        <div className="border-t border-[#f4c9d4] pt-4 space-y-3">
+          <h4 className="font-display text-base font-semibold text-[#111111]">Anti-cheat check-in</h4>
+          <label className="flex items-center gap-2 text-sm text-[#111111]">
             <input
               type="checkbox"
               checked={form.require_qr_checkin}
@@ -154,7 +154,7 @@ export default function Settings() {
             />
             Require bakery QR for employee check-in
           </label>
-          <label className="flex items-center gap-2 text-sm text-[#2C1E14]">
+          <label className="flex items-center gap-2 text-sm text-[#111111]">
             <input
               type="checkbox"
               checked={form.require_geofence}
@@ -164,22 +164,22 @@ export default function Settings() {
           </label>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <label className="block space-y-1">
-              <span className="text-xs font-semibold text-[#6F4E37] uppercase">Bakery Latitude</span>
+              <span className="text-xs font-semibold text-[#111111] uppercase">Bakery Latitude</span>
               <input
                 type="number"
                 step="any"
-                className="w-full rounded-xl border border-[#E8D5C4] px-3 py-2.5 text-sm"
+                className="w-full rounded-xl border border-[#f4c9d4] px-3 py-2.5 text-sm"
                 value={form.bakery_latitude}
                 onChange={(e) => setForm({ ...form, bakery_latitude: e.target.value })}
                 placeholder="e.g. 28.6139"
               />
             </label>
             <label className="block space-y-1">
-              <span className="text-xs font-semibold text-[#6F4E37] uppercase">Bakery Longitude</span>
+              <span className="text-xs font-semibold text-[#111111] uppercase">Bakery Longitude</span>
               <input
                 type="number"
                 step="any"
-                className="w-full rounded-xl border border-[#E8D5C4] px-3 py-2.5 text-sm"
+                className="w-full rounded-xl border border-[#f4c9d4] px-3 py-2.5 text-sm"
                 value={form.bakery_longitude}
                 onChange={(e) => setForm({ ...form, bakery_longitude: e.target.value })}
                 placeholder="e.g. 77.2090"
@@ -191,22 +191,22 @@ export default function Settings() {
           </button>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <label className="block space-y-1">
-              <span className="text-xs font-semibold text-[#6F4E37] uppercase">Geofence radius (meters)</span>
+              <span className="text-xs font-semibold text-[#111111] uppercase">Geofence radius (meters)</span>
               <input
                 type="number"
                 min="20"
-                className="w-full rounded-xl border border-[#E8D5C4] px-3 py-2.5 text-sm"
+                className="w-full rounded-xl border border-[#f4c9d4] px-3 py-2.5 text-sm"
                 value={form.geofence_radius_meters}
                 onChange={(e) => setForm({ ...form, geofence_radius_meters: e.target.value })}
               />
             </label>
             <label className="block space-y-1">
-              <span className="text-xs font-semibold text-[#6F4E37] uppercase">QR rotate every (seconds)</span>
+              <span className="text-xs font-semibold text-[#111111] uppercase">QR rotate every (seconds)</span>
               <input
                 type="number"
                 min="20"
                 max="300"
-                className="w-full rounded-xl border border-[#E8D5C4] px-3 py-2.5 text-sm"
+                className="w-full rounded-xl border border-[#f4c9d4] px-3 py-2.5 text-sm"
                 value={form.qr_rotate_seconds}
                 onChange={(e) => setForm({ ...form, qr_rotate_seconds: e.target.value })}
               />
@@ -214,17 +214,17 @@ export default function Settings() {
           </div>
         </div>
 
-        <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-[#6F4E37] px-4 py-2.5 text-sm font-semibold text-white">
+        <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-[#111111] px-4 py-2.5 text-sm font-semibold text-white">
           <Save size={16} /> Save Settings
         </button>
       </form>
 
-      <div className="rounded-2xl border border-[#E8D5C4]/80 bg-white p-6 space-y-4">
-        <h3 className="font-display text-lg font-semibold text-[#2C1E14]">Holidays</h3>
+      <div className="rounded-2xl border border-[#f4c9d4]/80 bg-white p-6 space-y-4">
+        <h3 className="font-display text-lg font-semibold text-[#111111]">Holidays</h3>
         <form onSubmit={handleAddHoliday} className="flex flex-wrap gap-2">
-          <input type="date" required className="rounded-xl border border-[#E8D5C4] px-3 py-2 text-sm" value={holidayForm.holiday_date} onChange={(e) => setHolidayForm({ ...holidayForm, holiday_date: e.target.value })} />
-          <input placeholder="Holiday title" required className="flex-1 min-w-[160px] rounded-xl border border-[#E8D5C4] px-3 py-2 text-sm" value={holidayForm.title} onChange={(e) => setHolidayForm({ ...holidayForm, title: e.target.value })} />
-          <button type="submit" className="inline-flex items-center gap-1 rounded-xl bg-[#6F4E37] text-white px-3 py-2 text-sm font-semibold">
+          <input type="date" required className="rounded-xl border border-[#f4c9d4] px-3 py-2 text-sm" value={holidayForm.holiday_date} onChange={(e) => setHolidayForm({ ...holidayForm, holiday_date: e.target.value })} />
+          <input placeholder="Holiday title" required className="flex-1 min-w-[160px] rounded-xl border border-[#f4c9d4] px-3 py-2 text-sm" value={holidayForm.title} onChange={(e) => setHolidayForm({ ...holidayForm, title: e.target.value })} />
+          <button type="submit" className="inline-flex items-center gap-1 rounded-xl bg-[#111111] text-white px-3 py-2 text-sm font-semibold">
             <Plus size={14} /> Add
           </button>
         </form>
@@ -239,7 +239,7 @@ export default function Settings() {
               </button>
             </li>
           ))}
-          {!holidays.length && <li className="text-sm text-[#8B7355]">No holidays configured.</li>}
+          {!holidays.length && <li className="text-sm text-[#737373]">No holidays configured.</li>}
         </ul>
       </div>
     </div>
