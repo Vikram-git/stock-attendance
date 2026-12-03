@@ -102,7 +102,7 @@ export default function StockForm({ initial, defaultThreshold = 10, onSubmit, on
         />
       </Field>
       <Field label="Stock Image">
-        <label className="flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[#f0d5dc] bg-[#ffffff] px-4 py-6 cursor-pointer hover:border-[#262626] transition-colors">
+        <label className="flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[#d4eaf5] bg-[#ffffff] px-4 py-6 cursor-pointer hover:border-[#5ba3c9] transition-colors">
           {preview ? (
             <img src={preview} alt="Preview" className="h-24 w-24 object-cover rounded-xl" />
           ) : (
@@ -129,9 +129,9 @@ export default function StockForm({ initial, defaultThreshold = 10, onSubmit, on
           padding: 0.625rem 0.875rem;
           font-size: 0.875rem;
           outline: none;
-          color: #111111;
+          color: #4a90b0;
         }
-        .input:focus { border-color: #262626; box-shadow: 0 0 0 3px rgba(198,161,91,0.2); }
+        .input:focus { border-color: #5ba3c9; box-shadow: 0 0 0 3px rgba(198,161,91,0.2); }
       `}</style>
     </form>
   )

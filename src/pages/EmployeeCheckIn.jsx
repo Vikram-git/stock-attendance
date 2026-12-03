@@ -170,12 +170,12 @@ export default function EmployeeCheckIn() {
 
   return (
     <div className="space-y-6 max-w-xl mx-auto">
-      <div className="rounded-2xl bg-[#171717] text-[#ffffff] p-5 sm:p-6">
+      <div className="rounded-2xl bg-white text-[#4a90b0] border border-[#eee] p-5 sm:p-6">
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#f497ba]">
           Bakery presence required
         </p>
         <h2 className="font-display text-2xl font-bold mt-2">Secure Check-In / Out</h2>
-        <p className="text-sm text-[#a3a3a3] mt-2">
+        <p className="text-sm text-[#6b6b6b] mt-2">
           Scan the bakery <strong>Check-In</strong> QR when you arrive and the <strong>Check-Out</strong> QR when you leave.
           {status?.require_geofence ? ' You must be near the bakery.' : ''}
         </p>
@@ -185,9 +185,9 @@ export default function EmployeeCheckIn() {
         <div className="surface-card p-5 space-y-3">
           {checkedIn && (
             <div className="flex items-start gap-3">
-              <CheckCircle2 className="text-[#111111] shrink-0" />
+              <CheckCircle2 className="text-[#4a90b0] shrink-0" />
               <div>
-                <p className="font-semibold text-[#111111] flex items-center gap-1.5">
+                <p className="font-semibold text-[#4a90b0] flex items-center gap-1.5">
                   <LogIn size={14} /> Checked in
                 </p>
                 <p className="text-sm text-[#525252] mt-1">
@@ -200,9 +200,9 @@ export default function EmployeeCheckIn() {
           )}
           {checkedOut ? (
             <div className="flex items-start gap-3">
-              <CheckCircle2 className="text-[#111111] shrink-0" />
+              <CheckCircle2 className="text-[#4a90b0] shrink-0" />
               <div>
-                <p className="font-semibold text-[#111111] flex items-center gap-1.5">
+                <p className="font-semibold text-[#4a90b0] flex items-center gap-1.5">
                   <LogOut size={14} /> Checked out
                 </p>
                 <p className="text-sm text-[#525252] mt-1">
@@ -232,14 +232,14 @@ export default function EmployeeCheckIn() {
             <button
               type="button"
               onClick={() => setMode('scan')}
-              className={`flex-1 btn-ghost text-xs ${mode === 'scan' ? '!bg-[#171717] !text-white !border-[#111111]' : ''}`}
+              className={`flex-1 btn-ghost text-xs ${mode === 'scan' ? '!bg-white !text-white !border-[#4a90b0]' : ''}`}
             >
               <Camera size={14} /> Scan QR
             </button>
             <button
               type="button"
               onClick={async () => { await stopScanner(); setMode('manual') }}
-              className={`flex-1 btn-ghost text-xs ${mode === 'manual' ? '!bg-[#171717] !text-white !border-[#111111]' : ''}`}
+              className={`flex-1 btn-ghost text-xs ${mode === 'manual' ? '!bg-white !text-white !border-[#4a90b0]' : ''}`}
             >
               <Keyboard size={14} /> Enter code
             </button>
@@ -269,7 +269,7 @@ export default function EmployeeCheckIn() {
                   {nextAction === 'checkin' ? 'Check-In code' : 'Check-Out code'}
                 </span>
                 <input
-                  className="w-full rounded-xl border border-[#f0d5dc] px-3 py-3 text-center text-2xl font-bold tracking-[0.25em] uppercase"
+                  className="w-full rounded-xl border border-[#d4eaf5] px-3 py-3 text-center text-2xl font-bold tracking-[0.25em] uppercase"
                   value={code}
                   onChange={(e) => setCode(e.target.value.toUpperCase())}
                   placeholder="ABC123"
@@ -306,8 +306,8 @@ export default function EmployeeCheckIn() {
       )}
 
       <div className="surface-card p-4 text-xs text-[#525252] space-y-1">
-        <p className="font-semibold text-[#111111] flex items-center gap-1.5">
-          <ShieldCheck size={14} className="text-[#111111]" /> Anti-cheat rules
+        <p className="font-semibold text-[#4a90b0] flex items-center gap-1.5">
+          <ShieldCheck size={14} className="text-[#4a90b0]" /> Anti-cheat rules
         </p>
         <p>• Login alone does not mark you present.</p>
         <p>• Use Check-In QR on arrival and Check-Out QR when leaving.</p>

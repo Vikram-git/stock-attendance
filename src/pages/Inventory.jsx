@@ -69,21 +69,21 @@ export default function Inventory() {
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden rounded-2xl sm:rounded-[1.75rem] bg-[#171717] text-[#ffffff] p-5 sm:p-8"
+        className="relative overflow-hidden rounded-2xl sm:rounded-[1.75rem] bg-white text-[#4a90b0] border border-[#eee] p-5 sm:p-8"
       >
-        <div className="absolute -right-10 -top-10 h-44 w-44 rounded-full bg-[#262626]/25 blur-3xl" />
-        <div className="absolute bottom-0 right-10 h-28 w-28 rounded-full bg-[#171717]/20 blur-2xl" />
+        <div className="absolute -right-10 -top-10 h-44 w-44 rounded-full bg-[#5ba3c9]/25 blur-3xl" />
+        <div className="absolute bottom-0 right-10 h-28 w-28 rounded-full bg-white/20 blur-2xl" />
         <div className="relative flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#f497ba]">
               Pantry & ingredients
             </p>
             <h2 className="font-display text-2xl sm:text-4xl font-bold mt-2">Stock atelier</h2>
-            <p className="mt-2 text-sm text-[#a3a3a3] max-w-lg hidden sm:block">
+            <p className="mt-2 text-sm text-[#6b6b6b] max-w-lg hidden sm:block">
               Track flours, dairy, chocolates, and pastry essentials with live low-stock alerts.
             </p>
           </div>
-          <button type="button" onClick={() => setModal('add')} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#262626] px-4 py-3 text-sm font-bold text-white w-full sm:w-auto min-h-11">
+          <button type="button" onClick={() => setModal('add')} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#f4a6b8] px-4 py-3 text-sm font-bold text-[#4a90b0] w-full sm:w-auto min-h-11">
             <Plus size={16} /> Add stock
           </button>
         </div>
@@ -101,16 +101,16 @@ export default function Inventory() {
           <div className="relative flex-1 min-w-0 sm:min-w-[180px]">
             <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#525252]" />
             <input
-              className="w-full rounded-xl border border-[#f0d5dc] bg-[#ffffff] pl-9 pr-3 py-3 sm:py-2.5 text-sm outline-none focus:border-[#262626] min-h-11"
+              className="w-full rounded-xl border border-[#d4eaf5] bg-[#ffffff] pl-9 pr-3 py-3 sm:py-2.5 text-sm outline-none focus:border-[#5ba3c9] min-h-11"
               placeholder="Search ingredients…"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
           </div>
           <div className="grid grid-cols-2 gap-2 sm:contents">
-            <input type="date" className="rounded-xl border border-[#f0d5dc] bg-[#ffffff] px-3 py-3 sm:py-2.5 text-sm min-h-11 w-full" value={date} onChange={(e) => setDate(e.target.value)} />
+            <input type="date" className="rounded-xl border border-[#d4eaf5] bg-[#ffffff] px-3 py-3 sm:py-2.5 text-sm min-h-11 w-full" value={date} onChange={(e) => setDate(e.target.value)} />
             <select
-              className="rounded-xl border border-[#f0d5dc] bg-[#ffffff] px-3 py-3 sm:py-2.5 text-sm min-h-11 w-full"
+              className="rounded-xl border border-[#d4eaf5] bg-[#ffffff] px-3 py-3 sm:py-2.5 text-sm min-h-11 w-full"
               value={`${sort}:${order}`}
               onChange={(e) => {
                 const [s, o] = e.target.value.split(':')
@@ -124,9 +124,9 @@ export default function Inventory() {
               <option value="quantity:desc">Highest qty</option>
             </select>
           </div>
-          <div className="flex rounded-xl border border-[#f0d5dc] overflow-hidden w-full sm:w-auto">
-            <button type="button" onClick={() => setView('grid')} className={`flex-1 sm:flex-none px-3 py-3 sm:py-2 text-xs font-semibold min-h-11 ${view === 'grid' ? 'bg-[#171717] text-white' : 'bg-[#ffffff] text-[#525252]'}`}>Grid</button>
-            <button type="button" onClick={() => setView('table')} className={`flex-1 sm:flex-none px-3 py-3 sm:py-2 text-xs font-semibold min-h-11 ${view === 'table' ? 'bg-[#171717] text-white' : 'bg-[#ffffff] text-[#525252]'}`}>Table</button>
+          <div className="flex rounded-xl border border-[#d4eaf5] overflow-hidden w-full sm:w-auto">
+            <button type="button" onClick={() => setView('grid')} className={`flex-1 sm:flex-none px-3 py-3 sm:py-2 text-xs font-semibold min-h-11 ${view === 'grid' ? 'bg-[#f4a6b8] text-[#4a90b0]' : 'bg-white text-[#6b6b6b]'}`}>Grid</button>
+            <button type="button" onClick={() => setView('table')} className={`flex-1 sm:flex-none px-3 py-3 sm:py-2 text-xs font-semibold min-h-11 ${view === 'table' ? 'bg-[#f4a6b8] text-[#4a90b0]' : 'bg-white text-[#6b6b6b]'}`}>Table</button>
           </div>
         </div>
         <div className="flex gap-2">
@@ -158,7 +158,7 @@ export default function Inventory() {
                     </div>
                   )}
                   {low && (
-                    <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-[#171717] px-2.5 py-1 text-[11px] font-bold text-white">
+                    <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-bold text-white">
                       <AlertTriangle size={12} /> Low
                     </span>
                   )}
@@ -169,11 +169,11 @@ export default function Inventory() {
                       <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#525252]">
                         #{item.serial_no} · {item.stock_date}
                       </p>
-                      <h3 className="font-display text-lg font-bold text-[#111111] mt-1 leading-tight">
+                      <h3 className="font-display text-lg font-bold text-[#4a90b0] mt-1 leading-tight">
                         {item.stock_name}
                       </h3>
                     </div>
-                    <p className={`font-display text-2xl font-bold ${low ? 'text-[#111111]' : 'text-[#111111]'}`}>
+                    <p className={`font-display text-2xl font-bold ${low ? 'text-[#4a90b0]' : 'text-[#4a90b0]'}`}>
                       {Number(item.quantity)}
                     </p>
                   </div>
@@ -184,7 +184,7 @@ export default function Inventory() {
                     <button type="button" onClick={() => setModal(item)} className="btn-ghost flex-1 text-xs py-2">
                       <Pencil size={14} /> Edit
                     </button>
-                    <button type="button" onClick={() => setConfirmDelete(item)} className="rounded-xl border border-[#111111]/30 px-3 py-2 text-[#111111] hover:bg-[#171717]/8">
+                    <button type="button" onClick={() => setConfirmDelete(item)} className="rounded-xl border border-[#4a90b0]/30 px-3 py-2 text-[#4a90b0] hover:bg-white/8">
                       <Trash2 size={14} />
                     </button>
                   </div>
@@ -197,7 +197,7 @@ export default function Inventory() {
         <div className="surface-card overflow-x-auto">
           <table className="min-w-full text-sm">
             <thead>
-              <tr className="bg-[#fff8fa] text-left">
+              <tr className="bg-[#eef7fc] text-left">
                 {['S.No', 'Date', 'Stock Name', 'Qty', 'Image', 'Actions'].map((h) => (
                   <th key={h} className="px-4 py-3.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#525252]">{h}</th>
                 ))}
@@ -211,7 +211,7 @@ export default function Inventory() {
                     <td className="px-4 py-3">{row.serial_no}</td>
                     <td className="px-4 py-3">{row.stock_date}</td>
                     <td className="px-4 py-3 font-semibold">{row.stock_name}</td>
-                    <td className={`px-4 py-3 font-bold ${low ? 'text-[#111111]' : ''}`}>
+                    <td className={`px-4 py-3 font-bold ${low ? 'text-[#4a90b0]' : ''}`}>
                       {row.quantity}{low && <AlertTriangle size={12} className="inline ml-1" />}
                     </td>
                     <td className="px-4 py-3">
@@ -219,8 +219,8 @@ export default function Inventory() {
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex gap-2">
-                        <button type="button" onClick={() => setModal(row)} className="rounded-lg border border-[#f0d5dc] p-1.5"><Pencil size={14} /></button>
-                        <button type="button" onClick={() => setConfirmDelete(row)} className="rounded-lg border border-[#111111]/30 p-1.5 text-[#111111]"><Trash2 size={14} /></button>
+                        <button type="button" onClick={() => setModal(row)} className="rounded-lg border border-[#d4eaf5] p-1.5"><Pencil size={14} /></button>
+                        <button type="button" onClick={() => setConfirmDelete(row)} className="rounded-lg border border-[#4a90b0]/30 p-1.5 text-[#4a90b0]"><Trash2 size={14} /></button>
                       </div>
                     </td>
                   </tr>
@@ -242,11 +242,11 @@ export default function Inventory() {
 
       <Modal open={!!confirmDelete} onClose={() => setConfirmDelete(null)} title="Delete Stock Item">
         <p className="text-sm text-[#525252] mb-4">
-          Delete <strong className="text-[#111111]">{confirmDelete?.stock_name}</strong>? This cannot be undone.
+          Delete <strong className="text-[#4a90b0]">{confirmDelete?.stock_name}</strong>? This cannot be undone.
         </p>
         <div className="flex gap-2">
           <button type="button" onClick={() => setConfirmDelete(null)} className="btn-ghost flex-1">Cancel</button>
-          <button type="button" onClick={handleDelete} className="flex-1 rounded-xl bg-[#171717] text-white py-2.5 text-sm font-semibold">Delete</button>
+          <button type="button" onClick={handleDelete} className="flex-1 rounded-xl bg-[#4a90b0] text-white py-2.5 text-sm font-semibold">Delete</button>
         </div>
       </Modal>
     </div>

@@ -5,28 +5,31 @@
   --font-display: "Marcellus", "Georgia", ui-serif, serif;
   --font-script: "Mea Culpa", "Allura", cursive;
 
-  /* Primary = black · Secondary = baby pink */
-  --color-canvas: #fff8fa;
+  /* Blue primary · baby pink + baby blue accents */
+  --color-canvas: #fafafa;
   --color-surface: #ffffff;
-  --color-primary: #111111;
-  --color-primary-soft: #262626;
+  --color-primary: #4a90b0;
+  --color-primary-soft: #5ba3c9;
   --color-primary-mist: #f5f5f5;
-  --color-secondary: #f497ba;
-  --color-secondary-soft: #f4a6b8;
-  --color-secondary-mist: #f9c9d6;
-  --color-ink: #111111;
+  --color-secondary: #f4a6b8;
+  --color-secondary-soft: #f497ba;
+  --color-secondary-mist: #fff0f4;
+  --color-blue: #a7d8f0;
+  --color-blue-soft: #89cff0;
+  --color-blue-mist: #eef7fc;
+  --color-ink: #4a90b0;
   --color-muted: #6b6b6b;
   --color-line: #f0d5dc;
-  --color-gold: #f497ba;
-  --color-gold-soft: #f9c9d6;
+  --color-gold: #f4a6b8;
+  --color-gold-soft: #fff0f4;
   --color-berry: #f497ba;
-  --color-sage: #111111;
-  --color-sidebar: #111111;
-  --color-sidebar-muted: #f9c9d6;
-  --color-teal: #f497ba;
-  --color-teal-deep: #111111;
+  --color-sage: #4a90b0;
+  --color-sidebar: #fff0f4;
+  --color-sidebar-muted: #8a6b74;
+  --color-teal: #a7d8f0;
+  --color-teal-deep: #4a90b0;
   --color-pink: #f9c9d6;
-  --color-pink-deep: #f497ba;
+  --color-pink-deep: #f4a6b8;
   --color-pink-ink: #e891a8;
 }
 
@@ -46,8 +49,8 @@ html {
 body {
   margin: 0;
   font-family: var(--font-sans);
-  background: #fff8fa;
-  color: #111111;
+  background: #fafafa;
+  color: #4a90b0;
   -webkit-font-smoothing: antialiased;
   letter-spacing: -0.01em;
   overflow-x: hidden;
@@ -83,16 +86,14 @@ textarea {
 .bakery-bg,
 .app-shell {
   position: relative;
-  background: #fff8fa;
+  background: #fafafa;
 }
 
 .surface-card {
   background: #ffffff;
-  border: 1px solid #f0d5dc;
-  border-radius: 1.25rem;
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.9) inset,
-    0 10px 28px -20px rgba(244, 151, 186, 0.35);
+  border: 1px solid #eee;
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px -18px rgba(0, 0, 0, 0.12);
 }
 
 .btn-primary {
@@ -101,16 +102,16 @@ textarea {
   justify-content: center;
   gap: 0.5rem;
   border-radius: 9999px;
-  background: #111111;
-  color: #ffffff;
+  background: #f4a6b8;
+  color: #4a90b0;
   padding: 0.7rem 1.2rem;
   font-size: 0.875rem;
   font-weight: 600;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+  box-shadow: 0 4px 14px rgba(244, 166, 184, 0.35);
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
 }
 .btn-primary:hover {
-  filter: brightness(1.08);
+  filter: brightness(1.03);
   transform: translateY(-1px);
 }
 
@@ -120,20 +121,38 @@ textarea {
   justify-content: center;
   gap: 0.5rem;
   border-radius: 9999px;
-  border: 1.5px solid #f497ba;
+  border: 1.5px solid #a7d8f0;
   background: #ffffff;
-  color: #111111;
+  color: #4a90b0;
   padding: 0.7rem 1.2rem;
   font-size: 0.875rem;
   font-weight: 600;
   transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, color 0.2s ease;
 }
 .btn-ghost:hover {
-  border-color: #f497ba;
-  background: #f497ba;
-  color: #111111;
-  box-shadow: 0 6px 20px rgba(244, 151, 186, 0.35);
+  border-color: #a7d8f0;
+  background: #a7d8f0;
+  color: #4a90b0;
+  box-shadow: 0 6px 20px rgba(167, 216, 240, 0.3);
   transform: translateY(-1px);
+}
+
+/* Login: blue primary CTA · pink/blue secondary demos */
+.login-hero .btn-primary {
+  background: #4a90b0;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(74, 144, 176, 0.28);
+}
+.login-hero .btn-ghost {
+  border-color: #a7d8f0;
+  background: rgba(255, 255, 255, 0.75);
+  color: #4a90b0;
+}
+.login-hero .btn-ghost:hover {
+  border-color: #a7d8f0;
+  background: #a7d8f0;
+  color: #4a90b0;
+  box-shadow: 0 6px 20px rgba(167, 216, 240, 0.35);
 }
 
 /* ---------- Exact LPM icing drip ---------- */
@@ -258,7 +277,7 @@ textarea {
   border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.85) inset,
-    0 24px 60px -28px rgba(244, 151, 186, 0.32),
+    0 24px 60px -28px rgba(137, 207, 240, 0.32),
     0 10px 30px rgba(96, 208, 200, 0.14);
   backdrop-filter: blur(18px);
 }
@@ -280,7 +299,7 @@ textarea {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #f4a6b8;
+  background: linear-gradient(#f4a6b8, #a7d8f0);
   border-radius: 999px;
 }
 

@@ -41,7 +41,7 @@ export default function Reports() {
   return (
     <div className="grid gap-6 md:grid-cols-2">
       <div className="rounded-2xl border border-[#f4c9d4]/80 bg-white p-6">
-        <h3 className="font-display text-lg font-semibold text-[#111111] mb-2">Stock Reports</h3>
+        <h3 className="font-display text-lg font-semibold text-[#4a90b0] mb-2">Stock Reports</h3>
         <p className="text-sm text-[#737373] mb-4">
           Export the full inventory table as PDF or CSV ({inventory.length} items).
         </p>
@@ -49,7 +49,7 @@ export default function Reports() {
           <button
             type="button"
             onClick={() => exportStockPDF(inventory, settings?.bakery_name || BAKERY_NAME)}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#111111] px-4 py-2.5 text-sm font-semibold text-white"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#f4a6b8] px-4 py-2.5 text-sm font-semibold text-[#4a90b0]"
           >
             <FileDown size={16} /> Stock PDF
           </button>
@@ -64,14 +64,14 @@ export default function Reports() {
       </div>
 
       <div className="rounded-2xl border border-[#f4c9d4]/80 bg-white p-6">
-        <h3 className="font-display text-lg font-semibold text-[#111111] mb-2">Attendance Reports</h3>
+        <h3 className="font-display text-lg font-semibold text-[#4a90b0] mb-2">Attendance Reports</h3>
         <p className="text-sm text-[#737373] mb-4">
           Download today&apos;s combined attendance report for all employees. For individual monthly PDFs, open an employee from Attendance Management.
         </p>
         <button
           type="button"
           onClick={downloadAttendanceCombined}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#111111] px-4 py-2.5 text-sm font-semibold text-white"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#f4a6b8] px-4 py-2.5 text-sm font-semibold text-[#4a90b0]"
         >
           <FileDown size={16} /> Combined Attendance CSV
         </button>

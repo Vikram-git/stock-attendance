@@ -75,17 +75,17 @@ export default function EmployeeDashboard() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-[#262626]/40 bg-[#ffffff] px-4 py-3 text-sm text-[#111111] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div className="rounded-2xl border border-[#5ba3c9]/40 bg-[#ffffff] px-4 py-3 text-sm text-[#4a90b0] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <p>Attendance is only marked via bakery QR check-in — login alone does not count.</p>
-        <Link to="/check-in" className="inline-flex items-center gap-1.5 rounded-xl bg-[#171717] text-white px-3 py-2 text-xs font-semibold">
+        <Link to="/check-in" className="inline-flex items-center gap-1.5 rounded-xl bg-[#f4a6b8] text-[#4a90b0] px-3 py-2 text-xs font-semibold">
           <ScanLine size={14} /> Go to Check-In
         </Link>
       </div>
 
-      <div className="rounded-2xl sm:rounded-3xl bg-[#171717] p-5 sm:p-6 text-[#ffffff]">
+      <div className="rounded-2xl sm:rounded-3xl bg-white p-5 sm:p-6 text-[#4a90b0] border border-[#eee]">
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#f497ba]">Hello, {profile?.full_name?.split(' ')[0]}</p>
         <h2 className="font-display text-xl sm:text-2xl font-bold mt-2">Your attendance</h2>
-        <p className="text-xs sm:text-sm text-[#a3a3a3] mt-1 break-all">
+        <p className="text-xs sm:text-sm text-[#6b6b6b] mt-1 break-all">
           ID: {profile?.employee_id || '—'} · {profile?.email}
         </p>
       </div>
@@ -99,7 +99,7 @@ export default function EmployeeDashboard() {
         <StatCard title="Current Streak" value={stats.currentStreak} icon={Flame} accent="orange" delay={0.25} />
       </div>
 
-      <div className="rounded-2xl border border-[#f4c9d4]/80 bg-white p-4 flex flex-wrap gap-4 text-sm text-[#111111]">
+      <div className="rounded-2xl border border-[#f4c9d4]/80 bg-white p-4 flex flex-wrap gap-4 text-sm text-[#4a90b0]">
         <span>
           <strong className="font-display">{year}</strong> yearly present days: {yearlyStats.present}
         </span>

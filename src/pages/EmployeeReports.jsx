@@ -42,14 +42,14 @@ export default function EmployeeReports() {
   return (
     <div className="space-y-6 max-w-2xl">
       <div className="rounded-2xl border border-[#f4c9d4]/80 bg-white p-6">
-        <h2 className="font-display text-xl font-semibold text-[#111111] mb-1">Download Attendance Report</h2>
+        <h2 className="font-display text-xl font-semibold text-[#4a90b0] mb-1">Download Attendance Report</h2>
         <p className="text-sm text-[#737373] mb-6">
           You can only download your own attendance data for the selected month.
         </p>
 
         <div className="grid grid-cols-2 gap-3 mb-6">
           <label className="block space-y-1">
-            <span className="text-xs font-semibold text-[#111111] uppercase">Month</span>
+            <span className="text-xs font-semibold text-[#4a90b0] uppercase">Month</span>
             <select
               className="w-full rounded-xl border border-[#f4c9d4] px-3 py-2.5 text-sm"
               value={month}
@@ -63,7 +63,7 @@ export default function EmployeeReports() {
             </select>
           </label>
           <label className="block space-y-1">
-            <span className="text-xs font-semibold text-[#111111] uppercase">Year</span>
+            <span className="text-xs font-semibold text-[#4a90b0] uppercase">Year</span>
             <select
               className="w-full rounded-xl border border-[#f4c9d4] px-3 py-2.5 text-sm"
               value={year}
@@ -96,7 +96,7 @@ export default function EmployeeReports() {
                 bakeryName: settings?.bakery_name || BAKERY_NAME,
               })
             }
-            className="inline-flex items-center gap-2 rounded-xl bg-[#111111] px-4 py-2.5 text-sm font-semibold text-white"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#f4a6b8] px-4 py-2.5 text-sm font-semibold text-[#4a90b0]"
           >
             <FileDown size={16} /> Download PDF
           </button>
@@ -109,7 +109,7 @@ export default function EmployeeReports() {
                 monthLabel: format(new Date(year, month - 1, 1), 'yyyy-MM'),
               })
             }
-            className="inline-flex items-center gap-2 rounded-xl border border-[#f4c9d4] px-4 py-2.5 text-sm font-medium text-[#111111]"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#f4c9d4] px-4 py-2.5 text-sm font-medium text-[#4a90b0]"
           >
             <FileDown size={16} /> Download CSV
           </button>

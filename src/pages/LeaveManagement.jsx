@@ -176,7 +176,7 @@ export default function LeaveManagement() {
               <button
                 type="button"
                 onClick={() => handleReview(row.id, 'approved')}
-                className="rounded-lg bg-[#111111] text-white p-1.5"
+                className="rounded-lg bg-[#f4a6b8] text-[#4a90b0] p-1.5"
                 title="Approve"
               >
                 <Check size={14} />
@@ -184,7 +184,7 @@ export default function LeaveManagement() {
               <button
                 type="button"
                 onClick={() => handleReview(row.id, 'rejected')}
-                className="rounded-lg bg-[#111111] text-white p-1.5"
+                className="rounded-lg bg-[#f4a6b8] text-[#4a90b0] p-1.5"
                 title="Reject"
               >
                 <X size={14} />
@@ -202,7 +202,7 @@ export default function LeaveManagement() {
             <button
               type="button"
               onClick={() => openEdit(row)}
-              className="rounded-lg border border-[#f0d5dc] p-1.5 text-[#111111] hover:bg-[#fff8fa]"
+              className="rounded-lg border border-[#d4eaf5] p-1.5 text-[#4a90b0] hover:bg-[#eef7fc]"
               title="Edit"
             >
               <Pencil size={14} />
@@ -210,7 +210,7 @@ export default function LeaveManagement() {
             <button
               type="button"
               onClick={() => handleCancel(row)}
-              className="rounded-lg border border-[#111111]/30 p-1.5 text-[#111111] hover:bg-[#111111]/8"
+              className="rounded-lg border border-[#4a90b0]/30 p-1.5 text-[#4a90b0] hover:bg-[#4a90b0]/8"
               title="Cancel request"
             >
               <Trash2 size={14} />
@@ -240,7 +240,7 @@ export default function LeaveManagement() {
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <select
-          className="rounded-xl border border-[#f0d5dc] px-3 py-2 text-sm bg-[#ffffff]"
+          className="rounded-xl border border-[#d4eaf5] px-3 py-2 text-sm bg-[#ffffff]"
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
         >
@@ -282,7 +282,7 @@ export default function LeaveManagement() {
           <label className="block space-y-1">
             <span className="text-[11px] font-bold text-[#525252] uppercase tracking-[0.12em]">Employee Name</span>
             <input
-              className="w-full rounded-xl border border-[#f0d5dc] px-3 py-2 text-sm bg-[#ffffff]"
+              className="w-full rounded-xl border border-[#d4eaf5] px-3 py-2 text-sm bg-[#ffffff]"
               value={profile?.full_name || ''}
               disabled
             />
@@ -291,7 +291,7 @@ export default function LeaveManagement() {
             <span className="text-[11px] font-bold text-[#525252] uppercase tracking-[0.12em]">Leave Date</span>
             <input
               type="date"
-              className="w-full rounded-xl border border-[#f0d5dc] px-3 py-2 text-sm"
+              className="w-full rounded-xl border border-[#d4eaf5] px-3 py-2 text-sm"
               value={form.leave_date}
               onChange={(e) => setForm({ ...form, leave_date: e.target.value })}
               required
@@ -300,7 +300,7 @@ export default function LeaveManagement() {
           <label className="block space-y-1">
             <span className="text-[11px] font-bold text-[#525252] uppercase tracking-[0.12em]">Leave Type</span>
             <select
-              className="w-full rounded-xl border border-[#f0d5dc] px-3 py-2 text-sm"
+              className="w-full rounded-xl border border-[#d4eaf5] px-3 py-2 text-sm"
               value={form.leave_type}
               onChange={(e) => setForm({ ...form, leave_type: e.target.value })}
             >
@@ -312,7 +312,7 @@ export default function LeaveManagement() {
           <label className="block space-y-1">
             <span className="text-[11px] font-bold text-[#525252] uppercase tracking-[0.12em]">Reason</span>
             <textarea
-              className="w-full rounded-xl border border-[#f0d5dc] px-3 py-2 text-sm"
+              className="w-full rounded-xl border border-[#d4eaf5] px-3 py-2 text-sm"
               rows={3}
               value={form.reason}
               onChange={(e) => setForm({ ...form, reason: e.target.value })}
@@ -322,7 +322,7 @@ export default function LeaveManagement() {
           <label className="block space-y-1">
             <span className="text-[11px] font-bold text-[#525252] uppercase tracking-[0.12em]">Additional Notes</span>
             <textarea
-              className="w-full rounded-xl border border-[#f0d5dc] px-3 py-2 text-sm"
+              className="w-full rounded-xl border border-[#d4eaf5] px-3 py-2 text-sm"
               rows={2}
               value={form.additional_notes}
               onChange={(e) => setForm({ ...form, additional_notes: e.target.value })}

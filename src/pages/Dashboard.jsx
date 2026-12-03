@@ -62,9 +62,9 @@ export default function Dashboard() {
   }))
 
   const attendanceBars = [
-    { name: 'Present', value: attendance?.presentToday || 0, fill: '#111111' },
-    { name: 'Absent', value: attendance?.absentToday || 0, fill: '#f497ba' },
-    { name: 'Leave', value: attendance?.onLeaveToday || 0, fill: '#f4a6b8' },
+    { name: 'Present', value: attendance?.presentToday || 0, fill: '#4a90b0' },
+    { name: 'Absent', value: attendance?.absentToday || 0, fill: '#f4a6b8' },
+    { name: 'Leave', value: attendance?.onLeaveToday || 0, fill: '#a7d8f0' },
   ]
 
   if (loading) {
@@ -76,31 +76,17 @@ export default function Dashboard() {
       <motion.div
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden rounded-2xl sm:rounded-[1.75rem] bg-[#171717] p-5 sm:p-8 text-[#ffffff]"
+        className="surface-card p-5 sm:p-7"
       >
-        <div
-          className="absolute inset-0 opacity-40"
-          style={{
-            backgroundImage:
-              'url(https://la-1-one.vercel.app/site/images/pastries.jpg)',
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            mixBlendMode: 'luminosity',
-          }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#171717] via-[#171717]/92 to-[#171717]/55" />
-        <div className="absolute inset-x-0 top-0 h-24 brand-frost-top opacity-60" />
-        <div className="relative z-10 max-w-2xl">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#f497ba]">
-            Good day, {profile?.full_name?.split(' ')[0]}
-          </p>
-          <h2 className="font-display text-2xl sm:text-4xl font-bold mt-2 leading-tight">
-            Today at La Patisserie Madras
-          </h2>
-          <p className="mt-3 text-sm text-[#a3a3a3] max-w-xl hidden sm:block">
-            Monitor pantry health, team presence, and leave queues from one calm operations view.
-          </p>
-        </div>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#f497ba]">
+          Good day, {profile?.full_name?.split(' ')[0]}
+        </p>
+        <h2 className="font-display text-2xl sm:text-3xl font-bold mt-2 leading-tight text-[#4a90b0]">
+          Today at La Patisserie Madras
+        </h2>
+        <p className="mt-2 text-sm text-[#6b6b6b] max-w-xl hidden sm:block">
+          Monitor pantry health, team presence, and leave queues from one calm operations view.
+        </p>
       </motion.div>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -120,8 +106,8 @@ export default function Dashboard() {
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="surface-card p-5">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="font-display text-lg font-bold text-[#111111]">Pantry snapshot</h3>
-            <Link to="/inventory" className="text-xs font-semibold text-[#111111] flex items-center gap-1">
+            <h3 className="font-display text-lg font-bold text-[#4a90b0]">Pantry snapshot</h3>
+            <Link to="/inventory" className="text-xs font-semibold text-[#4a90b0] flex items-center gap-1">
               Open stock <ArrowRight size={12} />
             </Link>
           </div>
@@ -131,15 +117,15 @@ export default function Dashboard() {
                 <AreaChart data={chartData}>
                   <defs>
                     <linearGradient id="qty" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#f497ba" stopOpacity={0.45} />
-                      <stop offset="100%" stopColor="#f497ba" stopOpacity={0} />
+                      <stop offset="0%" stopColor="#f4a6b8" stopOpacity={0.45} />
+                      <stop offset="100%" stopColor="#f4a6b8" stopOpacity={0} />
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" stroke="#f4c9d4" />
                   <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#525252' }} stroke="#e5e5e5" />
                   <YAxis tick={{ fontSize: 11, fill: '#525252' }} stroke="#e5e5e5" />
                   <Tooltip />
-                  <Area type="monotone" dataKey="qty" stroke="#111111" fill="url(#qty)" strokeWidth={2} />
+                  <Area type="monotone" dataKey="qty" stroke="#4a90b0" fill="url(#qty)" strokeWidth={2} />
                 </AreaChart>
               </ResponsiveContainer>
             ) : (
@@ -150,8 +136,8 @@ export default function Dashboard() {
 
         <div className="surface-card p-5">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="font-display text-lg font-bold text-[#111111]">Attendance today</h3>
-            <Link to="/attendance" className="text-xs font-semibold text-[#111111] flex items-center gap-1">
+            <h3 className="font-display text-lg font-bold text-[#4a90b0]">Attendance today</h3>
+            <Link to="/attendance" className="text-xs font-semibold text-[#4a90b0] flex items-center gap-1">
               Manage <ArrowRight size={12} />
             </Link>
           </div>
@@ -174,7 +160,7 @@ export default function Dashboard() {
       </div>
 
       <div className="surface-card p-5">
-        <h3 className="font-display text-lg font-bold text-[#111111] mb-4">Recent check-ins</h3>
+        <h3 className="font-display text-lg font-bold text-[#4a90b0] mb-4">Recent check-ins</h3>
         <div className="space-y-2">
           {(attendance?.recentLogins || []).length === 0 && (
             <p className="text-sm text-[#525252]">No check-ins yet today.</p>
@@ -182,11 +168,11 @@ export default function Dashboard() {
           {(attendance?.recentLogins || []).map((r) => (
             <div key={r.id} className="flex items-center justify-between gap-3 rounded-2xl bg-[#ffffff] px-4 py-3">
               <div>
-                <p className="text-sm font-semibold text-[#111111]">{r.profiles?.full_name || 'Employee'}</p>
+                <p className="text-sm font-semibold text-[#4a90b0]">{r.profiles?.full_name || 'Employee'}</p>
                 <p className="text-xs text-[#525252]">{r.profiles?.employee_id} · {r.profiles?.email}</p>
               </div>
               <div className="text-right">
-                <span className="inline-flex rounded-full bg-[#171717]/15 text-[#111111] text-xs font-bold px-2.5 py-1">
+                <span className="inline-flex rounded-full bg-[#4a90b0]/15 text-[#4a90b0] text-xs font-bold px-2.5 py-1">
                   PRESENT
                 </span>
                 <p className="text-xs text-[#525252] mt-1">

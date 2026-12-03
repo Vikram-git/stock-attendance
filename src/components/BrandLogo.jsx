@@ -4,11 +4,11 @@ import { BAKERY_NAME } from '../services/supabase'
 /**
  * La Patisserie Madras brand mark.
  * variant: 'round' | 'wordmark' | 'lockup'
- * tone: 'black' (default) | 'pink' | 'teal'
+ * tone: 'blue' (default) | 'pink' | 'teal'
  */
 export default function BrandLogo({
   variant = 'lockup',
-  tone = 'black',
+  tone = 'blue',
   className = '',
   imgClassName = '',
   animate = true,
@@ -18,7 +18,7 @@ export default function BrandLogo({
       ? '/brand/wordmark-teal.svg'
       : tone === 'pink'
         ? '/brand/wordmark-pink.svg'
-        : '/brand/wordmark.svg'
+        : '/brand/wordmark-blue.svg'
 
   const round = (
     <img

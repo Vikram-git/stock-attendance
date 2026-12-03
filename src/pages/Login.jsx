@@ -111,7 +111,7 @@ export default function Login() {
           />
           <BrandLogo
             variant="wordmark"
-            tone="black"
+            tone="blue"
             animate={false}
             imgClassName="h-12 sm:h-14 w-auto max-w-[280px] object-contain"
           />
@@ -121,16 +121,16 @@ export default function Login() {
         </div>
 
         <div className="login-glass rounded-[1.5rem] p-5 sm:p-8">
-          <h2 className="font-display text-2xl sm:text-3xl text-[#111111]">Sign in</h2>
+          <h2 className="font-display text-2xl sm:text-3xl text-[#4a90b0]">Sign in</h2>
           <p className="text-sm text-[#7b666b] mt-2 mb-6">
             Use your {BAKERY_NAME} account. Staff accounts are created by managers only.
           </p>
 
           {error && (
-            <div className="mb-4 rounded-xl bg-[#111111]/8 text-[#111111] text-sm px-3 py-2">{error}</div>
+            <div className="mb-4 rounded-xl bg-[#4a90b0]/8 text-[#4a90b0] text-sm px-3 py-2">{error}</div>
           )}
           {bootMsg && (
-            <div className="mb-4 rounded-xl bg-[#f497ba]/15 text-[#111111] text-sm px-3 py-2">{bootMsg}</div>
+            <div className="mb-4 rounded-xl bg-[#89cff0]/15 text-[#4a90b0] text-sm px-3 py-2">{bootMsg}</div>
           )}
 
           {needsBootstrap ? (
@@ -187,16 +187,16 @@ export default function Login() {
         .field {
           width: 100%;
           border-radius: 0.9rem;
-          border: 1px solid #f0d5dc;
+          border: 1px solid #d4eaf5;
           padding: 0.75rem 0.95rem;
           font-size: 0.9rem;
           outline: none;
           background: rgba(255,252,247,0.95);
-          color: #111111;
+          color: #4a90b0;
         }
         .field:focus {
-          border-color: #f497ba;
-          box-shadow: 0 0 0 3px rgba(244,151,186,0.25);
+          border-color: #a7d8f0;
+          box-shadow: 0 0 0 3px rgba(137,207,240,0.25);
         }
       `}</style>
     </div>
