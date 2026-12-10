@@ -8,7 +8,7 @@ import {
   createEmployee,
   updateEmployee,
   resetEmployeePassword,
-  deactivateEmployee,
+  deleteEmployee,
 } from '../services/employeeService'
 
 export default function EmployeeManagement() {
@@ -55,10 +55,17 @@ export default function EmployeeManagement() {
     setMessage('Password reset successfully')
   }
 
-  async function handleDeactivate(row) {
-    if (!confirm(`Deactivate ${row.full_name}?`)) return
-    await deactivateEmployee(row.id)
-    await load()
+  async function handleDelete(row) {
+    if (!confirm(`Permanently delete ${row.full_name}? This cannot be undone.`)) return
+    setError('')
+    setMessage('')
+    try {
+      await deleteEmployee(row.id)
+      setMessage(`${row.full_name} deleted`)
+      await load()
+    } catch (err) {
+      setError(err.message || 'Failed to delete employee')
+    }
   }
 
   const columns = [
@@ -92,7 +99,7 @@ export default function EmployeeManagement() {
           <button type="button" onClick={() => setResetTarget(row)} className="rounded-lg border border-[#f4c9d4] p-1.5" title="Reset password">
             <KeyRound size={14} />
           </button>
-          <button type="button" onClick={() => handleDeactivate(row)} className="rounded-lg border border-red-200 p-1.5 text-red-600" title="Deactivate">
+          <button type="button" onClick={() => handleDelete(row)} className="rounded-lg border border-red-200 p-1.5 text-red-600" title="Delete employee">
             <UserX size={14} />
           </button>
         </div>

@@ -19,6 +19,11 @@ export async function resetEmployeePassword(id, password) {
   })
 }
 
-export async function deactivateEmployee(id) {
+export async function deleteEmployee(id) {
   return api(`/api/employees/${id}`, { method: 'DELETE' })
+}
+
+/** @deprecated use deleteEmployee */
+export async function deactivateEmployee(id) {
+  return deleteEmployee(id)
 }

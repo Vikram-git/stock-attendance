@@ -147,21 +147,32 @@ router.post('/:id/reset-password', requireAuth, requireManager, async (req, res)
 
 router.delete('/:id', requireAuth, requireManager, async (req, res) => {
   try {
-    // Soft-deactivate by default
-    const { hard } = req.query
-    if (hard === 'true' && hasServiceRole() && supabaseAdmin) {
-      await supabaseAdmin.auth.admin.deleteUser(req.params.id)
+    const employeeId = req.params.id
+
+    // Prefer Admin API when service role is configured
+    if (hasServiceRole() && supabaseAdmin) {
+      // Clear blocking FKs, then remove profile + auth user
+      await supabaseAdmin.from('leave_requests').update({ approved_by: null }).eq('approved_by', employeeId)
+      await supabaseAdmin.from('inventory').update({ created_by: null }).eq('created_by', employeeId)
+      await supabaseAdmin.from('checkin_tokens').update({ created_by: null }).eq('created_by', employeeId)
+      await supabaseAdmin.from('attendance_audit_logs').update({ changed_by: null }).eq('changed_by', employeeId)
+      await supabaseAdmin.from('profiles').delete().eq('id', employeeId).eq('role', 'employee')
+      const { error: authError } = await supabaseAdmin.auth.admin.deleteUser(employeeId)
+      if (authError && !/not found|User not found/i.test(authError.message || '')) {
+        throw authError
+      }
       return res.json({ success: true, deleted: true })
     }
 
-    const { data, error } = await req.db
-      .from('profiles')
-      .update({ account_status: 'inactive' })
-      .eq('id', req.params.id)
-      .select()
-      .single()
-    if (error) throw error
-    res.json({ employee: data, deactivated: true })
+    // No service role: use manager RPC (security definer)
+    const { error } = await req.supabase.rpc('manager_delete_employee', {
+      p_user_id: employeeId,
+    })
+    if (error) {
+      return res.status(400).json({ error: rpcErrorMessage(error) })
+    }
+
+    res.json({ success: true, deleted: true })
   } catch (err) {
     res.status(500).json({ error: err.message })
   }

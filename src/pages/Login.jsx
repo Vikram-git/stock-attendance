@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Navigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Loader2, Eye, EyeOff, UserRound, Shield } from 'lucide-react'
+import { Loader2, Eye, EyeOff, Shield } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { BAKERY_NAME, API_URL } from '../services/supabase'
 import BrandLogo from '../components/BrandLogo'
@@ -11,14 +11,6 @@ const DEMO_ACCOUNTS = {
   manager: {
     email: 'manager@sweetcrumb.com',
     password: 'Manager@123',
-  },
-  employee: {
-    email: 'employee@sweetcrumb.com',
-    password: 'Employee@123',
-  },
-  employee2: {
-    email: 'employee2@sweetcrumb.com',
-    password: 'Employee2@123',
   },
 }
 
@@ -166,15 +158,9 @@ export default function Login() {
                 <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#7b666b] mb-2 text-center">
                   Demo fill
                 </p>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="flex justify-center">
                   <button type="button" onClick={() => fillDemo('manager')} className="btn-ghost text-xs">
                     <Shield size={14} /> Manager
-                  </button>
-                  <button type="button" onClick={() => fillDemo('employee')} className="btn-ghost text-xs">
-                    <UserRound size={14} /> Emp 1
-                  </button>
-                  <button type="button" onClick={() => fillDemo('employee2')} className="btn-ghost text-xs">
-                    <UserRound size={14} /> Emp 2
                   </button>
                 </div>
               </div>
