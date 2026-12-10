@@ -1,18 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Navigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Loader2, Eye, EyeOff, Shield } from 'lucide-react'
+import { Loader2, Eye, EyeOff } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { BAKERY_NAME, API_URL } from '../services/supabase'
 import BrandLogo from '../components/BrandLogo'
 import DripScene from '../components/DripScene'
-
-const DEMO_ACCOUNTS = {
-  manager: {
-    email: 'manager@sweetcrumb.com',
-    password: 'Manager@123',
-  },
-}
 
 export default function Login() {
   const { login, session, profile, loading: authLoading } = useAuth()
@@ -24,14 +17,6 @@ export default function Login() {
   const [needsBootstrap, setNeedsBootstrap] = useState(false)
   const [bootstrap, setBootstrap] = useState({ full_name: '', email: '', password: '' })
   const [bootMsg, setBootMsg] = useState('')
-
-  function fillDemo(role) {
-    const account = DEMO_ACCOUNTS[role]
-    if (!account) return
-    setEmail(account.email)
-    setPassword(account.password)
-    setError('')
-  }
 
   useEffect(() => {
     fetch(`${API_URL}/api/auth/bootstrap-status`)
@@ -153,17 +138,6 @@ export default function Login() {
               <button type="submit" disabled={loading} className="btn-primary w-full">
                 {loading ? <Loader2 className="animate-spin" size={18} /> : 'Continue'}
               </button>
-
-              <div className="pt-2">
-                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#7b666b] mb-2 text-center">
-                  Demo fill
-                </p>
-                <div className="flex justify-center">
-                  <button type="button" onClick={() => fillDemo('manager')} className="btn-ghost text-xs">
-                    <Shield size={14} /> Manager
-                  </button>
-                </div>
-              </div>
             </form>
           )}
         </div>
