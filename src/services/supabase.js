@@ -14,6 +14,7 @@ export const supabase = createClient(
   supabaseAnonKey || 'placeholder'
 )
 
-export const BAKERY_NAME = import.meta.env.VITE_BAKERY_NAME || 'La Patisserie Madras'
+// Always brand as La Patisserie Madras (ignore legacy Sweet Crumb env overrides)
+export const BAKERY_NAME = 'La Patisserie Madras'
 export const API_URL = import.meta.env.VITE_API_URL || ''
 export const hasSupabaseConfig = Boolean(supabaseUrl && supabaseAnonKey)

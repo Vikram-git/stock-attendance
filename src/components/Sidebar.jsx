@@ -14,7 +14,7 @@ import {
   Wallet,
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
-import BrandLogo from './BrandLogo'
+import BakeryNameMark from './BakeryNameMark'
 import clsx from 'clsx'
 
 const managerLinks = [
@@ -47,23 +47,18 @@ export default function Sidebar({ open, onClose }) {
       )}
       <aside
         className={clsx(
-          'fixed inset-y-0 left-0 z-50 flex w-[min(16.5rem,88vw)] flex-col bg-[#fff0f4] text-[#4a90b0] transition-transform duration-300 lg:static lg:w-[15.5rem] lg:translate-x-0 pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)] border-r border-[#f5d6e0]',
+          'fixed inset-y-0 left-0 z-50 flex w-[min(16.5rem,88vw)] flex-col bg-[#fff0f4] text-[#000000] transition-transform duration-300 lg:static lg:w-[15.5rem] lg:translate-x-0 pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)] border-r border-[#f5d6e0]',
           open ? 'translate-x-0' : '-translate-x-full'
         )}
       >
         <div className="relative overflow-hidden border-b border-[#f5d6e0] px-4 py-5">
-          <div className="absolute -right-8 top-0 h-24 w-24 rounded-full bg-[#a7d8f0]/35 blur-2xl" />
+          <div className="absolute -right-8 top-0 h-24 w-24 rounded-full bg-[#e5e5e5]/35 blur-2xl" />
           <div className="absolute -left-6 bottom-0 h-20 w-20 rounded-full bg-[#f4a6b8]/40 blur-2xl" />
           <div className="relative flex items-start justify-between gap-2">
-            <BrandLogo
-              variant="wordmark"
-              tone="blue"
-              animate={false}
-              imgClassName="h-10 w-auto max-w-[160px] object-contain object-left"
-            />
+            <BakeryNameMark size="sm" />
             <button
               type="button"
-              className="lg:hidden rounded-lg p-1.5 text-[#4a90b0] hover:bg-[#f9c9d6]/45"
+              className="lg:hidden rounded-lg p-1.5 text-[#000000] hover:bg-[#f9c9d6]/45"
               onClick={onClose}
             >
               <X className="h-5 w-5" />
@@ -84,8 +79,8 @@ export default function Sidebar({ open, onClose }) {
                 clsx(
                   'group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all',
                   isActive
-                    ? 'bg-[#f4a6b8] text-[#4a90b0] shadow-sm'
-                    : 'text-[#3a3a3a] hover:bg-[#a7d8f0]/35 hover:text-[#4a90b0]'
+                    ? 'bg-[#f4a6b8] text-[#000000] shadow-sm'
+                    : 'text-[#3a3a3a] hover:bg-[#e5e5e5]/35 hover:text-[#000000]'
                 )
               }
             >
@@ -97,13 +92,13 @@ export default function Sidebar({ open, onClose }) {
 
         <div className="border-t border-[#f5d6e0] p-3">
           <div className="mb-2 rounded-2xl bg-white/80 px-3 py-2.5 ring-1 ring-[#f0d5dc]">
-            <p className="text-sm font-semibold truncate text-[#4a90b0]">{profile?.full_name}</p>
+            <p className="text-sm font-semibold truncate text-[#000000]">{profile?.full_name}</p>
             <p className="text-xs text-[#8a6b74] truncate mt-0.5">{profile?.email}</p>
           </div>
           <button
             type="button"
             onClick={logout}
-            className="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-sm text-[#5c5c5c] transition-colors hover:bg-[#a7d8f0]/35 hover:text-[#4a90b0]"
+            className="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-sm text-[#5c5c5c] transition-colors hover:bg-[#e5e5e5]/35 hover:text-[#000000]"
           >
             <LogOut size={18} />
             Logout

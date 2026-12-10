@@ -37,6 +37,7 @@ export default function EmployeeManagement() {
     if (modal && modal !== 'add') {
       await updateEmployee(modal.id, {
         full_name: form.full_name,
+        email: form.email,
         employee_id: form.employee_id,
         account_status: form.account_status,
       })
@@ -111,13 +112,13 @@ export default function EmployeeManagement() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="font-display text-xl font-semibold text-[#4a90b0]">Employees</h2>
+          <h2 className="font-display text-xl font-semibold text-[#000000]">Employees</h2>
           <p className="text-sm text-[#737373]">Create and manage employee accounts. Self-registration is disabled.</p>
         </div>
         <button
           type="button"
           onClick={() => setModal('add')}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#f4a6b8] px-4 py-2.5 text-sm font-semibold text-[#4a90b0]"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[#f4a6b8] px-4 py-2.5 text-sm font-semibold text-[#000000]"
         >
           <Plus size={16} /> Add Employee
         </button>
@@ -160,7 +161,7 @@ export default function EmployeeManagement() {
           />
           <button
             type="button"
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-[#4a90b0]"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-[#000000]"
             onClick={() => setShowResetPassword((v) => !v)}
             aria-label={showResetPassword ? 'Hide password' : 'Show password'}
           >
@@ -183,7 +184,7 @@ export default function EmployeeManagement() {
             type="button"
             disabled={newPassword.length < 6}
             onClick={handleReset}
-            className="flex-1 rounded-xl bg-[#f4a6b8] text-[#4a90b0] py-2.5 text-sm font-semibold disabled:opacity-50"
+            className="flex-1 rounded-xl bg-[#f4a6b8] text-[#000000] py-2.5 text-sm font-semibold disabled:opacity-50"
           >
             Reset
           </button>

@@ -97,7 +97,7 @@ export default function Reports() {
   return (
     <div className="grid gap-6 md:grid-cols-2">
       <div className="rounded-2xl border border-[#f4c9d4]/80 bg-white p-6">
-        <h3 className="font-display text-lg font-semibold text-[#4a90b0] mb-2">Stock Reports</h3>
+        <h3 className="font-display text-lg font-semibold text-[#000000] mb-2">Stock Reports</h3>
         <p className="text-sm text-[#737373] mb-4">
           Export the full inventory table as PDF or CSV ({inventory.length} items).
         </p>
@@ -105,7 +105,7 @@ export default function Reports() {
           <button
             type="button"
             onClick={() => exportStockPDF(inventory, bakeryName)}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#f4a6b8] px-4 py-2.5 text-sm font-semibold text-[#4a90b0]"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#f4a6b8] px-4 py-2.5 text-sm font-semibold text-[#000000]"
           >
             <FileDown size={16} /> Stock PDF
           </button>
@@ -120,21 +120,21 @@ export default function Reports() {
       </div>
 
       <div className="rounded-2xl border border-[#f4c9d4]/80 bg-white p-6">
-        <h3 className="font-display text-lg font-semibold text-[#4a90b0] mb-2">Attendance Reports</h3>
+        <h3 className="font-display text-lg font-semibold text-[#000000] mb-2">Attendance Reports</h3>
         <p className="text-sm text-[#737373] mb-4">
           Download today&apos;s combined attendance report for all employees. For individual monthly PDFs, open an employee from Attendance Management.
         </p>
         <button
           type="button"
           onClick={downloadAttendanceCombined}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#f4a6b8] px-4 py-2.5 text-sm font-semibold text-[#4a90b0]"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#f4a6b8] px-4 py-2.5 text-sm font-semibold text-[#000000]"
         >
           <FileDown size={16} /> Combined Attendance CSV
         </button>
       </div>
 
       <div className="rounded-2xl border border-[#f4c9d4]/80 bg-white p-6 md:col-span-2">
-        <h3 className="font-display text-lg font-semibold text-[#4a90b0] mb-2">Expense Tracker Reports</h3>
+        <h3 className="font-display text-lg font-semibold text-[#000000] mb-2">Expense Tracker Reports</h3>
         <p className="text-sm text-[#737373] mb-4">
           Export expense entries for a day, week, or month as Excel (CSV) or PDF.
         </p>
@@ -148,7 +148,7 @@ export default function Reports() {
                 onClick={() => setExpenseFilter(f)}
                 className={`rounded-xl px-3 py-2 text-xs font-semibold border capitalize ${
                   expenseFilter === f
-                    ? 'bg-[#a7d8f0] text-[#4a90b0] border-[#a7d8f0]'
+                    ? 'bg-[#e5e5e5] text-[#000000] border-[#e5e5e5]'
                     : 'bg-white border-[#eee] text-[#6b6b6b]'
                 }`}
               >
@@ -162,7 +162,7 @@ export default function Reports() {
               type="date"
               value={expenseDate}
               onChange={(e) => setExpenseDate(e.target.value)}
-              className="rounded-xl border border-[#eee] px-3 py-2 text-sm font-medium text-[#4a90b0]"
+              className="rounded-xl border border-[#eee] px-3 py-2 text-sm font-medium text-[#000000]"
             />
           </label>
         </div>
@@ -174,14 +174,14 @@ export default function Reports() {
             </span>
           ) : (
             <>
-              Showing <strong className="text-[#4a90b0]">{expensePeriodLabel}</strong>
+              Showing <strong className="text-[#000000]">{expensePeriodLabel}</strong>
               {' · '}
               {expenseEntries.length} entries
               {expenseSummary?.totalAmount != null && (
                 <>
                   {' · '}
                   Total{' '}
-                  <strong className="text-[#4a90b0]">
+                  <strong className="text-[#000000]">
                     ₹{Number(expenseSummary.totalAmount).toLocaleString('en-IN')}
                   </strong>
                 </>
@@ -195,7 +195,7 @@ export default function Reports() {
             type="button"
             disabled={expenseLoading || expenseEntries.length === 0}
             onClick={() => exportExpenseExcel(expenseEntries, { label: expenseExportLabel })}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#f4a6b8] px-4 py-2.5 text-sm font-semibold text-[#4a90b0] disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#f4a6b8] px-4 py-2.5 text-sm font-semibold text-[#000000] disabled:opacity-50"
           >
             <FileDown size={16} /> Expense Excel
           </button>
@@ -209,7 +209,7 @@ export default function Reports() {
                 bakeryName
               )
             }
-            className="inline-flex items-center gap-2 rounded-xl border border-[#a7d8f0] px-4 py-2.5 text-sm font-semibold text-[#4a90b0] disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#e5e5e5] px-4 py-2.5 text-sm font-semibold text-[#000000] disabled:opacity-50"
           >
             <FileDown size={16} /> Expense PDF
           </button>

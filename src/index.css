@@ -5,29 +5,29 @@
   --font-display: "Marcellus", "Georgia", ui-serif, serif;
   --font-script: "Mea Culpa", "Allura", cursive;
 
-  /* Blue primary · baby pink + baby blue accents */
+  /* Black primary · baby pink accents */
   --color-canvas: #fafafa;
   --color-surface: #ffffff;
-  --color-primary: #4a90b0;
-  --color-primary-soft: #5ba3c9;
+  --color-primary: #000000;
+  --color-primary-soft: #1a1a1a;
   --color-primary-mist: #f5f5f5;
   --color-secondary: #f4a6b8;
   --color-secondary-soft: #f497ba;
   --color-secondary-mist: #fff0f4;
-  --color-blue: #a7d8f0;
-  --color-blue-soft: #89cff0;
-  --color-blue-mist: #eef7fc;
-  --color-ink: #4a90b0;
+  --color-blue: #e5e5e5;
+  --color-blue-soft: #d4d4d4;
+  --color-blue-mist: #f5f5f5;
+  --color-ink: #000000;
   --color-muted: #6b6b6b;
   --color-line: #f0d5dc;
   --color-gold: #f4a6b8;
   --color-gold-soft: #fff0f4;
   --color-berry: #f497ba;
-  --color-sage: #4a90b0;
+  --color-sage: #000000;
   --color-sidebar: #fff0f4;
   --color-sidebar-muted: #8a6b74;
-  --color-teal: #a7d8f0;
-  --color-teal-deep: #4a90b0;
+  --color-teal: #e5e5e5;
+  --color-teal-deep: #000000;
   --color-pink: #f9c9d6;
   --color-pink-deep: #f4a6b8;
   --color-pink-ink: #e891a8;
@@ -50,7 +50,7 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   background: #fafafa;
-  color: #4a90b0;
+  color: #000000;
   -webkit-font-smoothing: antialiased;
   letter-spacing: -0.01em;
   overflow-x: hidden;
@@ -103,7 +103,7 @@ textarea {
   gap: 0.5rem;
   border-radius: 9999px;
   background: #f4a6b8;
-  color: #4a90b0;
+  color: #000000;
   padding: 0.7rem 1.2rem;
   font-size: 0.875rem;
   font-weight: 600;
@@ -121,38 +121,38 @@ textarea {
   justify-content: center;
   gap: 0.5rem;
   border-radius: 9999px;
-  border: 1.5px solid #a7d8f0;
+  border: 1.5px solid #e5e5e5;
   background: #ffffff;
-  color: #4a90b0;
+  color: #000000;
   padding: 0.7rem 1.2rem;
   font-size: 0.875rem;
   font-weight: 600;
   transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, color 0.2s ease;
 }
 .btn-ghost:hover {
-  border-color: #a7d8f0;
-  background: #a7d8f0;
-  color: #4a90b0;
-  box-shadow: 0 6px 20px rgba(167, 216, 240, 0.3);
+  border-color: #e5e5e5;
+  background: #e5e5e5;
+  color: #000000;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
   transform: translateY(-1px);
 }
 
-/* Login: blue primary CTA · pink/blue secondary demos */
+/* Login: black primary CTA */
 .login-hero .btn-primary {
-  background: #4a90b0;
+  background: #000000;
   color: #ffffff;
-  box-shadow: 0 4px 14px rgba(74, 144, 176, 0.28);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
 }
 .login-hero .btn-ghost {
-  border-color: #a7d8f0;
+  border-color: #e5e5e5;
   background: rgba(255, 255, 255, 0.75);
-  color: #4a90b0;
+  color: #000000;
 }
 .login-hero .btn-ghost:hover {
-  border-color: #a7d8f0;
-  background: #a7d8f0;
-  color: #4a90b0;
-  box-shadow: 0 6px 20px rgba(167, 216, 240, 0.35);
+  border-color: #e5e5e5;
+  background: #e5e5e5;
+  color: #000000;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
 }
 
 /* ---------- Exact LPM icing drip ---------- */
@@ -299,7 +299,7 @@ textarea {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(#f4a6b8, #a7d8f0);
+  background: linear-gradient(#f4a6b8, #e5e5e5);
   border-radius: 999px;
 }
 

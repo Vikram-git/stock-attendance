@@ -5,6 +5,7 @@ import { Loader2, Eye, EyeOff } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { BAKERY_NAME, API_URL } from '../services/supabase'
 import BrandLogo from '../components/BrandLogo'
+import BakeryNameMark from '../components/BakeryNameMark'
 import DripScene from '../components/DripScene'
 
 export default function Login() {
@@ -84,30 +85,26 @@ export default function Login() {
         <div className="mb-6 flex flex-col items-center text-center">
           <BrandLogo
             variant="round"
-            imgClassName="h-16 w-16 object-contain brand-float mb-3"
+            tone="dark"
+            imgClassName="h-20 w-20 sm:h-24 sm:w-24 object-contain brand-float mb-4"
           />
-          <BrandLogo
-            variant="wordmark"
-            tone="blue"
-            animate={false}
-            imgClassName="h-12 sm:h-14 w-auto max-w-[280px] object-contain"
-          />
+          <BakeryNameMark size="lg" className="mx-auto" />
           <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#f497ba]">
             Stock & Attendance
           </p>
         </div>
 
         <div className="login-glass rounded-[1.5rem] p-5 sm:p-8">
-          <h2 className="font-display text-2xl sm:text-3xl text-[#4a90b0]">Sign in</h2>
+          <h2 className="font-display text-2xl sm:text-3xl text-[#000000]">Sign in</h2>
           <p className="text-sm text-[#7b666b] mt-2 mb-6">
             Use your {BAKERY_NAME} account. Staff accounts are created by managers only.
           </p>
 
           {error && (
-            <div className="mb-4 rounded-xl bg-[#4a90b0]/8 text-[#4a90b0] text-sm px-3 py-2">{error}</div>
+            <div className="mb-4 rounded-xl bg-[#000000]/8 text-[#000000] text-sm px-3 py-2">{error}</div>
           )}
           {bootMsg && (
-            <div className="mb-4 rounded-xl bg-[#89cff0]/15 text-[#4a90b0] text-sm px-3 py-2">{bootMsg}</div>
+            <div className="mb-4 rounded-xl bg-[#d4d4d4]/15 text-[#000000] text-sm px-3 py-2">{bootMsg}</div>
           )}
 
           {needsBootstrap ? (
@@ -152,10 +149,10 @@ export default function Login() {
           font-size: 0.9rem;
           outline: none;
           background: rgba(255,252,247,0.95);
-          color: #4a90b0;
+          color: #000000;
         }
         .field:focus {
-          border-color: #a7d8f0;
+          border-color: #e5e5e5;
           box-shadow: 0 0 0 3px rgba(137,207,240,0.25);
         }
       `}</style>

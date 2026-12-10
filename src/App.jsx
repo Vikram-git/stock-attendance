@@ -23,7 +23,7 @@ function HomeRedirect() {
   if (loading) {
     return (
       <div className="bakery-bg flex min-h-[100dvh] items-center justify-center">
-        <Loader2 className="animate-spin text-[#4a90b0]" size={32} />
+        <Loader2 className="animate-spin text-[#000000]" size={32} />
       </div>
     )
   }
@@ -35,7 +35,7 @@ function MissingConfig() {
   return (
     <div className="bakery-bg min-h-[100dvh] flex items-center justify-center p-6">
       <div className="surface-card max-w-lg p-6 text-center">
-        <h1 className="font-display text-2xl font-bold text-[#4a90b0]">Configuration needed</h1>
+        <h1 className="font-display text-2xl font-bold text-[#000000]">Configuration needed</h1>
         <p className="mt-3 text-sm text-[#525252]">
           Supabase environment variables are missing for this deployment. Add
           <code className="mx-1">VITE_SUPABASE_URL</code> and

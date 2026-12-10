@@ -170,7 +170,7 @@ export default function EmployeeCheckIn() {
 
   return (
     <div className="space-y-6 max-w-xl mx-auto">
-      <div className="rounded-2xl bg-white text-[#4a90b0] border border-[#eee] p-5 sm:p-6">
+      <div className="rounded-2xl bg-white text-[#000000] border border-[#eee] p-5 sm:p-6">
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#f497ba]">
           Bakery presence required
         </p>
@@ -185,9 +185,9 @@ export default function EmployeeCheckIn() {
         <div className="surface-card p-5 space-y-3">
           {checkedIn && (
             <div className="flex items-start gap-3">
-              <CheckCircle2 className="text-[#4a90b0] shrink-0" />
+              <CheckCircle2 className="text-[#000000] shrink-0" />
               <div>
-                <p className="font-semibold text-[#4a90b0] flex items-center gap-1.5">
+                <p className="font-semibold text-[#000000] flex items-center gap-1.5">
                   <LogIn size={14} /> Checked in
                 </p>
                 <p className="text-sm text-[#525252] mt-1">
@@ -200,9 +200,9 @@ export default function EmployeeCheckIn() {
           )}
           {checkedOut ? (
             <div className="flex items-start gap-3">
-              <CheckCircle2 className="text-[#4a90b0] shrink-0" />
+              <CheckCircle2 className="text-[#000000] shrink-0" />
               <div>
-                <p className="font-semibold text-[#4a90b0] flex items-center gap-1.5">
+                <p className="font-semibold text-[#000000] flex items-center gap-1.5">
                   <LogOut size={14} /> Checked out
                 </p>
                 <p className="text-sm text-[#525252] mt-1">
@@ -232,14 +232,14 @@ export default function EmployeeCheckIn() {
             <button
               type="button"
               onClick={() => setMode('scan')}
-              className={`flex-1 btn-ghost text-xs ${mode === 'scan' ? '!bg-white !text-white !border-[#4a90b0]' : ''}`}
+              className={`flex-1 btn-ghost text-xs ${mode === 'scan' ? '!bg-white !text-white !border-[#000000]' : ''}`}
             >
               <Camera size={14} /> Scan QR
             </button>
             <button
               type="button"
               onClick={async () => { await stopScanner(); setMode('manual') }}
-              className={`flex-1 btn-ghost text-xs ${mode === 'manual' ? '!bg-white !text-white !border-[#4a90b0]' : ''}`}
+              className={`flex-1 btn-ghost text-xs ${mode === 'manual' ? '!bg-white !text-white !border-[#000000]' : ''}`}
             >
               <Keyboard size={14} /> Enter code
             </button>
@@ -306,8 +306,8 @@ export default function EmployeeCheckIn() {
       )}
 
       <div className="surface-card p-4 text-xs text-[#525252] space-y-1">
-        <p className="font-semibold text-[#4a90b0] flex items-center gap-1.5">
-          <ShieldCheck size={14} className="text-[#4a90b0]" /> Anti-cheat rules
+        <p className="font-semibold text-[#000000] flex items-center gap-1.5">
+          <ShieldCheck size={14} className="text-[#000000]" /> Anti-cheat rules
         </p>
         <p>• Login alone does not mark you present.</p>
         <p>• Use Check-In QR on arrival and Check-Out QR when leaving.</p>

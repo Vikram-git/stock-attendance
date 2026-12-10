@@ -99,7 +99,18 @@ router.patch('/:id', requireAuth, requireManager, async (req, res) => {
     if (full_name !== undefined) updates.full_name = full_name
     if (employee_id !== undefined) updates.employee_id = employee_id
     if (account_status !== undefined) updates.account_status = account_status
-    if (email !== undefined) updates.email = email
+    if (email !== undefined) updates.email = String(email).trim().toLowerCase()
+
+    // Keep Auth login email in sync when service role is available
+    if (updates.email && hasServiceRole() && supabaseAdmin) {
+      const { error: authError } = await supabaseAdmin.auth.admin.updateUserById(req.params.id, {
+        email: updates.email,
+        email_confirm: true,
+      })
+      if (authError) {
+        return res.status(400).json({ error: authError.message })
+      }
+    }
 
     const { data, error } = await req.db
       .from('profiles')

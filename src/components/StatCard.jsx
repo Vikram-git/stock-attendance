@@ -1,17 +1,17 @@
 import { motion } from 'framer-motion'
 
 const accents = {
-  ink: { bar: 'bg-[#4a90b0]', icon: 'text-[#4a90b0] bg-[#f5f5f5]' },
+  ink: { bar: 'bg-[#000000]', icon: 'text-[#000000] bg-[#f5f5f5]' },
   gold: { bar: 'bg-[#f4a6b8]', icon: 'text-[#e891a8] bg-[#fff0f4]' },
   berry: { bar: 'bg-[#f497ba]', icon: 'text-[#f497ba] bg-[#fff0f4]' },
-  sage: { bar: 'bg-[#a7d8f0]', icon: 'text-[#4a90b0] bg-[#eef7fc]' },
+  sage: { bar: 'bg-[#e5e5e5]', icon: 'text-[#000000] bg-[#f5f5f5]' },
   muted: { bar: 'bg-[#f4a6b8]', icon: 'text-[#8a6b74] bg-[#fff0f4]' },
-  coffee: { bar: 'bg-[#4a90b0]', icon: 'text-[#4a90b0] bg-[#f5f5f5]' },
+  coffee: { bar: 'bg-[#000000]', icon: 'text-[#000000] bg-[#f5f5f5]' },
   orange: { bar: 'bg-[#f4a6b8]', icon: 'text-[#e891a8] bg-[#fff0f4]' },
   amber: { bar: 'bg-[#f497ba]', icon: 'text-[#f497ba] bg-[#fff0f4]' },
-  green: { bar: 'bg-[#a7d8f0]', icon: 'text-[#4a90b0] bg-[#eef7fc]' },
+  green: { bar: 'bg-[#e5e5e5]', icon: 'text-[#000000] bg-[#f5f5f5]' },
   red: { bar: 'bg-[#f497ba]', icon: 'text-[#f497ba] bg-[#fff0f4]' },
-  blue: { bar: 'bg-[#89cff0]', icon: 'text-[#4a90b0] bg-[#eef7fc]' },
+  blue: { bar: 'bg-[#d4d4d4]', icon: 'text-[#000000] bg-[#f5f5f5]' },
 }
 
 export default function StatCard({ title, value, subtitle, icon: Icon, accent = 'ink', delay = 0 }) {
@@ -30,7 +30,7 @@ export default function StatCard({ title, value, subtitle, icon: Icon, accent = 
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b6b6b]">
             {title}
           </p>
-          <p className="mt-2 font-display text-3xl font-bold tracking-tight text-[#4a90b0]">
+          <p className="mt-2 font-display text-3xl font-bold tracking-tight text-[#000000]">
             {value}
           </p>
           {subtitle && <p className="mt-1.5 text-xs text-[#6b6b6b]">{subtitle}</p>}

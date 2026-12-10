@@ -1,28 +1,27 @@
 import { motion } from 'framer-motion'
 import { BAKERY_NAME } from '../services/supabase'
 
+const WORDMARK = '/brand/wordmark-exact.png'
+const ROUND_DARK = '/brand/logo-round-dark.png'
+const ROUND_LIGHT = '/brand/logo-round-light.png'
+
 /**
  * La Patisserie Madras brand mark.
  * variant: 'round' | 'wordmark' | 'lockup'
- * tone: 'blue' (default) | 'pink' | 'teal'
+ * tone: 'dark' (default, black — visible on light bg) | 'light' (white seal)
  */
 export default function BrandLogo({
   variant = 'lockup',
-  tone = 'blue',
+  tone = 'dark',
   className = '',
   imgClassName = '',
   animate = true,
 }) {
-  const wordmarkSrc =
-    tone === 'teal'
-      ? '/brand/wordmark-teal.svg'
-      : tone === 'pink'
-        ? '/brand/wordmark-pink.svg'
-        : '/brand/wordmark-blue.svg'
+  const roundSrc = tone === 'light' ? ROUND_LIGHT : ROUND_DARK
 
   const round = (
     <img
-      src="/brand/logo-round-light.png"
+      src={roundSrc}
       alt={BAKERY_NAME}
       className={imgClassName || 'h-10 w-10 object-contain'}
     />
@@ -30,7 +29,7 @@ export default function BrandLogo({
 
   const wordmark = (
     <img
-      src={wordmarkSrc}
+      src={WORDMARK}
       alt={BAKERY_NAME}
       className={imgClassName || 'h-10 w-auto max-w-[220px] object-contain object-left'}
     />
@@ -42,9 +41,9 @@ export default function BrandLogo({
   else {
     content = (
       <div className={`flex items-center gap-2.5 min-w-0 ${className}`}>
-        <img src="/brand/logo-round-light.png" alt="" className="h-10 w-10 shrink-0 object-contain" />
+        <img src={roundSrc} alt="" className="h-10 w-10 shrink-0 object-contain" />
         <img
-          src={wordmarkSrc}
+          src={WORDMARK}
           alt={BAKERY_NAME}
           className="h-8 w-auto max-w-[180px] object-contain object-left"
         />

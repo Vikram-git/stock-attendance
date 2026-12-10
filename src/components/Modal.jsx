@@ -20,11 +20,11 @@ export default function Modal({ open, onClose, title, children, wide }) {
             className={`relative w-full ${wide ? 'max-w-2xl' : 'max-w-lg'} max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-[1.5rem] bg-[#ffffff] shadow-2xl border border-[#d4eaf5]`}
           >
             <div className="sticky top-0 flex items-center justify-between gap-3 border-b border-[#f4c9d4] bg-[#ffffff]/95 backdrop-blur px-5 py-4 z-10">
-              <h2 className="font-display text-xl font-bold text-[#4a90b0]">{title}</h2>
+              <h2 className="font-display text-xl font-bold text-[#000000]">{title}</h2>
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg p-1.5 text-[#525252] hover:bg-[#eef7fc]"
+                className="rounded-lg p-1.5 text-[#525252] hover:bg-[#f5f5f5]"
               >
                 <X size={18} />
               </button>

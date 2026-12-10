@@ -79,19 +79,19 @@ export default function AttendanceCalendar({
   return (
     <div className="surface-card p-3 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3 sm:mb-4">
-        <h3 className="font-display text-base sm:text-lg font-bold text-[#4a90b0]">{monthLabel}</h3>
+        <h3 className="font-display text-base sm:text-lg font-bold text-[#000000]">{monthLabel}</h3>
         <div className="flex items-center gap-1.5 sm:gap-2">
-          <button type="button" onClick={goPrev} className="rounded-xl border border-[#d4eaf5] p-2.5 min-h-11 min-w-11 inline-flex items-center justify-center hover:bg-[#eef7fc]" aria-label="Previous month">
+          <button type="button" onClick={goPrev} className="rounded-xl border border-[#d4eaf5] p-2.5 min-h-11 min-w-11 inline-flex items-center justify-center hover:bg-[#f5f5f5]" aria-label="Previous month">
             <ChevronLeft size={16} />
           </button>
           <button
             type="button"
             onClick={goToday}
-            className="rounded-xl border border-[#d4eaf5] px-3 py-2.5 text-xs font-semibold text-[#4a90b0] hover:bg-[#eef7fc] min-h-11"
+            className="rounded-xl border border-[#d4eaf5] px-3 py-2.5 text-xs font-semibold text-[#000000] hover:bg-[#f5f5f5] min-h-11"
           >
             Today
           </button>
-          <button type="button" onClick={goNext} className="rounded-xl border border-[#d4eaf5] p-2.5 min-h-11 min-w-11 inline-flex items-center justify-center hover:bg-[#eef7fc]" aria-label="Next month">
+          <button type="button" onClick={goNext} className="rounded-xl border border-[#d4eaf5] p-2.5 min-h-11 min-w-11 inline-flex items-center justify-center hover:bg-[#f5f5f5]" aria-label="Next month">
             <ChevronRight size={16} />
           </button>
         </div>
@@ -126,7 +126,7 @@ export default function AttendanceCalendar({
                 type="button"
                 onClick={() => setSelected(day)}
                 className={`cal-day min-h-10 sm:min-h-0 aspect-square rounded-lg sm:rounded-2xl ${colors.soft} ${colors.text} flex flex-col items-center justify-center gap-0.5 border border-transparent active:scale-95 ${
-                  day.isToday ? 'ring-2 ring-[#5ba3c9] ring-offset-1' : ''
+                  day.isToday ? 'ring-2 ring-[#1a1a1a] ring-offset-1' : ''
                 }`}
               >
                 <span className="text-[11px] sm:text-sm font-semibold">{format(day.date, 'd')}</span>
@@ -141,7 +141,7 @@ export default function AttendanceCalendar({
         {legend.map((l) => {
           const c = statusColor(l.status)
           return (
-            <div key={l.status} className="flex items-center gap-1.5 text-[11px] sm:text-xs text-[#4a90b0]">
+            <div key={l.status} className="flex items-center gap-1.5 text-[11px] sm:text-xs text-[#000000]">
               <span className={`h-2.5 w-2.5 rounded-full ${c.bg}`} />
               {l.label}
             </div>
@@ -176,7 +176,7 @@ function Row({ label, value }) {
   return (
     <div className="flex justify-between gap-4 border-b border-[#f4c9d4] pb-2">
       <span className="text-[#525252] shrink-0">{label}</span>
-      <span className="font-medium text-[#4a90b0] text-right capitalize break-words">{value}</span>
+      <span className="font-medium text-[#000000] text-right capitalize break-words">{value}</span>
     </div>
   )
 }

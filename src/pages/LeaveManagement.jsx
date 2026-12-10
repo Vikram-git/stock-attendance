@@ -176,7 +176,7 @@ export default function LeaveManagement() {
               <button
                 type="button"
                 onClick={() => handleReview(row.id, 'approved')}
-                className="rounded-lg bg-[#f4a6b8] text-[#4a90b0] p-1.5"
+                className="rounded-lg bg-[#f4a6b8] text-[#000000] p-1.5"
                 title="Approve"
               >
                 <Check size={14} />
@@ -184,7 +184,7 @@ export default function LeaveManagement() {
               <button
                 type="button"
                 onClick={() => handleReview(row.id, 'rejected')}
-                className="rounded-lg bg-[#f4a6b8] text-[#4a90b0] p-1.5"
+                className="rounded-lg bg-[#f4a6b8] text-[#000000] p-1.5"
                 title="Reject"
               >
                 <X size={14} />
@@ -202,7 +202,7 @@ export default function LeaveManagement() {
             <button
               type="button"
               onClick={() => openEdit(row)}
-              className="rounded-lg border border-[#d4eaf5] p-1.5 text-[#4a90b0] hover:bg-[#eef7fc]"
+              className="rounded-lg border border-[#d4eaf5] p-1.5 text-[#000000] hover:bg-[#f5f5f5]"
               title="Edit"
             >
               <Pencil size={14} />
@@ -210,7 +210,7 @@ export default function LeaveManagement() {
             <button
               type="button"
               onClick={() => handleCancel(row)}
-              className="rounded-lg border border-[#4a90b0]/30 p-1.5 text-[#4a90b0] hover:bg-[#4a90b0]/8"
+              className="rounded-lg border border-[#000000]/30 p-1.5 text-[#000000] hover:bg-[#000000]/8"
               title="Cancel request"
             >
               <Trash2 size={14} />

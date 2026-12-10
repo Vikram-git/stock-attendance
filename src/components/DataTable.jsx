@@ -22,7 +22,7 @@ export default function DataTable({ columns, rows, empty = 'No records found.', 
                 <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#525252]">
                   #{idx + 1}
                 </p>
-                <div className="mt-1 font-semibold text-[#4a90b0] break-words">
+                <div className="mt-1 font-semibold text-[#000000] break-words">
                   {primaryCol.render ? primaryCol.render(row, idx) : row[primaryCol.key]}
                 </div>
               </div>
@@ -36,7 +36,7 @@ export default function DataTable({ columns, rows, empty = 'No records found.', 
               {detailCols.map((col) => (
                 <div key={col.key} className="flex justify-between gap-3 text-sm border-t border-[#f4c9d4] pt-2">
                   <dt className="text-[#525252] shrink-0">{col.label}</dt>
-                  <dd className="text-right text-[#4a90b0] break-words min-w-0">
+                  <dd className="text-right text-[#000000] break-words min-w-0">
                     {col.render ? col.render(row, idx) : row[col.key]}
                   </dd>
                 </div>
@@ -51,7 +51,7 @@ export default function DataTable({ columns, rows, empty = 'No records found.', 
         <div className="overflow-x-auto -webkit-overflow-scrolling-touch">
           <table className="min-w-full text-sm">
             <thead>
-              <tr className="bg-[#eef7fc] text-left">
+              <tr className="bg-[#f5f5f5] text-left">
                 {columns.map((col) => (
                   <th
                     key={col.key}
@@ -69,7 +69,7 @@ export default function DataTable({ columns, rows, empty = 'No records found.', 
                   className="border-t border-[#f4c9d4] transition-colors hover:bg-[#F8F4EE]"
                 >
                   {columns.map((col) => (
-                    <td key={col.key} className="px-4 py-3.5 align-middle whitespace-nowrap text-[#4a90b0]">
+                    <td key={col.key} className="px-4 py-3.5 align-middle whitespace-nowrap text-[#000000]">
                       {col.render ? col.render(row, idx) : row[col.key]}
                     </td>
                   ))}

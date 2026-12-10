@@ -38,11 +38,12 @@ async function toDataUrl(url) {
 async function loadBrandAssets() {
   if (!brandAssetsPromise) {
     brandAssetsPromise = (async () => {
-      const [logoDataUrl, ...fonts] = await Promise.all([
-        toDataUrl('/brand/logo-round-light.png'),
+      const [logoDataUrl, wordmarkDataUrl, ...fonts] = await Promise.all([
+        toDataUrl('/brand/logo-round-dark.png'),
+        toDataUrl('/brand/wordmark-exact.png'),
         ...FONT_FILES.map(async (f) => ({ ...f, base64: await toBase64(f.url) })),
       ])
-      return { logoDataUrl, fonts }
+      return { logoDataUrl, wordmarkDataUrl, fonts }
     })()
   }
   return brandAssetsPromise
@@ -66,40 +67,30 @@ export async function ensurePdfBrand(doc) {
  * Returns Y position below the header for content start.
  */
 export async function drawBrandHeader(doc, { title = 'Report', bakeryName = BAKERY_NAME } = {}) {
-  const { logoDataUrl } = await ensurePdfBrand(doc)
+  const { wordmarkDataUrl } = await ensurePdfBrand(doc)
   const pageWidth = doc.internal.pageSize.getWidth()
-  const headerH = 36
+  const headerH = 34
 
-  doc.setFillColor(43, 28, 32)
+  // Light header so the exact black wordmark stays readable
+  doc.setFillColor(255, 252, 247)
   doc.rect(0, 0, pageWidth, headerH, 'F')
+  doc.setDrawColor(0, 0, 0)
+  doc.setLineWidth(0.4)
+  doc.line(0, headerH - 0.4, pageWidth, headerH - 0.4)
 
-  doc.setFillColor(0, 0, 0)
-  doc.rect(0, headerH - 1.2, pageWidth, 1.2, 'F')
-
-  if (logoDataUrl) {
+  if (wordmarkDataUrl) {
     try {
-      doc.addImage(logoDataUrl, 'PNG', 10, 6, 24, 24)
+      // Exact black lockup (script + underline + MADRAS)
+      doc.addImage(wordmarkDataUrl, 'PNG', 10, 5, 52, 19)
     } catch {
       // ignore image failures
     }
   }
 
-  doc.setFont('MeaCulpa', 'normal')
-  doc.setFontSize(18)
-  doc.setTextColor(255, 252, 247)
-  doc.text('La Patisserie', 38, 15)
-
-  doc.setFont('Marcellus', 'normal')
-  doc.setFontSize(11)
-  doc.setTextColor(255, 252, 247)
-  const name = String(bakeryName || BAKERY_NAME)
-  const sub = /madras/i.test(name) ? 'MADRAS' : name.toUpperCase()
-  doc.text(sub, 38, 24)
-
   doc.setFont('Outfit', 'bold')
   doc.setFontSize(10)
-  doc.setTextColor(255, 252, 247)
-  doc.text(title, pageWidth - 12, 20, { align: 'right' })
+  doc.setTextColor(0, 0, 0)
+  doc.text(title, pageWidth - 12, 19, { align: 'right' })
 
   return headerH + 8
 }

@@ -210,7 +210,7 @@ export default function AttendanceManagement() {
           <button type="button" onClick={downloadCombined} className="inline-flex items-center gap-1.5 rounded-xl border border-[#f4c9d4] bg-white px-3 py-2 text-sm font-medium">
             <FileDown size={16} /> Combined CSV
           </button>
-          <button type="button" onClick={() => { setManualModal(true); setForm({ employee_id: '', attendance_date: format(new Date(), 'yyyy-MM-dd'), new_status: 'present', check_in_time: '', reason: '' }) }} className="inline-flex items-center gap-1.5 rounded-xl bg-[#f4a6b8] text-[#4a90b0] px-3 py-2 text-sm font-semibold">
+          <button type="button" onClick={() => { setManualModal(true); setForm({ employee_id: '', attendance_date: format(new Date(), 'yyyy-MM-dd'), new_status: 'present', check_in_time: '', reason: '' }) }} className="inline-flex items-center gap-1.5 rounded-xl bg-[#f4a6b8] text-[#000000] px-3 py-2 text-sm font-semibold">
             <Plus size={16} /> Manual Entry
           </button>
         </div>
@@ -245,7 +245,7 @@ export default function AttendanceManagement() {
               </button>
               <button
                 type="button"
-                className="rounded-xl bg-[#f4a6b8] text-[#4a90b0] px-3 py-2 text-sm"
+                className="rounded-xl bg-[#f4a6b8] text-[#000000] px-3 py-2 text-sm"
                 onClick={() =>
                   exportAttendancePDF({
                     employee: viewEmployee,
@@ -287,7 +287,7 @@ export default function AttendanceManagement() {
           </select>
           <input type="datetime-local" className="w-full rounded-xl border border-[#f4c9d4] px-3 py-2 text-sm" value={form.check_in_time} onChange={(e) => setForm({ ...form, check_in_time: e.target.value ? new Date(e.target.value).toISOString() : '' })} />
           <textarea className="w-full rounded-xl border border-[#f4c9d4] px-3 py-2 text-sm" placeholder="Reason (required for audit)" value={form.reason} onChange={(e) => setForm({ ...form, reason: e.target.value })} required rows={3} />
-          <button type="submit" className="w-full rounded-xl bg-[#f4a6b8] text-[#4a90b0] py-2.5 text-sm font-semibold">Save Correction</button>
+          <button type="submit" className="w-full rounded-xl bg-[#f4a6b8] text-[#000000] py-2.5 text-sm font-semibold">Save Correction</button>
         </form>
       </Modal>
 
@@ -306,7 +306,7 @@ export default function AttendanceManagement() {
             <option value="leave">Leave</option>
           </select>
           <textarea className="w-full rounded-xl border border-[#f4c9d4] px-3 py-2 text-sm" placeholder="Reason" value={form.reason} onChange={(e) => setForm({ ...form, reason: e.target.value })} required rows={3} />
-          <button type="submit" className="w-full rounded-xl bg-[#f4a6b8] text-[#4a90b0] py-2.5 text-sm font-semibold">Add Record</button>
+          <button type="submit" className="w-full rounded-xl bg-[#f4a6b8] text-[#000000] py-2.5 text-sm font-semibold">Add Record</button>
         </form>
       </Modal>
     </div>
@@ -317,7 +317,7 @@ function MiniStat({ label, value }) {
   return (
     <div className="rounded-xl bg-[#FBF7F2] px-3 py-2">
       <p className="text-[11px] text-[#737373]">{label}</p>
-      <p className="font-display font-semibold text-[#4a90b0]">{value}</p>
+      <p className="font-display font-semibold text-[#000000]">{value}</p>
     </div>
   )
 }
